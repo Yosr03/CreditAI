@@ -1,0 +1,84 @@
+"""Backend HTTP de CreditAI."""
+
+import logging
+from threading import Lock
+
+from fastapi import FastAPI, HTTPException
+from pydantic import ValidationError
+
+from api.schemas import (
+    ChatRequest,
+    ChatResponse,
+    HealthResponse,
+)
+
+logger = logging.getLogger(__name__)
+
+# Sérialisation temporaire des exécutions sur le modèle local.
+agent_lock = Lock()
+
+
+app = FastAPI(
+    title="CreditAI API",
+    description=(
+        "API académique de crédit immobilier. "
+        "Backend Agentic RAG local. "
+        "Guardrails externes en cours d'intégration."
+    ),
+    version="1.0.0",
+)
+
+
+def run_backend(question: str, thread_id: str) -> dict:
+    """Réutilise l'agent existant sans dupliquer ses outils."""
+    from agent.runner import run_agent
+
+    return run_agent(question, thread_id)
+
+
+@app.get("/api/health", response_model=HealthResponse)
+def health() -> HealthResponse:
+    """Vérifie la disponibilité du serveur HTTP."""
+    return HealthResponse()
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+def chat(request: ChatRequest) -> ChatResponse:
+    """Exécute une demande utilisateur via l'agent CreditAI."""
+
+    try:
+        with agent_lock:
+            result = run_backend(
+                request.question,
+                request.thread_id,
+            )
+
+        if not isinstance(result, dict):
+            raise TypeError("Invalid backend result")
+
+        response = ChatResponse.model_validate({
+            **result,
+            "backend_mode": "agent_direct",
+            "guardrails_active": False,
+        })
+
+        if response.thread_id != request.thread_id:
+            raise ValueError("Thread identifier mismatch")
+
+        return response
+
+    except (ValidationError, TypeError, ValueError):
+        logger.exception("Contrat backend invalide")
+
+        raise HTTPException(
+            status_code=502,
+            detail="Réponse invalide du moteur CreditAI.",
+        ) from None
+
+    except Exception:
+        logger.exception("Erreur technique CreditAI")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Le moteur CreditAI est temporairement indisponible.",
+        ) from None
