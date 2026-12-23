@@ -1,0 +1,1754 @@
+[
+  {
+    "summary": {
+      "configuration": "V1_K20",
+      "top_k": 20,
+      "questions": 21,
+      "candidate_hit": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "latency_ms": 769.3641238313701,
+      "recall": 0.8502267573696145,
+      "precision": 0.4523809523809524,
+      "mrr": 0.8809523809523809,
+      "hit": 0.9523809523809523,
+      "hit_at_1": 0.8095238095238095,
+      "evidence_coverage": 0.9047619047619048
+    },
+    "details": [
+      {
+        "question_id": "RAG_001",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 827.3325000191107,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S04",
+          "SRC002-S01",
+          "SRC002-S10"
+        ]
+      },
+      {
+        "question_id": "RAG_002",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 875.8116000099108,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_003",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 525.0664000632241,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC005-P02-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_004",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 551.33350007236,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S01",
+          "SRC002-S13"
+        ]
+      },
+      {
+        "question_id": "RAG_005",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 609.297199989669,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S06",
+          "SRC005-P03-S01",
+          "SRC001-S05"
+        ]
+      },
+      {
+        "question_id": "RAG_006",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 862.4445999739692,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_007",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 844.7982999496162,
+        "retrieved_document_ids": [
+          "SRC002-S12",
+          "SRC002-S01",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_008",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 840.6903999857605,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_009",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.6,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 843.3270000386983,
+        "retrieved_document_ids": [
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S12",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_010",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.75,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 875.0121000921354,
+        "retrieved_document_ids": [
+          "SRC002-S10",
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_011",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 545.4852000111714,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S10"
+        ]
+      },
+      {
+        "question_id": "RAG_012",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 880.2820999408141,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S10",
+          "SRC001-S05",
+          "SRC001-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_013",
+        "candidate_hit": false,
+        "candidate_recall": 0.0,
+        "final": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "hit": false,
+          "hit_at_1": false,
+          "evidence_coverage": 0.0
+        },
+        "latency_ms": 568.9957999857143,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S03",
+          "SRC005-P02-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_014",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 884.5127000240609,
+        "retrieved_document_ids": [
+          "SRC002-S11",
+          "SRC002-S12",
+          "SRC002-S01",
+          "SRC005-P04-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_015",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 575.9037000825629,
+        "retrieved_document_ids": [
+          "SRC002-S14",
+          "SRC002-S02",
+          "SRC001-S04",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_016",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 874.989700037986,
+        "retrieved_document_ids": [
+          "SRC002-S13",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_017",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.5714285714285714,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 872.2500000149012,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S01",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_018",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 868.5242000501603,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02"
+        ]
+      },
+      {
+        "question_id": "RAG_019",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 881.0468000592664,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_020",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 669.3005000706762,
+        "retrieved_document_ids": [
+          "SRC005-P03-S01",
+          "SRC005-P01-S01",
+          "SRC005-P02-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_021",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 880.2422999870032,
+        "retrieved_document_ids": [
+          "SRC002-S07",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S03"
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "configuration": "V1_K10",
+      "top_k": 10,
+      "questions": 21,
+      "candidate_hit": 0.9523809523809523,
+      "candidate_recall": 0.9523809523809523,
+      "latency_ms": 382.8622142762123,
+      "recall": 0.8502267573696145,
+      "precision": 0.4523809523809524,
+      "mrr": 0.8809523809523809,
+      "hit": 0.9523809523809523,
+      "hit_at_1": 0.8095238095238095,
+      "evidence_coverage": 0.9047619047619048
+    },
+    "details": [
+      {
+        "question_id": "RAG_001",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 280.2805999526754,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_002",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 484.94169989135116,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_003",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 259.89230000413954,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC005-P02-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_004",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 252.650500042364,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S01",
+          "SRC002-S13"
+        ]
+      },
+      {
+        "question_id": "RAG_005",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 302.10969992913306,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S06",
+          "SRC005-P03-S01",
+          "SRC001-S05"
+        ]
+      },
+      {
+        "question_id": "RAG_006",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 472.4384000292048,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_007",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 472.73189993575215,
+        "retrieved_document_ids": [
+          "SRC002-S12",
+          "SRC002-S01",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_008",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 478.81730005610734,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_009",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.6,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 488.4982000803575,
+        "retrieved_document_ids": [
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S12",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_010",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.75,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 490.93640001956373,
+        "retrieved_document_ids": [
+          "SRC002-S10",
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_011",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 322.07259989809245,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S12",
+          "SRC001-S05",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_012",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 483.684099977836,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S10",
+          "SRC001-S04",
+          "SRC001-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_013",
+        "candidate_hit": false,
+        "candidate_recall": 0.0,
+        "final": {
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "hit": false,
+          "hit_at_1": false,
+          "evidence_coverage": 0.0
+        },
+        "latency_ms": 276.5748000238091,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S03",
+          "SRC005-P02-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_014",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 314.12469991482794,
+        "retrieved_document_ids": [
+          "SRC002-S11",
+          "SRC005-P04-S01",
+          "SRC002-S01",
+          "SRC001-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_015",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 293.5572999995202,
+        "retrieved_document_ids": [
+          "SRC002-S14",
+          "SRC002-S02",
+          "SRC001-S04",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_016",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 307.0856999838725,
+        "retrieved_document_ids": [
+          "SRC002-S13",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_017",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.5714285714285714,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 491.3827000418678,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S01",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_018",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 281.58169996459037,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02"
+        ]
+      },
+      {
+        "question_id": "RAG_019",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 514.6059000398964,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_020",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 265.1674000080675,
+        "retrieved_document_ids": [
+          "SRC005-P03-S01",
+          "SRC005-P01-S01",
+          "SRC005-P02-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_021",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 506.9726000074297,
+        "retrieved_document_ids": [
+          "SRC002-S07",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S03"
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "configuration": "V2_K20",
+      "top_k": 20,
+      "questions": 21,
+      "candidate_hit": 1,
+      "candidate_recall": 1.0,
+      "latency_ms": 851.642171430978,
+      "recall": 0.8883219954648526,
+      "precision": 0.4642857142857143,
+      "mrr": 0.9285714285714286,
+      "hit": 1,
+      "hit_at_1": 0.8571428571428571,
+      "evidence_coverage": 0.9523809523809523
+    },
+    "details": [
+      {
+        "question_id": "RAG_001",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 890.4189000604674,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S04",
+          "SRC002-S01",
+          "SRC002-S10"
+        ]
+      },
+      {
+        "question_id": "RAG_002",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 894.7063999949023,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_003",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 596.0456000175327,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC005-P02-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_004",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 604.0978999808431,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S01",
+          "SRC002-S13"
+        ]
+      },
+      {
+        "question_id": "RAG_005",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 672.8929000673816,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S06",
+          "SRC001-S05",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_006",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 896.9357999740168,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_007",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 899.344899924472,
+        "retrieved_document_ids": [
+          "SRC002-S12",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_008",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 963.9271999476478,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_009",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.4,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 947.2959999693558,
+        "retrieved_document_ids": [
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S12",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_010",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.75,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 930.0061999820173,
+        "retrieved_document_ids": [
+          "SRC002-S10",
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_011",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 928.8850000593811,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_012",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 913.5484000435099,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S11"
+        ]
+      },
+      {
+        "question_id": "RAG_013",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 638.7454000068828,
+        "retrieved_document_ids": [
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_014",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 926.4911999925971,
+        "retrieved_document_ids": [
+          "SRC002-S11",
+          "SRC002-S01",
+          "SRC002-S12",
+          "SRC005-P01-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_015",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 877.8930000262335,
+        "retrieved_document_ids": [
+          "SRC002-S14",
+          "SRC002-S02",
+          "SRC001-S04",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_016",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 884.3252999940887,
+        "retrieved_document_ids": [
+          "SRC002-S13",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_017",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.5714285714285714,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 945.4674000153318,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_018",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 869.9489999562502,
+        "retrieved_document_ids": [
+          "SRC001-S03",
+          "SRC005-P02-S04",
+          "SRC001-S01",
+          "SRC001-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_019",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 956.4921000273898,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_020",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 697.0743000274524,
+        "retrieved_document_ids": [
+          "SRC005-P03-S01",
+          "SRC005-P01-S01",
+          "SRC005-P02-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_021",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 949.9426999827847,
+        "retrieved_document_ids": [
+          "SRC002-S07",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S03"
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "configuration": "V2_K10",
+      "top_k": 10,
+      "questions": 21,
+      "candidate_hit": 1,
+      "candidate_recall": 1.0,
+      "latency_ms": 395.4275904688984,
+      "recall": 0.8883219954648526,
+      "precision": 0.4642857142857143,
+      "mrr": 0.9285714285714286,
+      "hit": 1,
+      "hit_at_1": 0.8571428571428571,
+      "evidence_coverage": 0.9523809523809523
+    },
+    "details": [
+      {
+        "question_id": "RAG_001",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 340.41579999029636,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_002",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 508.7472000159323,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_003",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 290.3715999564156,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC005-P02-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_004",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 277.05999999307096,
+        "retrieved_document_ids": [
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S01",
+          "SRC002-S13"
+        ]
+      },
+      {
+        "question_id": "RAG_005",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 319.7012000018731,
+        "retrieved_document_ids": [
+          "SRC005-P02-S04",
+          "SRC001-S06",
+          "SRC001-S05",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_006",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 474.697700003162,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_007",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.8,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 482.7427000273019,
+        "retrieved_document_ids": [
+          "SRC002-S12",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_008",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 490.2389000635594,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_009",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.4,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 473.45859999768436,
+        "retrieved_document_ids": [
+          "SRC002-S01",
+          "SRC002-S10",
+          "SRC002-S12",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_010",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.75,
+          "precision": 0.75,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 498.15579992718995,
+        "retrieved_document_ids": [
+          "SRC002-S10",
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08"
+        ]
+      },
+      {
+        "question_id": "RAG_011",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 361.61279992666095,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC002-S01",
+          "SRC002-S01",
+          "SRC002-S06"
+        ]
+      },
+      {
+        "question_id": "RAG_012",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 485.75210000853986,
+        "retrieved_document_ids": [
+          "SRC001-S01",
+          "SRC001-S04",
+          "SRC001-S03",
+          "SRC002-S10"
+        ]
+      },
+      {
+        "question_id": "RAG_013",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 252.86409992258996,
+        "retrieved_document_ids": [
+          "SRC001-S03",
+          "SRC001-S02",
+          "SRC001-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_014",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 354.3937000213191,
+        "retrieved_document_ids": [
+          "SRC002-S11",
+          "SRC005-P04-S01",
+          "SRC002-S01",
+          "SRC001-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_015",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 268.56280001811683,
+        "retrieved_document_ids": [
+          "SRC002-S14",
+          "SRC002-S02",
+          "SRC001-S04",
+          "SRC005-P03-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_016",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.25,
+          "mrr": 0.5,
+          "hit": true,
+          "hit_at_1": false,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 338.28419994097203,
+        "retrieved_document_ids": [
+          "SRC002-S13",
+          "SRC002-S12",
+          "SRC002-S11",
+          "SRC002-S01"
+        ]
+      },
+      {
+        "question_id": "RAG_017",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.5714285714285714,
+          "precision": 1.0,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 507.44449999183416,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S07"
+        ]
+      },
+      {
+        "question_id": "RAG_018",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 290.46150005888194,
+        "retrieved_document_ids": [
+          "SRC001-S03",
+          "SRC005-P02-S04",
+          "SRC001-S01",
+          "SRC001-S04"
+        ]
+      },
+      {
+        "question_id": "RAG_019",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 0.3333333333333333,
+          "precision": 0.25,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 0.5
+        },
+        "latency_ms": 496.0840999847278,
+        "retrieved_document_ids": [
+          "SRC002-S06",
+          "SRC002-S08",
+          "SRC002-S07",
+          "SRC002-S09"
+        ]
+      },
+      {
+        "question_id": "RAG_020",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 280.92869999818504,
+        "retrieved_document_ids": [
+          "SRC005-P03-S01",
+          "SRC005-P01-S01",
+          "SRC005-P02-S04",
+          "SRC005-P02-S03"
+        ]
+      },
+      {
+        "question_id": "RAG_021",
+        "candidate_hit": true,
+        "candidate_recall": 1.0,
+        "final": {
+          "recall": 1.0,
+          "precision": 0.5,
+          "mrr": 1.0,
+          "hit": true,
+          "hit_at_1": true,
+          "evidence_coverage": 1.0
+        },
+        "latency_ms": 512.0013999985531,
+        "retrieved_document_ids": [
+          "SRC002-S07",
+          "SRC002-S09",
+          "SRC002-S08",
+          "SRC002-S03"
+        ]
+      }
+    ]
+  }
+]
