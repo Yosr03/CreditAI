@@ -40,3 +40,38 @@ export async function sendQuestion(question, threadId) {
     clearTimeout(timeout);
   }
 }
+
+export async function sendFinancialRequest(endpoint, payload) {
+  const routes = {
+    simulation: '/api/finance/simulate',
+    capacity: '/api/finance/debt-capacity',
+  };
+
+  if (!routes[endpoint]) {
+    throw new Error('Endpoint financier invalide.');
+  }
+
+  const response = await fetch(routes[endpoint], {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Requête financière invalide ou indisponible (${response.status}).`
+    );
+  }
+
+  const result = await response.json();
+
+  if (result.status !== 'ok') {
+    throw new Error(
+      result.message || 'Le calcul n’a pas pu être effectué.'
+    );
+  }
+
+  return result;
+}
