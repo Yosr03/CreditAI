@@ -1,0 +1,5 @@
+﻿source_id,title,institution,url,collection_date,source_type,product_id,information_covered,is_synthetic,status,limitations
+SRC001,Credit Direct,BH Bank,https://www.bhbank.tn/le-credit-direct,2026-12-23,HTML,HOME_DIRECT,Eligibility and financing conditions,false,extracted,Interest rate not published in collected document
+SRC002,Epargne Logement Classique,BH Bank,https://www.bhbank.tn/le-credit-depargne-logement-classique,2026-12-23,HTML,HOME_SAVINGS,Savings plans and credit amounts and interest rates,false,extracted,Rate effective date not specified
+SRC005,Demande de credit habitat,BH Bank,https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf,2026-12-23,PDF,HOME_DIRECT|HOME_SAVINGS,Application form,false,pending_extraction,Four pages without extractable text
+SYN001,Synthetic credit rate grid,CreditAI Team,,2026-12-23,CSV,HOME_DIRECT,Academic interest rate bands,true,validated_sample,Not official BH Bank rates or lending limits
