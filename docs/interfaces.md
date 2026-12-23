@@ -1,4 +1,4 @@
-﻿# CreditAI - Shared Technical Interfaces
+# CreditAI - Shared Technical Interfaces
 
 Version: 1.0
 Python: 3.11
@@ -319,4 +319,3 @@ All feature integrations use Pull Requests
 targeting develop.
 
 Interface changes require team coordination.
-
