@@ -319,3 +319,97 @@ All feature integrations use Pull Requests
 targeting develop.
 
 Interface changes require team coordination.
+
+## V2 - Housing savings integration
+
+### Product identifiers
+
+- HOME_DIRECT: direct housing credit.
+- HOME_SAVINGS: normal housing savings credit.
+- HOME_SAVINGS_COMPLEMENTARY: complementary component.
+
+The complementary component is not assumed to be independently available.
+
+### Savings Plan Tool
+
+Module: tools/savings_tool.py
+
+Function:
+
+    get_savings_plans(
+        savings_duration_months: int | None = None,
+        category: str | None = None,
+        monthly_savings_tnd: float | None = None
+    ) -> dict
+
+Production dataset:
+
+    data/structured/savings_plans.csv
+
+The tool returns the standard response envelope:
+
+    status, data, sources, message
+
+Successful data contains:
+
+- product_id
+- count
+- plans
+- is_synthetic
+- eligibility_confirmed
+- complementary_independent_availability
+
+Each plan includes the original structured fields and:
+
+- normal_product_id
+- complementary_product_id
+- combined_listed_credit_tnd
+- rate_effective_date
+
+Monthly savings is a budget ceiling.
+All provided filters are combined.
+Savings duration differs from repayment duration.
+
+### Tool responsibilities
+
+- Rate Tool: amount-dependent HOME_DIRECT rate bands.
+- Savings Plan Tool: HOME_SAVINGS plans and published component rates.
+- Debt Tool: calculation using a supplied debt ratio.
+- Simulation Tool: direct and inverse repayment calculations.
+- Document Tool: documented conditions and exact references.
+
+Savings rates must not be inferred from HOME_DIRECT rate bands.
+
+The debt ratio must be retrieved from documentary evidence
+when required by the question. It must not be hardcoded.
+
+### Combined savings credit
+
+The agent may simulate normal and complementary components
+separately and compare their combined monthly payments
+with the available debt capacity.
+
+The repayment duration must respect the selected plan limit.
+
+Combined listed amounts do not establish eligibility or approval.
+The complementary credit need must be established from
+documented conditions and the financing situation.
+
+Minimum savings contributions are not capitalized savings.
+
+The published savings rate effective date is unknown.
+Do not invent an effective date.
+
+### Synthetic data
+
+HOME_DIRECT rate bands are academic synthetic data.
+Their amount boundaries are simulation boundaries,
+not official BH Bank lending limits.
+
+All answers derived from synthetic rates must disclose this fact.
+
+### Testing
+
+Test snapshots are reserved for reproducible tests.
+Production tools must use production datasets.
+No automatic fallback to test fixtures is permitted.
