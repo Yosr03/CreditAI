@@ -46,8 +46,59 @@ def make_llm_node(model, settings):
 
         try:
 
+            prompt = SYSTEM_PROMPT
+
+            traces = state.get("tool_calls", [])
+
+            successful_rates = [
+                trace
+                for trace in traces
+                if trace.get("tool_name") == "get_credit_rates"
+                and trace.get(
+                    "result", {}
+                ).get("status") == "ok"
+            ]
+
+            simulation_done = any(
+                trace.get("tool_name") == "simulate_credit"
+                and trace.get(
+                    "result", {}
+                ).get("status") == "ok"
+                for trace in traces
+            )
+
+            if successful_rates and not simulation_done:
+
+                latest_rate = successful_rates[-1]
+
+                data = latest_rate["result"].get("data", {})
+
+                bands = data.get("rate_bands", [])
+
+                if (
+                    data.get("mode") == "single_rate"
+                    and len(bands) == 1
+                ):
+
+                    prompt += (
+                        "\nWORKFLOW CONTINUATION:\n"
+                        "A rate lookup has succeeded.\n"
+                        "If the user requested a credit simulation "
+                        "or monthly payment, you must now call "
+                        "simulate_credit when its parameters are "
+                        "available.\n"
+                        "Use the actual annual_nominal_rate_pct "
+                        "returned in rate_bands[0].\n"
+                        "Reuse the actual requested amount and duration.\n"
+                        "Do not write that you will call the tool. "
+                        "Generate the tool call.\n"
+                        "If the user requested only a rate, answer "
+                        "without running an unnecessary simulation.\n"
+                        "Never invent missing parameters."
+                    )
+
             answer = model.invoke(
-                [SystemMessage(content=SYSTEM_PROMPT)]
+                [SystemMessage(content=prompt)]
                 + state["messages"]
             )
 
