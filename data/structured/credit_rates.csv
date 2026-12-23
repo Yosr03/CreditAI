@@ -1,0 +1,5 @@
+rate_id,product_id,min_amount_tnd,max_amount_tnd,min_duration_months,max_duration_months,annual_nominal_rate_pct,effective_date,source_id,is_synthetic
+RATE_SYN_001,HOME_DIRECT,10000.000,50000.000,12,240,8.00,2026-12-23,SYN001,true
+RATE_SYN_002,HOME_DIRECT,50000.000,100000.000,12,240,8.50,2026-12-23,SYN001,true
+RATE_SYN_003,HOME_DIRECT,100000.000,200000.000,12,240,9.00,2026-12-23,SYN001,true
+RATE_SYN_004,HOME_DIRECT,200000.000,500000.000,12,240,9.50,2026-12-23,SYN001,true
