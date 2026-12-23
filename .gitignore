@@ -45,3 +45,6 @@ Thumbs.db
 !/data/raw/documents/.gitkeep
 /data/curated/
 /data/processed/faiss/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/

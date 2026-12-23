@@ -1,4 +1,4 @@
 # CreditAI - Development and testing requirements
--r requirements.txt
+-r requirements-web.txt
 
 pytest==9.2.0
