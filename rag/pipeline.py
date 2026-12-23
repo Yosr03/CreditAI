@@ -1,5 +1,6 @@
-﻿import logging
-from functools import lru_cache
+import logging
+from rag.runtime import get_vector_store
+from rag.langchain_retriever import build_langchain_retriever
 
 from rag.corpus import load_corpus
 from rag.chunking import build_chunks
@@ -15,21 +16,6 @@ logger = logging.getLogger(__name__)
 TOP_K = 20
 TOP_N = 4
 
-
-@lru_cache(maxsize=1)
-def get_vector_store():
-
-    from rag.vector_store import VectorStore
-
-    try:
-        return VectorStore.load()
-
-    except FileNotFoundError:
-
-        store = VectorStore.build()
-        store.save()
-
-        return store
 
 
 def search_documents(
@@ -96,31 +82,38 @@ def search_documents(
 
             retrieval_mode = "exact_reference"
 
+            if not candidates:
+                return build_response(
+                    "not_found",
+                    message="No document candidates found."
+                )
+
+            from rag.reranker import rerank
+
+            ranked = rerank(
+                query,
+                candidates,
+                top_n=TOP_N
+            )
+
         else:
 
-            store = get_vector_store()
-
-            candidates = store.search(
-                query,
-                top_k=TOP_K
+            retriever = build_langchain_retriever(
+                top_k=TOP_K,
+                top_n=TOP_N
             )
+
+            documents = retriever.invoke(query)
+
+            ranked = [
+                {
+                    **doc.metadata,
+                    "text": doc.page_content
+                }
+                for doc in documents
+            ]
 
             retrieval_mode = "semantic"
-
-        if not candidates:
-
-            return build_response(
-                "not_found",
-                message="No document candidates found."
-            )
-
-        from rag.reranker import rerank
-
-        ranked = rerank(
-            query,
-            candidates,
-            top_n=TOP_N
-        )
 
         if not ranked:
 

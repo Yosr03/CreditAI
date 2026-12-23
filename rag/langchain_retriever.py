@@ -6,7 +6,7 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from langchain_core.callbacks import CallbackManagerForRetrieverRun
 
-from rag.pipeline import get_vector_store
+from rag.runtime import get_vector_store
 from rag.reranker import rerank
 
 
