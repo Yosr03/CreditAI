@@ -37,3 +37,45 @@ Raw documents must be collected locally before extraction.
 - Official rate effective dates unknown.
 - PDF extraction pending.
 - RAG integration pending.
+
+## Document preparation pipeline
+
+The documentary corpus is built from three BH Bank sources:
+- SRC001: Credit Direct
+- SRC002: Epargne Logement Classique
+- SRC005: Demande de credit habitat
+
+### Requirements
+
+Python 3.11, beautifulsoup4 and pymupdf.
+
+### Reproduction
+
+Run from the project root:
+
+python data/prepare_corpus.py
+
+### Generated output
+
+data/curated/corpus_enriched.jsonl
+
+The corpus contains 29 semantic sections:
+- SRC001: 6 sections
+- SRC002: 16 sections
+- SRC005: 7 sections
+
+Each record preserves source metadata and separates
+documentary evidence from embedding context.
+
+### Limitations
+
+- SRC005 is a manual visual summary, not an OCR transcription.
+- HTML grouping depends on the collected document structure.
+- Internal section labels are not official banking references.
+- Published PEL rate effective dates remain unknown.
+- Synthetic Credit Direct rates remain separate from the corpus.
+- Remote downloading has not yet been tested on a clean environment.
+- Source checksums are recorded in source_checksums.json.
+- Raw documents and generated corpus files are not published
+  pending verification of redistribution permissions.
+
