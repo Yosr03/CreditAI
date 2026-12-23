@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models and indexes
+models/
+*.gguf
+*.safetensors
+*.faiss
+*.pkl
+
+# Generated files
+data/processed/*
+!data/processed/.gitkeep
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
