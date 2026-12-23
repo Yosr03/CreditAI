@@ -1,0 +1,297 @@
+import json
+import time
+
+from concurrent.futures import ThreadPoolExecutor
+
+from langchain_core.messages import (
+    AIMessage,
+    SystemMessage,
+    ToolMessage,
+)
+
+from agent.prompts import SYSTEM_PROMPT
+from tools.registry import execute_tool
+
+
+FINAL_STATUSES = {
+    "answered",
+    "abstained",
+    "needs_clarification",
+    "refused",
+    "error",
+}
+
+
+def failure(message, reason, status="error"):
+
+    return {
+        "answer": message,
+        "status": status,
+        "stop_reason": reason,
+    }
+
+
+def make_llm_node(model, settings):
+
+    def llm_node(state):
+
+        count = state.get("llm_calls", 0)
+
+        if count >= settings.max_llm_calls:
+
+            return failure(
+                "Limite de raisonnement atteinte.",
+                "llm_budget_exhausted",
+            )
+
+        try:
+
+            answer = model.invoke(
+                [SystemMessage(content=SYSTEM_PROMPT)]
+                + state["messages"]
+            )
+
+            if not isinstance(answer, AIMessage):
+
+                raise TypeError("Invalid model response.")
+
+            return {
+                "messages": [answer],
+                "llm_calls": count + 1,
+            }
+
+        except Exception:
+
+            result = failure(
+                "Le modele local n'a pas pu traiter la demande.",
+                "llm_failure",
+            )
+
+            result["llm_calls"] = count + 1
+
+            return result
+
+    return llm_node
+
+
+def call_key(name, arguments):
+
+    return json.dumps(
+        [name, arguments],
+        sort_keys=True,
+        ensure_ascii=False,
+        allow_nan=False,
+    )
+
+
+def merge_sources(existing, new):
+
+    result = list(existing)
+
+    seen = {
+        (
+            item.get("source_id"),
+            item.get("reference"),
+            item.get("page"),
+        )
+        for item in result
+    }
+
+    for item in new:
+
+        key = (
+            item.get("source_id"),
+            item.get("reference"),
+            item.get("page"),
+        )
+
+        if key not in seen:
+
+            result.append(item)
+            seen.add(key)
+
+    return result
+
+
+def make_tools_node(settings, executor=execute_tool):
+
+    def run_one(call):
+
+        start = time.perf_counter()
+
+        name = call["name"]
+        arguments = call["args"]
+
+        try:
+
+            result = executor(name, arguments)
+
+            content = json.dumps(
+                result,
+                ensure_ascii=False,
+                allow_nan=False,
+            )
+
+        except Exception:
+
+            result = {
+                "status": "error",
+                "data": {},
+                "sources": [],
+                "message": "Tool execution failed.",
+            }
+
+            content = json.dumps(result)
+
+        elapsed = (time.perf_counter() - start) * 1000
+
+        trace = {
+            "tool_name": name,
+            "arguments": arguments,
+            "result": result,
+            "latency_ms": round(elapsed, 3),
+        }
+
+        message = ToolMessage(
+            content=content,
+            tool_call_id=call["id"],
+            name=name,
+        )
+
+        return message, trace
+
+    def tools_node(state):
+
+        calls = state["messages"][-1].tool_calls
+        previous = state.get("tool_calls", [])
+
+        def reject_batch(reason):
+
+            messages = [
+                ToolMessage(
+                    content=json.dumps({
+                        "status": "error",
+                        "data": {},
+                        "sources": [],
+                        "message": reason,
+                    }),
+                    tool_call_id=call["id"],
+                    name=call["name"],
+                )
+                for call in calls
+            ]
+
+            return {
+                "messages": messages,
+                **failure(
+                    "Execution interrompue pour eviter une boucle.",
+                    reason,
+                ),
+            }
+
+        if len(previous) + len(calls) > settings.max_tool_calls:
+
+            return reject_batch("tool_budget_exhausted")
+
+        if len(calls) > settings.max_parallel_tools:
+
+            return reject_batch("parallel_budget_exceeded")
+
+        try:
+
+            keys = {
+                call_key(
+                    trace["tool_name"],
+                    trace["arguments"],
+                )
+                for trace in previous
+            }
+
+            for call in calls:
+
+                key = call_key(call["name"], call["args"])
+
+                if key in keys:
+
+                    return reject_batch("repeated_tool_call")
+
+                keys.add(key)
+
+        except (TypeError, ValueError, KeyError):
+
+            return reject_batch("invalid_tool_call")
+
+        if len(calls) == 1:
+
+            outputs = [run_one(calls[0])]
+
+        else:
+
+            with ThreadPoolExecutor(
+                max_workers=settings.max_parallel_tools
+            ) as pool:
+
+                outputs = list(pool.map(run_one, calls))
+
+        messages = []
+        traces = list(previous)
+        sources = list(state.get("sources", []))
+
+        for message, trace in outputs:
+
+            messages.append(message)
+            traces.append(trace)
+
+            sources = merge_sources(
+                sources,
+                trace["result"].get("sources", []),
+            )
+
+        return {
+            "messages": messages,
+            "tool_calls": traces,
+            "sources": sources,
+        }
+
+    return tools_node
+
+
+def finalize_node(state):
+
+    if state.get("status") in FINAL_STATUSES:
+
+        return {}
+
+    last = state["messages"][-1]
+
+    content = last.content
+
+    if not isinstance(content, str):
+
+        return failure(
+            "Format de reponse non pris en charge.",
+            "invalid_final_response",
+        )
+
+    content = content.strip()
+
+    for status in FINAL_STATUSES:
+
+        marker = f"[{status}]"
+
+        if content.startswith(marker):
+
+            answer = content[len(marker):].strip()
+
+            if answer:
+
+                return {
+                    "answer": answer,
+                    "status": status,
+                    "stop_reason": "completed",
+                }
+
+    return failure(
+        "Le modele n'a pas fourni une reponse finale valide.",
+        "missing_final_status",
+    )
