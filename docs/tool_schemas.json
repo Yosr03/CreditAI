@@ -1,0 +1,183 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_credit_documents",
+      "description": "Retrieve documented BH Bank housing credit conditions, eligibility, debt ratio, required documents, self-financing and exact references. Use documentary evidence before applying bank rules. Do not use for synthetic rates or repayment calculations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Documentary question or information to retrieve.",
+            "minLength": 1
+          },
+          "exact_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exact document title, identifier or section.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_credit_rates",
+      "description": "Retrieve synthetic academic HOME_DIRECT rate bands. If the amount is unknown, omit amount_tnd to retrieve all applicable candidate bands. These rates and boundaries are not official BH Bank rates or lending limits. Use get_savings_plans for housing savings credit rates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "Direct housing credit identifier.",
+            "enum": [
+              "HOME_DIRECT"
+            ]
+          },
+          "duration_months": {
+            "type": "integer",
+            "description": "Repayment duration in months.",
+            "minimum": 1
+          },
+          "amount_tnd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Requested principal in TND, if known.",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "product_id",
+          "duration_months"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_debt_capacity",
+      "description": "Calculate available monthly debt capacity using income, existing monthly debt and a supplied debt ratio. Retrieve the applicable ratio from documentary evidence when needed. Do not invent or hardcode a bank rule.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "monthly_income_tnd": {
+            "type": "number",
+            "description": "Applicable monthly income in TND.",
+            "exclusiveMinimum": 0
+          },
+          "existing_monthly_debt_tnd": {
+            "type": "number",
+            "description": "Existing monthly debt payments in TND.",
+            "minimum": 0
+          },
+          "max_debt_ratio": {
+            "type": "number",
+            "description": "Debt ratio as a decimal, not a percentage.",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "monthly_income_tnd",
+          "existing_monthly_debt_tnd",
+          "max_debt_ratio"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "simulate_credit",
+      "description": "Calculate fixed-rate monthly repayment or maximum principal for a supplied target monthly payment. Provide exactly one of amount_tnd or target_monthly_payment_tnd. Use a known applicable annual nominal rate. Fees and insurance are excluded. This calculation does not establish credit approval.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "duration_months": {
+            "type": "integer",
+            "description": "Repayment duration in months.",
+            "minimum": 1
+          },
+          "annual_nominal_rate_pct": {
+            "type": "number",
+            "description": "Annual nominal rate in percent, for example 9.5.",
+            "minimum": 0
+          },
+          "amount_tnd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Principal for direct simulation.",
+            "exclusiveMinimum": 0
+          },
+          "target_monthly_payment_tnd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Monthly payment ceiling for inverse simulation.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "duration_months",
+          "annual_nominal_rate_pct"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_savings_plans",
+      "description": "Retrieve HOME_SAVINGS housing savings plans and published normal and complementary component rates. Combine supplied filters. Monthly savings is a budget ceiling. Savings duration differs from repayment duration. Listed amounts do not establish eligibility. Independent complementary credit availability is unknown.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "savings_duration_months": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Savings duration in months, not repayment duration.",
+            "minimum": 1
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Savings plan category, if known.",
+            "minLength": 1
+          },
+          "monthly_savings_tnd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Maximum monthly savings budget in TND.",
+            "minimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  }
+]
