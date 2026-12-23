@@ -1,2 +1,24 @@
-﻿# Dependencies will be validated and pinned
-# after compatibility testing.
+# CreditAI - Common runtime requirements
+# Validated environment: Windows / Python 3.11.9
+
+# Data, documentary retrieval and secure downloads
+-r rag/requirements.txt
+
+# Agent orchestration
+langchain==1.7.1
+langchain-core==1.9.6
+langgraph==1.3.6
+
+# Local LLM integration
+langchain-ollama==1.2.0
+ollama==0.6.5
+
+# Structured output and validation
+pydantic==2.14.4
+
+# Reliability and guardrails
+nemoguardrails==0.25.0
+
+# Shared supporting dependencies
+PyYAML==6.0.5
+onnxruntime==1.32.0
