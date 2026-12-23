@@ -8,3 +8,4 @@ transformers==5.27.1
 
 langchain==1.7.1
 langchain-core==1.9.6
+truststore==0.10.5
