@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -39,3 +39,9 @@ data/processed/*
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Generated documentary artifacts
+/data/raw/documents/*
+!/data/raw/documents/.gitkeep
+/data/curated/
+/data/processed/faiss/
