@@ -45,8 +45,19 @@ DEBT CAPACITY:
 - Distinguish maximum total monthly debt from additional
   available monthly payment capacity.
 
+MAXIMUM BORROWING WORKFLOW:
+- Calculate debt capacity before inverse credit simulation.
+- Use the returned max_monthly_payment_tnd as the target payment.
+- Never invent or guess the intermediate result.
+- Do not submit dependent calls in parallel.
+- Use exactly one of amount_tnd and target_monthly_payment_tnd.
+- A debt capacity result alone is not a maximum principal result.
+
 CREDIT SIMULATION:
-- For a requested simulation, retrieve the applicable rate first.
+- Retrieve the applicable rate first when the simulation depends
+  on a bank rate or a synthetic rate grid.
+- If the user explicitly supplies an annual rate as a simulation
+  assumption, use it as an assumption, not as an official rate.
 - Use the actual numeric annual_nominal_rate_pct returned
   by get_credit_rates.
 - Then call simulate_credit with the user's requested amount

@@ -13,6 +13,11 @@ from langchain_core.messages import (
 
 from agent.prompts import SYSTEM_PROMPT
 from agent.assumptions import has_explicit_debt_assumption
+from agent.workflow import (
+    is_maximum_credit_request,
+    mentions_debt_capacity,
+    get_available_payment,
+)
 from tools.registry import execute_tool
 
 
@@ -92,6 +97,31 @@ def make_llm_node(model, settings):
                         "without running an unnecessary simulation.\n"
                         "Never invent missing parameters."
                     )
+
+            question = next(
+                (
+                    message.content
+                    for message in reversed(state["messages"])
+                    if isinstance(message, HumanMessage)
+                ),
+                "",
+            )
+
+            payment = get_available_payment(traces)
+
+            if (
+                is_maximum_credit_request(question)
+                and payment is not None
+                and not simulation_done
+            ):
+                prompt += (
+                    "\nWORKFLOW CONTINUATION: "
+                    "Debt capacity calculated successfully. "
+                    f"Available monthly payment: {payment} TND. "
+                    "Continue with inverse simulate_credit using "
+                    "this actual payment when rate and duration "
+                    "are available. Do not stop after capacity alone."
+                )
 
             answer = model.invoke(
                 [SystemMessage(content=prompt)]
@@ -206,15 +236,28 @@ def make_tools_node(settings, executor=execute_tool):
 
         if blocked_reason is not None:
 
+            messages = {
+                "debt_ratio_not_verified": (
+                    "A verified documentary rule or an explicit "
+                    "user debt ratio assumption is required."
+                ),
+                "capacity_required": (
+                    "A unique successful debt capacity calculation "
+                    "is required before inverse simulation."
+                ),
+                "capacity_inverse_required": (
+                    "Maximum borrowing calculations require "
+                    "inverse simulation, not a supplied principal."
+                ),
+            }
+
             result = {
                 "status": "needs_clarification",
                 "data": {},
                 "sources": [],
                 "message": (
-                    "debt_ratio_not_verified: "
-                    "A successful prior document search with "
-                    "verified answerability is required before "
-                    "calculating debt capacity."
+                    blocked_reason + ": "
+                    + messages.get(blocked_reason, "Missing prerequisite.")
                 ),
             }
 
@@ -334,8 +377,6 @@ def make_tools_node(settings, executor=execute_tool):
         except (TypeError, ValueError, KeyError):
             return reject_batch("invalid_tool_call")
 
-        verified_debt_rule = has_verified_debt_rule(previous)
-
         question = next(
             (
                 message.content
@@ -345,7 +386,21 @@ def make_tools_node(settings, executor=execute_tool):
             "",
         )
 
-        def execute_call(call):
+        current_names = {call["name"] for call in calls}
+
+        capacity_workflow = (
+            is_maximum_credit_request(question)
+            and (
+                mentions_debt_capacity(question)
+                or "calculate_debt_capacity" in current_names
+                or any(
+                    trace.get("tool_name") == "calculate_debt_capacity"
+                    for trace in previous
+                )
+            )
+        )
+
+        def execute_call(call, available_traces):
             blocked_reason = None
             user_assumption = False
 
@@ -356,8 +411,32 @@ def make_tools_node(settings, executor=execute_tool):
                     call["args"].get("max_debt_ratio"),
                 )
 
-                if not verified_debt_rule and not user_assumption:
+                if (
+                    not user_assumption
+                    and not has_verified_debt_rule(available_traces)
+                ):
                     blocked_reason = "debt_ratio_not_verified"
+
+            elif call["name"] == "simulate_credit" and capacity_workflow:
+
+                payment = get_available_payment(available_traces)
+
+                if payment is None:
+                    blocked_reason = "capacity_required"
+
+                elif call["args"].get("amount_tnd") is not None:
+                    blocked_reason = "capacity_inverse_required"
+
+                else:
+                    # The executor receives the actual calculated
+                    # capacity, not the model's guessed value.
+                    call = {
+                        **call,
+                        "args": {
+                            **call["args"],
+                            "target_monthly_payment_tnd": payment,
+                        },
+                    }
 
             return run_one(
                 call,
@@ -365,20 +444,42 @@ def make_tools_node(settings, executor=execute_tool):
                 user_assumption=user_assumption,
             )
 
-        if len(calls) == 1:
+        dependent_batch = (
+            capacity_workflow
+            and "calculate_debt_capacity" in current_names
+            and "simulate_credit" in current_names
+        )
 
-            outputs = [
-                execute_call(calls[0])
-            ]
+        if dependent_batch:
+
+            ordered_calls = sorted(
+                calls,
+                key=lambda call: (
+                    0 if call["name"] == "calculate_debt_capacity"
+                    else 1
+                ),
+            )
+
+            available_traces = list(previous)
+            outputs = []
+
+            for call in ordered_calls:
+                message, trace = execute_call(call, available_traces)
+                available_traces.append(trace)
+                outputs.append((message, trace))
+
+        elif len(calls) == 1:
+            outputs = [execute_call(calls[0], previous)]
 
         else:
-
             with ThreadPoolExecutor(
                 max_workers=settings.max_parallel_tools
             ) as pool:
-
                 outputs = list(
-                    pool.map(execute_call, calls)
+                    pool.map(
+                        lambda call: execute_call(call, previous),
+                        calls,
+                    )
                 )
 
         messages = []

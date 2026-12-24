@@ -302,6 +302,26 @@ def resolve_status(predicted_status, tool_calls):
     ):
         return "needs_clarification", "required_evidence_not_verified"
 
+    simulation_traces = [
+        trace for trace in tool_calls
+        if trace.get("tool_name") == "simulate_credit"
+    ]
+
+    if (
+        any(
+            trace.get("result", {}).get("status") == "needs_clarification"
+            and trace.get("result", {}).get("message", "").startswith(
+                "capacity_"
+            )
+            for trace in simulation_traces
+        )
+        and not any(
+            trace.get("result", {}).get("status") == "ok"
+            for trace in simulation_traces
+        )
+    ):
+        return "needs_clarification", "capacity_simulation_incomplete"
+
     if "error" in statuses and not has_success:
         return "error", "tool_failure"
 
@@ -375,6 +395,12 @@ def finalize_response(
         answer = (
             "Les informations demandees ne sont pas "
             "disponibles dans les sources consultees."
+        )
+
+    elif reason == "capacity_simulation_incomplete":
+        answer = (
+            "La simulation inverse ne peut pas etre terminee : "
+            "une capacite de remboursement valide est necessaire."
         )
 
     elif reason == "required_evidence_not_verified":
