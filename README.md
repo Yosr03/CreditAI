@@ -148,6 +148,18 @@ Le finaliseur hybride combine les résultats du modèle et les contrôles applic
 
 Les Guardrails d'entrée et de sortie constituent la dernière couche de fiabilité en cours d'intégration.
 
+L'application est accessible depuis la ligne de commande
+ou depuis une interface web React connectée à FastAPI.
+
+Dans la version actuellement intégrée, FastAPI appelle
+directement l'agent LangGraph pour les demandes conversationnelles.
+
+L'architecture incluant les Guardrails externes constitue
+la cible finale dont l'intégration reste à valider.
+
+Les endpoints financiers et documentaires permettent également
+une utilisation directe des outils sans génération par le LLM.
+
 ## 7. Pipeline documentaire RAG
 
 Le pipeline documentaire comprend les étapes suivantes :
@@ -296,7 +308,7 @@ Validation effectuée sur le commit stable Data & RAG `537389e`, dont le contenu
 
 | Indicateur | Résultat |
 |---|---|
-| Tests de non-régression | 291/291 |
+| Tests de non-régression lors de la première intégration | 291/291 |
 | Contrôles du dataset de taux | 20/20 |
 | Tests réels de recherche documentaire | 3/3 |
 | Empreintes documentaires conformes | 3/3 |
@@ -310,6 +322,30 @@ Validation effectuée sur le commit stable Data & RAG `537389e`, dont le contenu
 Les temps d'exécution dépendent du matériel utilisé.
 
 Les benchmarks complets des modèles Ollama, l'évaluation des Guardrails et les métriques finales de bout en bout restent en cours.
+
+### Validation de l'application web
+
+Résultats obtenus le 24 décembre 2026 :
+
+| Indicateur | Résultat |
+|---|---|
+| Tests automatisés backend | 325/325 réussis |
+| Tests des endpoints financiers | 9/9 réussis |
+| Tests du catalogue bancaire | 7/7 réussis |
+| Endpoints REST disponibles | 6 |
+| Modules React | 6 |
+| Combinaisons d'épargne logement | 27 |
+| Tranches de taux pédagogiques | 4 |
+| Recherche documentaire via React | Validée |
+| Compilation React | Réussie |
+| Temps observé de compilation | 991 ms |
+
+Version de référence : commit 62e376e, Pull Request n°9.
+
+Ces résultats correspondent à la validation technique de
+l'application intégrée. Les benchmarks finaux du LLM,
+l'évaluation indépendante du RAG et la validation complète
+des Guardrails restent nécessaires.
 
 ## 13. Technologies utilisées
 
@@ -326,6 +362,10 @@ Les benchmarks complets des modèles Ollama, l'évaluation des Guardrails et les
 | Extraction PDF | PyMuPDF |
 | Validation des données | Pydantic |
 | Sécurité HTTPS | Truststore |
+| Backend web | FastAPI, Uvicorn |
+| Frontend | React, JavaScript, CSS |
+| Environnement frontend | Node.js, npm, Vite |
+| Validation HTTP | FastAPI TestClient, HTTPX |
 | Guardrails | NeMo Guardrails, intégration en cours |
 | Tests | Unittest, Pytest |
 | Collaboration | Git, GitHub |
@@ -343,6 +383,8 @@ CreditAI/
 │   └── structured/         # Datasets financiers
 ├── rag/                    # Retrieval et reranking
 │   └── results/            # Résultats expérimentaux
+├── api/                    # Backend FastAPI
+├── frontend/               # Application React
 ├── guardrails/             # Contrôles de fiabilité
 ├── evaluation/             # Évaluation du système
 ├── tests/                  # Tests automatisés
@@ -440,6 +482,169 @@ Les modèles d'embeddings et de reranking sont récupérés lors de leur premiè
 .\.venv\Scripts\python.exe data/validate_credit_rates.py
 ```
 
+### Application web React et FastAPI
+
+CreditAI dispose également d'une application web en français,
+connectée au backend FastAPI et aux composants NLP existants.
+
+#### Fonctionnalités de l'interface
+
+| Module | Fonctionnalité |
+|---|---|
+| Assistant IA | Interaction conversationnelle avec LangGraph |
+| Observabilité NLP | Statuts, sources, outils et latence |
+| Simulateur de crédit | Mensualités, intérêts et remboursement total |
+| Capacité de remboursement | Calcul déterministe selon les hypothèses fournies |
+| Catalogue bancaire | Produits, taux pédagogiques et plans d'épargne logement |
+| Recherche documentaire | Passages RAG, scores et identifiants des chunks |
+
+Les calculs financiers directs réutilisent les outils Python existants
+et ne nécessitent aucun appel LLM.
+
+Les données synthétiques sont explicitement identifiées.
+Elles ne constituent pas des offres bancaires officielles.
+
+#### Installation du backend web
+
+Après la création de l'environnement virtuel Python,
+exécuter depuis la racine du dépôt :
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+    .\.venv\Scripts\python.exe -m pip check
+
+Pour installer également les dépendances de développement :
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+Le corpus documentaire et l'index FAISS doivent être reconstruits
+selon les instructions précédentes.
+
+Ollama et un modèle conversationnel compatible sont nécessaires
+pour utiliser l'assistant IA.
+
+#### Installation du frontend
+
+Environnement validé :
+
+- Node.js 22.20.0
+- npm 10.9.3
+- React 19.3.1
+- Vite 8.4.5
+
+Depuis la racine du dépôt :
+
+    cd frontend
+    npm.cmd ci
+    cd ..
+
+Le fichier package-lock.json permet de reproduire les dépendances
+JavaScript du projet.
+
+#### Démarrage de l'application
+
+Terminal 1 : backend FastAPI.
+
+    .\.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+
+Terminal 2 : frontend React.
+
+    cd frontend
+    npm.cmd run dev
+
+Adresses locales :
+
+- Application : http://127.0.0.1:5173
+- Documentation Swagger : http://127.0.0.1:8000/docs
+- Vérification HTTP : http://127.0.0.1:8000/api/health
+
+Vite transmet les requêtes /api au backend FastAPI via son proxy local.
+
+#### Utilisation hors ligne des modèles NLP
+
+Lorsque les modèles Hugging Face sont déjà présents dans le cache :
+
+    $env:HF_HUB_OFFLINE = "1"
+    $env:TRANSFORMERS_OFFLINE = "1"
+
+La variable HF_HOME permet de sélectionner un cache existant.
+
+Ces options ne doivent être activées qu'après le téléchargement
+des modèles nécessaires.
+
+#### Compilation du frontend
+
+    cd frontend
+    npm.cmd run build
+
+La compilation génère les fichiers dans frontend/dist.
+
+Les répertoires node_modules et dist ne sont pas versionnés.
+
+Le serveur Vite de développement est destiné aux démonstrations locales.
+Un déploiement de production nécessiterait une configuration adaptée.
+
+### API REST
+
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Disponibilité HTTP du backend |
+| POST | /api/chat | Exécution de l'agent conversationnel |
+| POST | /api/finance/simulate | Simulation financière |
+| POST | /api/finance/debt-capacity | Capacité de remboursement |
+| GET | /api/catalog | Catalogue bancaire et sources |
+| POST | /api/documents/search | Recherche documentaire directe |
+
+Exemple de recherche documentaire avec PowerShell :
+
+    $Body = @{
+        query = "Duree maximale du Credit Direct"
+        exact_reference = "Le Credit Direct"
+    } | ConvertTo-Json
+
+    Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/documents/search" -Method POST -ContentType "application/json" -Body $Body
+
+Les passages retournés sont accompagnés de leurs sources,
+identifiants documentaires et scores de pertinence.
+
+Les scores bruts du Cross-Encoder ne constituent pas des
+probabilités de véracité. La récupération documentaire ne garantit
+pas à elle seule la suffisance des preuves.
+
+### Tests de l'application web
+
+Depuis la racine du dépôt :
+
+    .\.venv\Scripts\python.exe -m unittest tests.test_api -v
+    .\.venv\Scripts\python.exe -m unittest tests.test_finance_api -v
+    .\.venv\Scripts\python.exe -m unittest tests.test_catalog_api -v
+    .\.venv\Scripts\python.exe -m unittest discover -s tests
+
+Les tests RAG nécessitent les ressources documentaires,
+l'index et les modèles NLP attendus.
+
+### État de fiabilité du backend web
+
+Le contrat de réponse conversationnelle comprend :
+
+- answer : réponse de l'agent ;
+- status : statut sémantique ;
+- sources : provenance des informations ;
+- tool_calls : appels d'outils exécutés ;
+- llm_calls : nombre d'appels LLM ;
+- latency_ms : latence mesurée ;
+- thread_id : identifiant de conversation ;
+- backend_mode : mode d'exécution ;
+- guardrails_active : état des Guardrails externes.
+
+La version web actuelle utilise le mode agent_direct,
+avec guardrails_active égal à false.
+
+L'interface affiche explicitement le caractère non vérifié
+des sorties brutes de l'agent.
+
+L'intégration du pipeline complet avec Input et Output Guardrails
+reste à valider avant la livraison finale.
+
 ## 18. Interfaces publiques
 
 | Interface | Fonction |
@@ -484,6 +689,19 @@ Le projet est développé par une équipe de trois étudiants.
 Les modifications sont intégrées progressivement par Pull Request, après revue et validation des tests.
 
 ## 20. État du projet
+
+État de l'application au 24 décembre 2026 :
+
+- Application React à six modules : intégrée.
+- Backend FastAPI à six endpoints : intégré.
+- Catalogue bancaire : validé.
+- Outils financiers déterministes : validés.
+- Recherche documentaire directe : validée.
+- Tests automatisés : 325/325 réussis.
+- Compilation React : réussie.
+- Guardrails externes : intégration finale en attente.
+- Benchmarks indépendants : validation définitive en attente.
+- Réutilisation effective du premier livrable NLP : point ouvert.
 
 - [x] Collecte et préparation des données.
 - [x] Construction du corpus documentaire.
