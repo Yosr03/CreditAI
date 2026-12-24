@@ -1,3 +1,4 @@
+
 import json
 
 from typing import Literal
@@ -278,12 +279,32 @@ def resolve_status(predicted_status, tool_calls):
 
     has_success = "ok" in statuses
 
-    # No successful evidence and a technical failure.
-    # Do not confuse failed retrieval with absent evidence.
+    search_traces = [
+        trace
+        for trace in tool_calls
+        if trace.get("tool_name") == "search_credit_documents"
+    ]
+
+    # A document search that found no evidence
+    # must remain an abstention.
+    if search_traces and all(
+        trace.get("result", {}).get("status") == "not_found"
+        for trace in search_traces
+    ):
+        return "abstained", "evidence_not_found"
+
+    # A blocked debt calculation cannot support
+    # a definitive financial answer.
+    if any(
+        trace.get("tool_name") == "calculate_debt_capacity"
+        and trace.get("result", {}).get("status") == "needs_clarification"
+        for trace in tool_calls
+    ):
+        return "needs_clarification", "required_evidence_not_verified"
+
     if "error" in statuses and not has_success:
         return "error", "tool_failure"
 
-    # All attempted searches returned no evidence.
     if statuses and all(
         status == "not_found"
         for status in statuses
@@ -296,7 +317,6 @@ def resolve_status(predicted_status, tool_calls):
         }:
             return "abstained", "evidence_not_found"
 
-    # Invalid calls cannot support a financial answer.
     if (
         "invalid_input" in statuses
         and not has_success
@@ -304,8 +324,6 @@ def resolve_status(predicted_status, tool_calls):
     ):
         return "error", "invalid_tool_input"
 
-    # Mixed success/failure requires a separate
-    # relevance and completeness assessment.
     if has_success and "error" in statuses:
         return predicted_status, "mixed_tool_results"
 
@@ -359,13 +377,20 @@ def finalize_response(
             "disponibles dans les sources consultees."
         )
 
+    elif reason == "required_evidence_not_verified":
+
+        answer = (
+            "Le calcul de capacite d'endettement n'a pas ete "
+            "effectue : la regle bancaire applicable doit d'abord "
+            "etre verifiee dans les documents du produit concerne."
+        )
+
     return {
         "answer": answer,
         "status": status,
         "sources": sources,
         "stop_reason": reason,
     }
-
 
 
 SYNTHETIC_DISCLOSURE = (
@@ -379,7 +404,6 @@ SYNTHETIC_DISCLOSURE = (
 def ensure_synthetic_disclosure(answer, sources):
 
     if not isinstance(answer, str):
-
         return answer
 
     synthetic_present = any(
@@ -388,11 +412,9 @@ def ensure_synthetic_disclosure(answer, sources):
     )
 
     if not synthetic_present:
-
         return answer
 
     if SYNTHETIC_DISCLOSURE in answer:
-
         return answer
 
     return (
@@ -428,7 +450,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
             }
 
         if state.get("status") in FINAL_STATUSES:
-
             return {"sources": sources}
 
         messages = state.get("messages", [])
@@ -458,7 +479,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
 
         draft = last.content.strip()
 
-        # Accept old markers without trusting their classification.
         for status in FINAL_STATUSES:
 
             marker = f"[{status}]"
@@ -471,7 +491,7 @@ def make_hybrid_finalize_node(settings, classifier=None):
         if not draft:
 
             return failed(
-                "Le modele n'a pas produit de reponse.",
+                "Le modele n'a pas produit une reponse.",
                 "empty_answer",
             )
 
@@ -480,8 +500,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
             for trace in traces
         ]
 
-        # A failed backend without successful evidence
-        # is a technical error, not a semantic decision.
         if (
             "error" in tool_statuses
             and "ok" not in tool_statuses
@@ -557,8 +575,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
             traces,
         )
 
-        # A partially failed workflow cannot establish
-        # that the requested answer is complete.
         if (
             result["stop_reason"] == "mixed_tool_results"
             and result["status"] == "answered"

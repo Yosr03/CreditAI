@@ -1,3 +1,4 @@
+
 import json
 import time
 
@@ -47,32 +48,25 @@ def make_llm_node(model, settings):
         try:
 
             prompt = SYSTEM_PROMPT
-
             traces = state.get("tool_calls", [])
 
             successful_rates = [
                 trace
                 for trace in traces
                 if trace.get("tool_name") == "get_credit_rates"
-                and trace.get(
-                    "result", {}
-                ).get("status") == "ok"
+                and trace.get("result", {}).get("status") == "ok"
             ]
 
             simulation_done = any(
                 trace.get("tool_name") == "simulate_credit"
-                and trace.get(
-                    "result", {}
-                ).get("status") == "ok"
+                and trace.get("result", {}).get("status") == "ok"
                 for trace in traces
             )
 
             if successful_rates and not simulation_done:
 
                 latest_rate = successful_rates[-1]
-
                 data = latest_rate["result"].get("data", {})
-
                 bands = data.get("rate_bands", [])
 
                 if (
@@ -103,7 +97,6 @@ def make_llm_node(model, settings):
             )
 
             if not isinstance(answer, AIMessage):
-
                 raise TypeError("Invalid model response.")
 
             return {
@@ -157,42 +150,101 @@ def merge_sources(existing, new):
         )
 
         if key not in seen:
-
             result.append(item)
             seen.add(key)
 
     return result
 
 
+def has_verified_debt_rule(previous_traces):
+
+    for trace in previous_traces:
+
+        if trace.get("tool_name") != "search_credit_documents":
+            continue
+
+        result = trace.get("result", {})
+
+        if result.get("status") != "ok":
+            continue
+
+        data = result.get("data", {})
+
+        if data.get("answerability_verified") is not True:
+            continue
+
+        passages = data.get("passages", [])
+
+        if not isinstance(passages, list) or not passages:
+            continue
+
+        valid_passage = any(
+            isinstance(passage, dict)
+            and isinstance(passage.get("text"), str)
+            and passage["text"].strip()
+            and isinstance(passage.get("source_id"), str)
+            and passage["source_id"].strip()
+            for passage in passages
+        )
+
+        if valid_passage:
+            return True
+
+    return False
+
+
 def make_tools_node(settings, executor=execute_tool):
 
-    def run_one(call):
+    def run_one(call, blocked_reason=None):
 
         start = time.perf_counter()
 
         name = call["name"]
         arguments = call["args"]
 
-        try:
-
-            result = executor(name, arguments)
-
-            content = json.dumps(
-                result,
-                ensure_ascii=False,
-                allow_nan=False,
-            )
-
-        except Exception:
+        if blocked_reason is not None:
 
             result = {
-                "status": "error",
+                "status": "needs_clarification",
                 "data": {},
                 "sources": [],
-                "message": "Tool execution failed.",
+                "message": (
+                    "debt_ratio_not_verified: "
+                    "A successful prior document search with "
+                    "verified answerability is required before "
+                    "calculating debt capacity."
+                ),
             }
 
-            content = json.dumps(result)
+        else:
+
+            try:
+
+                result = executor(name, arguments)
+
+                if not isinstance(result, dict):
+                    raise TypeError("Invalid tool result.")
+
+                json.dumps(
+                    result,
+                    ensure_ascii=False,
+                    allow_nan=False,
+                )
+
+            except Exception:
+
+                result = {
+                    "status": "error",
+                    "data": {},
+                    "sources": [],
+                    "message": "Tool execution failed.",
+                }
+
+        content = json.dumps(
+            result,
+            ensure_ascii=False,
+            allow_nan=False,
+        )
 
         elapsed = (time.perf_counter() - start) * 1000
 
@@ -241,11 +293,9 @@ def make_tools_node(settings, executor=execute_tool):
             }
 
         if len(previous) + len(calls) > settings.max_tool_calls:
-
             return reject_batch("tool_budget_exhausted")
 
         if len(calls) > settings.max_parallel_tools:
-
             return reject_batch("parallel_budget_exceeded")
 
         try:
@@ -263,18 +313,35 @@ def make_tools_node(settings, executor=execute_tool):
                 key = call_key(call["name"], call["args"])
 
                 if key in keys:
-
                     return reject_batch("repeated_tool_call")
 
                 keys.add(key)
 
         except (TypeError, ValueError, KeyError):
-
             return reject_batch("invalid_tool_call")
+
+        verified_debt_rule = has_verified_debt_rule(previous)
+
+        def execute_call(call):
+
+            blocked_reason = None
+
+            if (
+                call["name"] == "calculate_debt_capacity"
+                and not verified_debt_rule
+            ):
+                blocked_reason = "debt_ratio_not_verified"
+
+            return run_one(
+                call,
+                blocked_reason=blocked_reason,
+            )
 
         if len(calls) == 1:
 
-            outputs = [run_one(calls[0])]
+            outputs = [
+                execute_call(calls[0])
+            ]
 
         else:
 
@@ -282,7 +349,9 @@ def make_tools_node(settings, executor=execute_tool):
                 max_workers=settings.max_parallel_tools
             ) as pool:
 
-                outputs = list(pool.map(run_one, calls))
+                outputs = list(
+                    pool.map(execute_call, calls)
+                )
 
         messages = []
         traces = list(previous)
@@ -310,11 +379,9 @@ def make_tools_node(settings, executor=execute_tool):
 def finalize_node(state):
 
     if state.get("status") in FINAL_STATUSES:
-
         return {}
 
     last = state["messages"][-1]
-
     content = last.content
 
     if not isinstance(content, str):

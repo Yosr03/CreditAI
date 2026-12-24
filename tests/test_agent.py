@@ -1,4 +1,4 @@
-import json
+﻿import json
 import unittest
 
 from unittest.mock import patch
@@ -73,8 +73,15 @@ class TestAgent(unittest.TestCase):
         )
 
         runtime.start()
-
         self.addCleanup(runtime.stop)
+
+        debt_guard = patch(
+            "agent.nodes.has_verified_debt_rule",
+            return_value=True,
+        )
+
+        debt_guard.start()
+        self.addCleanup(debt_guard.stop)
 
         return model
 
