@@ -19,6 +19,7 @@ from agent.workflow import (
     get_available_payment,
 )
 from tools.registry import execute_tool
+from agent.debt_policy import find_verified_debt_rule
 from agent.rate_policy import (
     authorize_simulation_rate,
     apply_rate_provenance,
@@ -192,41 +193,16 @@ def merge_sources(existing, new):
     return result
 
 
-def has_verified_debt_rule(previous_traces):
-
-    for trace in previous_traces:
-
-        if trace.get("tool_name") != "search_credit_documents":
-            continue
-
-        result = trace.get("result", {})
-
-        if result.get("status") != "ok":
-            continue
-
-        data = result.get("data", {})
-
-        if data.get("answerability_verified") is not True:
-            continue
-
-        passages = data.get("passages", [])
-
-        if not isinstance(passages, list) or not passages:
-            continue
-
-        valid_passage = any(
-            isinstance(passage, dict)
-            and isinstance(passage.get("text"), str)
-            and passage["text"].strip()
-            and isinstance(passage.get("source_id"), str)
-            and passage["source_id"].strip()
-            for passage in passages
-        )
-
-        if valid_passage:
-            return True
-
-    return False
+def has_verified_debt_rule(
+    previous_traces,
+    question,
+    requested_ratio,
+):
+    return find_verified_debt_rule(
+        previous_traces,
+        question,
+        requested_ratio,
+    ) is not None
 
 
 def make_tools_node(settings, executor=execute_tool):
@@ -236,6 +212,7 @@ def make_tools_node(settings, executor=execute_tool):
         blocked_reason=None,
         user_assumption=False,
         rate_authorization=None,
+        documentary_rule=None,
     ):
 
         start = time.perf_counter()
@@ -309,6 +286,14 @@ def make_tools_node(settings, executor=execute_tool):
                 " Debt ratio supplied by the user as a simulation "
                 "assumption, not a verified bank condition."
             )
+
+        if (
+            documentary_rule is not None
+            and result.get("status") == "ok"
+            and isinstance(result.get("data"), dict)
+        ):
+            result["data"]["debt_ratio_origin"] = "documentary_rule"
+            result["data"]["debt_rule_evidence"] = documentary_rule
 
         if rate_authorization is not None:
             result = apply_rate_provenance(
@@ -423,6 +408,7 @@ def make_tools_node(settings, executor=execute_tool):
             blocked_reason = None
             user_assumption = False
             rate_authorization = None
+            documentary_rule = None
 
             if call["name"] == "calculate_debt_capacity":
 
@@ -431,11 +417,25 @@ def make_tools_node(settings, executor=execute_tool):
                     call["args"].get("max_debt_ratio"),
                 )
 
-                if (
-                    not user_assumption
-                    and not has_verified_debt_rule(available_traces)
-                ):
-                    blocked_reason = "debt_ratio_not_verified"
+                if not user_assumption:
+
+                    requested_ratio = call["args"].get(
+                        "max_debt_ratio"
+                    )
+
+                    if not has_verified_debt_rule(
+                        available_traces,
+                        question,
+                        requested_ratio,
+                    ):
+                        blocked_reason = "debt_ratio_not_verified"
+
+                    else:
+                        documentary_rule = find_verified_debt_rule(
+                            available_traces,
+                            question,
+                            requested_ratio,
+                        )
 
             elif call["name"] == "simulate_credit" and capacity_workflow:
 
@@ -476,6 +476,7 @@ def make_tools_node(settings, executor=execute_tool):
                 blocked_reason=blocked_reason,
                 user_assumption=user_assumption,
                 rate_authorization=rate_authorization,
+                documentary_rule=documentary_rule,
             )
 
         dependent_batch = (
@@ -494,11 +495,17 @@ def make_tools_node(settings, executor=execute_tool):
             )
         )
 
-        if dependent_batch:
+        documentary_dependency = (
+            "search_credit_documents" in current_names
+            and "calculate_debt_capacity" in current_names
+        )
+
+        if dependent_batch or documentary_dependency:
 
             ordered_calls = sorted(
                 calls,
                 key=lambda call: {
+                    "search_credit_documents": -1,
                     "get_credit_rates": 0,
                     "get_savings_plans": 0,
                     "calculate_debt_capacity": 1,

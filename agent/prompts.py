@@ -40,6 +40,13 @@ DEBT CAPACITY:
 - Use only a ratio explicitly supported by retrieved evidence
   or explicitly provided by the user as an assumption.
 - Never invent or guess a debt ratio.
+- For a documentary debt ratio, identify the exact credit product.
+- If the documented rule uses gross income, the user must confirm
+  that the supplied income is gross, not net.
+- A retrieved passage is not sufficient by itself: the ratio
+  and product must match the documented rule.
+- Never replace missing documentary evidence with an assumed
+  official bank rule.
 - If the applicable ratio cannot be established, do not call
   calculate_debt_capacity. Explain what information is missing.
 - Distinguish maximum total monthly debt from additional
