@@ -385,6 +385,22 @@ def finalize_response(
             "etre verifiee dans les documents du produit concerne."
         )
 
+    if status == "answered" and any(
+        trace.get("tool_name") == "calculate_debt_capacity"
+        and trace.get("result", {}).get("status") == "ok"
+        and trace.get("result", {}).get("data", {}).get(
+            "debt_ratio_origin"
+        ) == "user_assumption"
+        for trace in tool_calls
+    ):
+        disclosure = (
+            "Le taux d'endettement utilise est une hypothese "
+            "fournie par l'utilisateur, et non une regle bancaire verifiee."
+        )
+
+        if disclosure not in answer:
+            answer += "\n\n" + disclosure
+
     return {
         "answer": answer,
         "status": status,

@@ -6,11 +6,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 from langchain_core.messages import (
     AIMessage,
+    HumanMessage,
     SystemMessage,
     ToolMessage,
 )
 
 from agent.prompts import SYSTEM_PROMPT
+from agent.assumptions import has_explicit_debt_assumption
 from tools.registry import execute_tool
 
 
@@ -195,7 +197,7 @@ def has_verified_debt_rule(previous_traces):
 
 def make_tools_node(settings, executor=execute_tool):
 
-    def run_one(call, blocked_reason=None):
+    def run_one(call, blocked_reason=None, user_assumption=False):
 
         start = time.perf_counter()
 
@@ -239,6 +241,18 @@ def make_tools_node(settings, executor=execute_tool):
                     "sources": [],
                     "message": "Tool execution failed.",
                 }
+
+        if (
+            user_assumption
+            and result.get("status") == "ok"
+            and isinstance(result.get("data"), dict)
+        ):
+            result["data"]["debt_ratio_origin"] = "user_assumption"
+
+            result["message"] += (
+                " Debt ratio supplied by the user as a simulation "
+                "assumption, not a verified bank condition."
+            )
 
         content = json.dumps(
             result,
@@ -322,19 +336,33 @@ def make_tools_node(settings, executor=execute_tool):
 
         verified_debt_rule = has_verified_debt_rule(previous)
 
+        question = next(
+            (
+                message.content
+                for message in reversed(state["messages"])
+                if isinstance(message, HumanMessage)
+            ),
+            "",
+        )
+
         def execute_call(call):
-
             blocked_reason = None
+            user_assumption = False
 
-            if (
-                call["name"] == "calculate_debt_capacity"
-                and not verified_debt_rule
-            ):
-                blocked_reason = "debt_ratio_not_verified"
+            if call["name"] == "calculate_debt_capacity":
+
+                user_assumption = has_explicit_debt_assumption(
+                    question,
+                    call["args"].get("max_debt_ratio"),
+                )
+
+                if not verified_debt_rule and not user_assumption:
+                    blocked_reason = "debt_ratio_not_verified"
 
             return run_one(
                 call,
                 blocked_reason=blocked_reason,
+                user_assumption=user_assumption,
             )
 
         if len(calls) == 1:
