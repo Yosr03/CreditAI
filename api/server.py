@@ -87,3 +87,8 @@ def chat(request: ChatRequest) -> ChatResponse:
 from api.finance import router as finance_router
 
 app.include_router(finance_router)
+
+
+from api.catalog import router as catalog_router
+
+app.include_router(catalog_router)

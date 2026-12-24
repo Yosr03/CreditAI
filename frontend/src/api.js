@@ -75,3 +75,33 @@ export async function sendFinancialRequest(endpoint, payload) {
 
   return result;
 }
+
+
+async function catalogRequest(path, options = {}) {
+    const response = await fetch(path, options);
+
+    if (!response.ok) {
+        throw new Error(
+            `Service indisponible (${response.status}).`
+        );
+    }
+
+    return response.json();
+}
+
+export function getCatalog() {
+    return catalogRequest('/api/catalog');
+}
+
+export function searchDocuments(query, exactReference = '') {
+    return catalogRequest('/api/documents/search', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            query,
+            exact_reference: exactReference.trim() || null,
+        }),
+    });
+}

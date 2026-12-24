@@ -1,3 +1,8 @@
+import { CatalogPage, DocumentsPage } from './Catalog';
+import {
+    Landmark as CatalogIcon,
+    Search as DocumentsIcon,
+} from 'lucide-react';
 import { Calculator, Wallet } from 'lucide-react';
 import Finance from './Finance';
 import { useEffect, useState } from 'react';
@@ -205,6 +210,24 @@ function App() {
             <Wallet size={19} />
             Capacité de remboursement
           </button>
+        <button
+            type="button"
+            className={`bank-nav-button ${page === 'catalog' ? 'active' : ''}`}
+            onClick={() => setPage('catalog')}
+          >
+            <CatalogIcon size={20} />
+            Catalogue bancaire
+          </button>
+
+          <button
+            type="button"
+            className={`bank-nav-button ${page === 'documents' ? 'active' : ''}`}
+            onClick={() => setPage('documents')}
+          >
+            <DocumentsIcon size={20} />
+            Recherche documentaire
+          </button>
+
         </nav>
 
         <div className="sidebar-bottom">
@@ -227,7 +250,7 @@ function App() {
                   ? 'Simulateur de crédit'
                   : page === 'capacity'
                     ? 'Capacité de remboursement'
-                    : 'Observabilité NLP'}
+                    : page === 'catalog' ? 'Catalogue bancaire' : page === 'documents' ? 'Recherche documentaire' : 'Observabilité NLP'}
             </h2>
 
             <p>Recherche documentaire et simulations financières</p>
@@ -369,6 +392,10 @@ function App() {
         {(page === 'simulation' || page === 'capacity') && (
           <Finance key={page} mode={page} />
         )}
+        {page === 'catalog' && <CatalogPage />}
+
+        {page === 'documents' && <DocumentsPage />}
+
         {page === 'observability' && (
           <section className="workspace">
             <h1>Dernière exécution agentique</h1>

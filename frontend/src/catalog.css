@@ -1,0 +1,366 @@
+.bank-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 34px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #153549;
+}
+
+.bank-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bank-heading h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 0 0 6px;
+}
+
+.bank-heading p {
+    margin: 0;
+    color: #637c89;
+}
+
+.bank-heading-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #e0efea;
+    color: #28766b;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.bank-notice {
+    padding: 15px 18px;
+    background: #e4f0ec;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: #365b61;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bank-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.bank-warning {
+    background: #fff3dc;
+    color: #805819;
+}
+
+.bank-card {
+    background: #fff;
+    border: 1px solid #e0e5e8;
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.bank-card h2 {
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+.bank-card > .bank-notice {
+    margin: 14px 0;
+}
+
+.bank-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.bank-stats span {
+    display: block;
+    color: #647d89;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.bank-stats strong {
+    font-size: 28px;
+    color: #153549;
+    overflow-wrap: anywhere;
+}
+
+.bank-stats .bank-stat-text {
+    font-size: 17px;
+}
+
+.bank-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 18px 0 5px;
+}
+
+.bank-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.bank-table th {
+    background: #edf3f4;
+    padding: 14px 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    min-width: 85px;
+}
+
+.bank-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f2;
+    white-space: nowrap;
+}
+
+.bank-table tr:hover td {
+    background: #f8fbfa;
+}
+
+.bank-table small {
+    display: block;
+    color: #71858e;
+    margin-top: 6px;
+}
+
+.bank-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #25685e;
+    background: #e3f1eb;
+}
+
+.bank-tag-warning {
+    background: #fff0d1;
+    color: #855b18;
+}
+
+.bank-muted {
+    color: #647a87;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.bank-filters {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.bank-filters label,
+.bank-search-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bank-filters select,
+.bank-search-form input,
+.bank-search-form textarea {
+    background: #f8fafb;
+    border: 1px solid #dbe3e7;
+    border-radius: 9px;
+    padding: 13px 15px;
+    color: #153549;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.bank-filters select {
+    min-width: 210px;
+}
+
+.bank-search-form input,
+.bank-search-form textarea {
+    width: 100%;
+}
+
+.bank-search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.bank-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bank-examples button {
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    color: #35665f;
+    background: #edf5f2;
+    border: 1px solid #e0ebe7;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.bank-primary {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 9px;
+    padding: 14px 20px;
+    background: #317b71;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bank-primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.bank-loading {
+    padding: 26px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #317b71;
+}
+
+.bank-spinner {
+    animation: bank-spin 1s linear infinite;
+}
+
+@keyframes bank-spin {
+    to { transform: rotate(360deg); }
+}
+
+.bank-sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.bank-source {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f5f8f9;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.bank-source svg {
+    flex-shrink: 0;
+}
+
+.bank-source p {
+    margin: 5px 0 10px;
+}
+
+.bank-source-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #297568;
+    margin-top: 12px;
+}
+
+.bank-passage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bank-passage-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.bank-identifiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: #597783;
+    overflow-wrap: anywhere;
+}
+
+.bank-identifiers span {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #eff3f5;
+}
+
+.bank-passage-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-top: 20px;
+}
+
+.bank-nav-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 15px 16px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #d7e5ed;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bank-nav-button:hover,
+.bank-nav-button.active {
+    background: #245466;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .bank-stats,
+    .bank-sources {
+        grid-template-columns: 1fr;
+    }
+
+    .bank-page {
+        padding: 22px 14px 40px;
+    }
+
+    .bank-card {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bank-spinner {
+        animation: none;
+    }
+}
