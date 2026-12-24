@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from langchain_core.messages import SystemMessage, HumanMessage
 
 from agent.llm_factory import create_llm
+from agent.financial_response import render_grounded_financial_answer
 
 
 FINAL_STATUSES = {
@@ -369,6 +370,7 @@ def finalize_response(
     draft,
     predicted_status,
     tool_calls,
+    question=None,
 ):
 
     sources = collect_verified_sources(tool_calls)
@@ -448,6 +450,21 @@ def finalize_response(
             "effectue : la regle bancaire applicable doit d'abord "
             "etre verifiee dans les documents du produit concerne."
         )
+
+    if (
+        question is not None
+        and status == "answered"
+        and reason == "classified"
+    ):
+        grounded = render_grounded_financial_answer(
+            question,
+            tool_calls,
+        )
+
+        if grounded is not None:
+            answer = grounded["answer"]
+            status = grounded["status"]
+            reason = grounded["stop_reason"]
 
     optimized = [
         trace.get("result", {}).get("data", {})
@@ -719,6 +736,7 @@ def make_hybrid_finalize_node(settings, classifier=None):
             draft,
             predicted,
             traces,
+            question=question,
         )
 
         if (
