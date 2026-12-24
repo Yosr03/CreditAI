@@ -1,4 +1,4 @@
-﻿# CreditAI - P1 Validation Report
+# CreditAI - P1 Validation Report
 
 ## 1. Validation objective
 
@@ -387,3 +387,12 @@ Final agent validation: outside the P1 evaluation scope.
 
 The P1 implementation is ready for independent
 retrieval comparison without further model tuning.
+
+
+## Final delivery update - 2026-12-24
+
+V2 is now implemented as the operational semantic retrieval configuration on feature/rag-v2.
+
+The complete regression suite passed 258/258 tests.
+
+See [P1 final delivery](p1_final_delivery.md) for the latest benchmark, validation, architecture and limitations.

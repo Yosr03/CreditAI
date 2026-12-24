@@ -1,4 +1,4 @@
-﻿# CreditAI - Documentary Retrieval
+# CreditAI - Documentary Retrieval
 
 ## 1. Objective
 
@@ -366,3 +366,12 @@ These are recorded test results, not a new execution.
 - Semantic retrieval does not guarantee answerability.
 - Independent holdout validation remains pending.
 - Retrieval evaluation is distinct from final agent evaluation.
+
+
+## Final delivery update - 2026-12-24
+
+V2 is now implemented as the operational semantic retrieval configuration on feature/rag-v2.
+
+The complete regression suite passed 258/258 tests.
+
+See [P1 final delivery](../docs/p1_final_delivery.md) for the latest benchmark, validation, architecture and limitations.

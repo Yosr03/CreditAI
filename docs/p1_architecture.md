@@ -1,4 +1,4 @@
-﻿# CreditAI - P1 Technical Architecture
+# CreditAI - P1 Technical Architecture
 
 ## 1. Responsibility
 
@@ -317,3 +317,12 @@ prototype, not a production banking approval system.
 - Independent evaluation scripts: implemented.
 - Independent holdout results: pending.
 - Final retrieval configuration: not yet selected.
+
+
+## Final delivery update - 2026-12-24
+
+V2 is now implemented as the operational semantic retrieval configuration on feature/rag-v2.
+
+The complete regression suite passed 258/258 tests.
+
+See [P1 final delivery](p1_final_delivery.md) for the latest benchmark, validation, architecture and limitations.

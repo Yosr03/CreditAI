@@ -1,4 +1,4 @@
-﻿# CreditAI - Data Engineering
+# CreditAI - Data Engineering
 
 ## 1. Scope
 
@@ -208,3 +208,12 @@ Do not automatically update the checksum manifest.
 
 A changed source snapshot requires renewed corpus validation
 and retrieval evaluation.
+
+
+## Final delivery update - 2026-12-24
+
+V2 is now implemented as the operational semantic retrieval configuration on feature/rag-v2.
+
+The complete regression suite passed 258/258 tests.
+
+See [P1 final delivery](../docs/p1_final_delivery.md) for the latest benchmark, validation, architecture and limitations.

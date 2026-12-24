@@ -13,7 +13,8 @@ from rag.schemas import (
 
 logger = logging.getLogger(__name__)
 
-TOP_K = 20
+RETRIEVAL_VARIANT = "v2"
+TOP_K = 10
 TOP_N = 4
 
 
@@ -100,7 +101,8 @@ def search_documents(
 
             retriever = build_langchain_retriever(
                 top_k=TOP_K,
-                top_n=TOP_N
+                top_n=TOP_N,
+                variant=RETRIEVAL_VARIANT
             )
 
             documents = retriever.invoke(query)

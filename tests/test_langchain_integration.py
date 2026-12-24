@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from unittest.mock import patch
 
 from rag.pipeline import search_documents
@@ -9,7 +9,7 @@ class TestLangChainIntegration(unittest.TestCase):
 
     def test_semantic_uses_langchain(self):
 
-        retriever = build_langchain_retriever()
+        retriever = build_langchain_retriever(variant="v2")
 
         with patch(
             "rag.pipeline.build_langchain_retriever"
@@ -24,7 +24,7 @@ class TestLangChainIntegration(unittest.TestCase):
             )
 
             factory.assert_called_once_with(
-                top_k=20, top_n=4
+                top_k=10, top_n=4, variant="v2"
             )
 
             factory.return_value.invoke.assert_called_once()

@@ -1,11 +1,12 @@
-﻿import math
+import math
 import unittest
 
 from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 
 from rag.langchain_retriever import build_langchain_retriever
-from rag.pipeline import search_documents
+from rag.runtime import get_vector_store
+from rag.reranker import rerank
 
 
 class TestLangChainRetriever(unittest.TestCase):
@@ -95,10 +96,13 @@ class TestLangChainRetriever(unittest.TestCase):
         for query in queries:
             with self.subTest(query=query):
 
-                baseline = search_documents(query)
-                self.assertEqual(baseline["status"], "ok")
+                store = get_vector_store("v1")
 
-                passages = baseline["data"]["passages"]
+                passages = rerank(
+                    query,
+                    store.search(query, top_k=20),
+                    top_n=4
+                )
                 docs = self.retriever.invoke(query)
 
                 self.assertEqual(len(docs), len(passages))
@@ -123,7 +127,7 @@ class TestLangChainRetriever(unittest.TestCase):
                     self.assertTrue(
                         math.isclose(
                             doc.metadata["reranker_score"],
-                            passage["score"],
+                            passage["reranker_score"],
                             rel_tol=1e-5,
                             abs_tol=1e-5
                         )

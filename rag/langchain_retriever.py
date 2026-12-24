@@ -1,4 +1,4 @@
-﻿from typing import Any
+from typing import Any
 
 from pydantic import ConfigDict, Field
 
@@ -68,12 +68,22 @@ class CreditDocumentRetriever(BaseRetriever):
 
 
 def build_langchain_retriever(
-    top_k: int = 20,
-    top_n: int = 4
+    top_k: int | None = None,
+    top_n: int = 4,
+    *,
+    variant: str = "v1"
 ) -> CreditDocumentRetriever:
 
+    if variant not in ("v1", "v2"):
+        raise ValueError(
+            f"Unsupported retrieval variant: {variant}"
+        )
+
+    if top_k is None:
+        top_k = 20 if variant == "v1" else 10
+
     return CreditDocumentRetriever(
-        vector_store=get_vector_store(),
+        vector_store=get_vector_store(variant),
         top_k=top_k,
         top_n=top_n
     )

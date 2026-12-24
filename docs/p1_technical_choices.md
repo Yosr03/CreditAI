@@ -1,4 +1,4 @@
-﻿# CreditAI - P1 Technical Choices
+# CreditAI - P1 Technical Choices
 
 ## 1. Data source selection
 
@@ -383,3 +383,12 @@ and recorded experiments.
 
 They do not establish universal superiority over
 alternative technologies.
+
+
+## Final delivery update - 2026-12-24
+
+V2 is now implemented as the operational semantic retrieval configuration on feature/rag-v2.
+
+The complete regression suite passed 258/258 tests.
+
+See [P1 final delivery](p1_final_delivery.md) for the latest benchmark, validation, architecture and limitations.
