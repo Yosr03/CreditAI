@@ -1,3 +1,10 @@
+import { CatalogPage, DocumentsPage } from './Catalog';
+import {
+    Landmark as CatalogIcon,
+    Search as DocumentsIcon,
+} from 'lucide-react';
+import { Calculator, Wallet } from 'lucide-react';
+import Finance from './Finance';
 import { useEffect, useState } from 'react';
 
 import {
@@ -188,6 +195,39 @@ function App() {
             <Workflow size={19} />
             Observabilité NLP
           </button>
+          <button
+            className={page === 'simulation' ? 'nav active' : 'nav'}
+            onClick={() => setPage('simulation')}
+          >
+            <Calculator size={19} />
+            Simulateur de crédit
+          </button>
+
+          <button
+            className={page === 'capacity' ? 'nav active' : 'nav'}
+            onClick={() => setPage('capacity')}
+          >
+            <Wallet size={19} />
+            Capacité de remboursement
+          </button>
+        <button
+            type="button"
+            className={`bank-nav-button ${page === 'catalog' ? 'active' : ''}`}
+            onClick={() => setPage('catalog')}
+          >
+            <CatalogIcon size={20} />
+            Catalogue bancaire
+          </button>
+
+          <button
+            type="button"
+            className={`bank-nav-button ${page === 'documents' ? 'active' : ''}`}
+            onClick={() => setPage('documents')}
+          >
+            <DocumentsIcon size={20} />
+            Recherche documentaire
+          </button>
+
         </nav>
 
         <div className="sidebar-bottom">
@@ -206,7 +246,11 @@ function App() {
             <h2>
               {page === 'assistant'
                 ? 'Assistant immobilier'
-                : 'Observabilité NLP'}
+                : page === 'simulation'
+                  ? 'Simulateur de crédit'
+                  : page === 'capacity'
+                    ? 'Capacité de remboursement'
+                    : page === 'catalog' ? 'Catalogue bancaire' : page === 'documents' ? 'Recherche documentaire' : 'Observabilité NLP'}
             </h2>
 
             <p>Recherche documentaire et simulations financières</p>
@@ -344,6 +388,13 @@ function App() {
             </form>
           </section>
         )}
+
+        {(page === 'simulation' || page === 'capacity') && (
+          <Finance key={page} mode={page} />
+        )}
+        {page === 'catalog' && <CatalogPage />}
+
+        {page === 'documents' && <DocumentsPage />}
 
         {page === 'observability' && (
           <section className="workspace">

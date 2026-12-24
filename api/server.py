@@ -82,3 +82,13 @@ def chat(request: ChatRequest) -> ChatResponse:
             status_code=503,
             detail="Le moteur CreditAI est temporairement indisponible.",
         ) from None
+
+
+from api.finance import router as finance_router
+
+app.include_router(finance_router)
+
+
+from api.catalog import router as catalog_router
+
+app.include_router(catalog_router)
