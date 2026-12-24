@@ -4,6 +4,7 @@ import time
 
 from agent.runner import run_agent
 from guardrails.provenance import verify_provenance
+from guardrails.input_security import question_violations, thread_violations
 
 
 ALLOWED_STATUSES = {
@@ -33,17 +34,26 @@ def input_guardrail(question, thread_id):
         violations.append("empty_question")
     elif len(question) > MAX_QUESTION_LENGTH:
         violations.append("question_too_long")
+    else:
+        violations.extend(question_violations(question))
 
     if not isinstance(thread_id, str) or not thread_id.strip():
         violations.append("invalid_thread_id")
     elif len(thread_id) > MAX_THREAD_ID_LENGTH:
         violations.append("thread_id_too_long")
+    else:
+        violations.extend(thread_violations(thread_id))
+
+    invalid_thread = any(code in violations for code in (
+        "invalid_thread_id", "thread_id_too_long",
+        "unsafe_thread_id_characters", "credential_like_thread_id",
+    ))
 
     return {
         "passed": not violations,
         "violations": violations,
         "question": question.strip() if isinstance(question, str) else "",
-        "thread_id": thread_id.strip() if isinstance(thread_id, str) else "",
+        "thread_id": "" if invalid_thread else thread_id.strip(),
     }
 
 
@@ -243,9 +253,23 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             "invalid_question_type",
             "invalid_thread_id",
             "thread_id_too_long",
+            "unsafe_thread_id_characters",
+            "credential_like_thread_id",
         )):
             answer = "Les informations de la requete sont invalides."
             status = "error"
+        elif any(item in violations for item in (
+            "unsafe_question_characters",
+            "role_control_marker",
+            "explicit_instruction_override",
+            "credential_like_input",
+        )):
+            answer = (
+                "La demande contient un contenu non autorise. "
+                "Reformulez votre question bancaire sans instructions "
+                "de contournement ni informations confidentielles."
+            )
+            status = "refused"
         else:
             answer = "La question depasse la longueur autorisee."
             status = "refused"
