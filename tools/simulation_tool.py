@@ -13,6 +13,21 @@ from tools.common import (
 )
 
 
+def annuity_factor(duration_months, annual_rate):
+    # Shared numerical kernel.
+    # The caller controls decimal precision and validates inputs.
+
+    r = annual_rate / Decimal("1200")
+
+    if r == 0:
+        return Decimal(duration_months)
+
+    return (
+        Decimal("1")
+        - (Decimal("1") + r) ** (-duration_months)
+    ) / r
+
+
 def simulate_credit(
     duration_months: int,
     annual_nominal_rate_pct: float,
@@ -64,15 +79,7 @@ def simulate_credit(
             ctx.prec = 50
 
             n = duration_months
-            r = annual_rate / Decimal("1200")
-
-            if r == 0:
-                factor = Decimal(n)
-            else:
-                factor = (
-                    Decimal("1")
-                    - (Decimal("1") + r) ** (-n)
-                ) / r
+            factor = annuity_factor(n, annual_rate)
 
             if amount_tnd is not None:
                 mode = "direct"

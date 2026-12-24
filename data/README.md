@@ -35,8 +35,8 @@ Raw documents must be collected locally before extraction.
 - Official HOME_DIRECT rates not yet verified.
 - HOME_SAVINGS rate integration pending.
 - Official rate effective dates unknown.
-- PDF extraction pending.
-- RAG integration pending.
+- SRC005 PDF extraction implemented through a manual visual summary; not OCR.
+- Generated corpus integrated into the RAG pipeline; local test suite passed.
 
 ## Document preparation pipeline
 
@@ -130,7 +130,7 @@ temporary directory and matched the reference SHA-256 snapshot.
 The same three SHA-256 checksums were independently
 confirmed on the Agent and Tools integration environment.
 
-Security and retry tests: 16/16 passed.
+Security and retry tests: 22/22 passed.
 
 ### Troubleshooting
 
