@@ -3,6 +3,7 @@ import math
 import time
 
 from agent.runner import run_agent
+from guardrails.provenance import verify_provenance
 
 
 ALLOWED_STATUSES = {
@@ -276,6 +277,10 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             agent_result,
             input_result["thread_id"],
         )
+        if output_result["passed"]:
+            output_result = verify_provenance(
+                output_result["result"], SYNTHETIC_WARNING
+            )
     except Exception:
         # Fail closed even if a validator itself fails unexpectedly.
         return _error_result(
