@@ -5,6 +5,7 @@ import time
 from agent.runner import run_agent
 from guardrails.provenance import verify_provenance
 from guardrails.input_security import question_violations, thread_violations
+from guardrails.nemo_rails import check_nemo
 
 
 ALLOWED_STATUSES = {
@@ -220,7 +221,7 @@ def output_guardrail(result, expected_thread_id):
     }
 
 
-def _error_result(thread_id, answer, status, violations, start, llm_calls=0):
+def _error_result(thread_id, answer, status, violations, start, llm_calls=0, *, nemo_input="not_run", nemo_output="not_run"):
     return {
         "answer": answer,
         "status": status,
@@ -232,6 +233,7 @@ def _error_result(thread_id, answer, status, violations, start, llm_calls=0):
         "guardrails": {
             "passed": False,
             "violations": violations,
+            "nemo": {"input": nemo_input, "output": nemo_output},
         },
     }
 
@@ -282,6 +284,17 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             start,
         )
 
+    nemo_input = check_nemo("input", input_result["question"])
+    if nemo_input != "passed":
+        return _error_result(
+            input_result["thread_id"],
+            "La demande ne passe pas la verification NeMo.",
+            "refused" if nemo_input == "blocked" else "error",
+            ["nemo_input_" + nemo_input],
+            start,
+            nemo_input=nemo_input,
+        )
+
     try:
         agent_result = run_agent(
             input_result["question"],
@@ -294,6 +307,7 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             "error",
             ["agent_execution_error"],
             start,
+            nemo_input="passed",
         )
 
     try:
@@ -313,6 +327,7 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             "error",
             ["output_guardrail_exception"],
             start,
+            nemo_input="passed",
         )
 
     if not output_result["passed"]:
@@ -331,9 +346,22 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             output_result["violations"],
             start,
             llm_calls,
+            nemo_input="passed",
         )
 
     final_result = output_result["result"]
+    nemo_output = check_nemo("output", final_result["answer"])
+    if nemo_output != "passed":
+        return _error_result(
+            input_result["thread_id"],
+            "La reponse ne passe pas la verification NeMo.",
+            "refused" if nemo_output == "blocked" else "error",
+            ["nemo_output_" + nemo_output],
+            start,
+            final_result["llm_calls"],
+            nemo_input="passed",
+            nemo_output=nemo_output,
+        )
     final_result["latency_ms"] = round(
         (time.perf_counter() - start) * 1000,
         3,
@@ -341,6 +369,7 @@ def run_pipeline(question: str, thread_id: str) -> dict:
     final_result["guardrails"] = {
         "passed": True,
         "violations": [],
+        "nemo": {"input": "passed", "output": "passed"},
     }
 
     return final_result
