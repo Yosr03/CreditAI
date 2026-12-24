@@ -42,6 +42,13 @@ Thumbs.db
 
 # Downloaded source documents (local snapshots)
 data/raw/documents/*
+!/data/raw/documents/.gitkeep
 
 # Generated documentary corpus and intermediate files
-data/curated/*
+/data/curated/
+/data/processed/faiss/
+
+# Frontend generated files
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
