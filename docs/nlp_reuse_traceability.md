@@ -188,3 +188,122 @@ Cette distinction garantit la transparence de notre
 
 démarche scientifique et pédagogique.
 
+
+## Retrospective TP2 completion - 2026-12-24
+
+### Context
+
+The original Sahla TP2 final exercise had not been completed
+before CreditAI development.
+
+It was completed retrospectively on December 24, 2026,
+in a separate Python environment.
+
+This chronology is explicitly documented to avoid claiming
+historical reuse that did not occur.
+
+### Completed deliverable
+
+- Notebook: TP2_Sahla_Complete.ipynb
+- Corpus: 160 customer reviews
+- Languages: French and Tunisian Arabizi
+- Five evaluation queries per language
+- Five retrieval architectures
+- Precision@5 and Mean Reciprocal Rank
+- Standard error and comparative analysis
+- Exact reference evaluation
+
+### Evaluated architectures
+
+1. BM25
+2. Dense retrieval
+3. Reciprocal Rank Fusion
+4. BM25 followed by cross-encoder reranking
+5. RRF followed by cross-encoder reranking
+
+### Experimental results
+
+| Architecture | French P@5 | French MRR | Arabizi P@5 | Arabizi MRR |
+|---|---:|---:|---:|---:|
+| BM25 | 0.48 | 0.7667 | 0.20 | 0.2132 |
+| Dense | 0.44 | 0.8500 | 0.32 | 0.5106 |
+| RRF | 0.48 | 0.9000 | 0.28 | 0.4315 |
+| BM25 + Cross-encoder | 0.52 | 0.8000 | 0.32 | 0.4132 |
+| RRF + Cross-encoder | 0.60 | 0.8000 | 0.36 | 0.3839 |
+
+The hybrid reranked architecture achieved the highest
+observed Precision@5 in both languages.
+
+However, the measured differences do not establish
+statistically supported superiority under the exercise's
+comparison criterion.
+
+All five architectures retrieved the tested exact
+reference at rank one.
+
+A single exact-reference example does not establish
+general reliability for arbitrary identifiers.
+
+### Actual component reuse
+
+Component: rag/reranker.py
+
+Source branch: feature/rag-v2
+
+Source commit:
+
+5d61ac15f4ad5c67b7e80339ae8a45c313b9f8d9
+
+SHA-256:
+
+86D460CC85B7139A19EBAAEF96E8B0316D4C45D594F741F6D33AC59DAD3CB7DE
+
+The original CreditAI reranker was copied without
+modification into the separate TP2 environment.
+
+An adapter converted TP2 candidate documents into the
+input format expected by the CreditAI reranker.
+
+Four aggregate metric comparisons passed:
+
+- French BM25 + Cross-encoder.
+- French RRF + Cross-encoder.
+- Arabizi BM25 + Cross-encoder.
+- Arabizi RRF + Cross-encoder.
+
+The comparisons establish aggregate metric equivalence,
+not necessarily identical per-query rankings.
+
+### Review and delivery
+
+The team integration lead reviewed the initial archive
+and confirmed the consistency of the results, the
+reranker checksum and the four reuse comparisons.
+
+Two requested corrections were addressed:
+
+- Recorded output for Example 12.
+- Clarified dense retrieval performance on exact references.
+
+Final archive:
+
+TP2_Sahla_Delivery_Final.zip
+
+The corrected archive was delivered to the integration lead.
+
+### Compliance interpretation
+
+The completed TP2 demonstrates actual component reuse
+from CreditAI to TP2 and compatibility between both
+retrieval architectures.
+
+It does not establish that a previously completed TP2
+deliverable was reused during CreditAI development.
+
+The retrospective exercise remains separate from the
+CreditAI independent retrieval benchmark.
+
+No frozen CreditAI retrieval configuration was modified.
+
+The final V1/V2/V3 selection remains pending independent
+holdout evaluation.
