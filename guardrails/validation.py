@@ -1,4 +1,5 @@
-﻿import math
+import json
+import math
 import time
 
 from agent.runner import run_agent
@@ -45,6 +46,41 @@ def input_guardrail(question, thread_id):
     }
 
 
+def _finite_nonnegative(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and value >= 0
+    except (OverflowError, ValueError, TypeError):
+        return False
+
+
+def _trace_violations(trace, index):
+    prefix = f"tool_call:{index}"
+    if not isinstance(trace, dict):
+        return [f"{prefix}:invalid_trace"]
+    violations = []
+    if not isinstance(trace.get("tool_name"), str) or not trace["tool_name"].strip():
+        violations.append(f"{prefix}:invalid_tool_name")
+    if not isinstance(trace.get("arguments"), dict):
+        violations.append(f"{prefix}:invalid_arguments")
+    if not _finite_nonnegative(trace.get("latency_ms")):
+        violations.append(f"{prefix}:invalid_latency")
+    result = trace.get("result")
+    if not isinstance(result, dict):
+        return violations + [f"{prefix}:invalid_result"]
+    if not isinstance(result.get("status"), str) or not result["status"].strip():
+        violations.append(f"{prefix}:invalid_result_status")
+    if not isinstance(result.get("data"), dict):
+        violations.append(f"{prefix}:invalid_result_data")
+    if not isinstance(result.get("message"), str):
+        violations.append(f"{prefix}:invalid_result_message")
+    sources = result.get("sources")
+    if not isinstance(sources, list) or any(not isinstance(item, dict) for item in sources):
+        violations.append(f"{prefix}:invalid_result_sources")
+    return violations
+
+
 def output_guardrail(result, expected_thread_id):
     """Validate the agent response and shared source metadata."""
 
@@ -72,7 +108,7 @@ def output_guardrail(result, expected_thread_id):
     if not isinstance(result["answer"], str) or not result["answer"].strip():
         violations.append("Answer must be a non-empty string.")
 
-    if result["status"] not in ALLOWED_STATUSES:
+    if not isinstance(result["status"], str) or result["status"] not in ALLOWED_STATUSES:
         violations.append("Invalid response status.")
 
     if not isinstance(result["sources"], list):
@@ -104,7 +140,7 @@ def output_guardrail(result, expected_thread_id):
                 if not isinstance(value, str) or not value.strip():
                     violations.append(f"{prefix} has invalid {field}.")
 
-            if source["source_type"] not in allowed_source_types:
+            if not isinstance(source["source_type"], str) or source["source_type"] not in allowed_source_types:
                 violations.append(f"{prefix} has invalid source_type.")
 
             page = source["page"]
@@ -126,22 +162,27 @@ def output_guardrail(result, expected_thread_id):
 
     if not isinstance(result["tool_calls"], list):
         violations.append("Tool calls must be a list.")
+    else:
+        for index, trace in enumerate(result["tool_calls"]):
+            violations.extend(_trace_violations(trace, index))
 
     calls = result["llm_calls"]
     if isinstance(calls, bool) or not isinstance(calls, int) or calls < 0:
         violations.append("invalid_llm_calls")
 
     latency = result["latency_ms"]
-    if (
-        isinstance(latency, bool)
-        or not isinstance(latency, (int, float))
-        or not math.isfinite(latency)
-        or latency < 0
-    ):
+    if not _finite_nonnegative(latency):
         violations.append("latency_ms must be a finite non-negative number.")
 
-    if result["thread_id"] != expected_thread_id:
+    if not isinstance(result["thread_id"], str) or result["thread_id"] != expected_thread_id:
         violations.append("thread_id_mismatch")
+
+    # Do not let non-serializable objects, cycles or non-finite values escape
+    # into FastAPI/React. This checks the complete wire representation.
+    try:
+        json.dumps(result, ensure_ascii=True, allow_nan=False)
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        violations.append("invalid_json_payload")
 
     if violations:
         return {"passed": False, "violations": violations, "result": None}
@@ -230,10 +271,20 @@ def run_pipeline(question: str, thread_id: str) -> dict:
             start,
         )
 
-    output_result = output_guardrail(
-        agent_result,
-        input_result["thread_id"],
-    )
+    try:
+        output_result = output_guardrail(
+            agent_result,
+            input_result["thread_id"],
+        )
+    except Exception:
+        # Fail closed even if a validator itself fails unexpectedly.
+        return _error_result(
+            input_result["thread_id"],
+            "La reponse produite n'a pas passe les controles de validation.",
+            "error",
+            ["output_guardrail_exception"],
+            start,
+        )
 
     if not output_result["passed"]:
         llm_calls = (
