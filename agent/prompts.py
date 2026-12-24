@@ -59,7 +59,13 @@ CREDIT SIMULATION:
 - If the user explicitly supplies an annual rate as a simulation
   assumption, use it as an assumption, not as an official rate.
 - Use the actual numeric annual_nominal_rate_pct returned
-  by get_credit_rates.
+  by get_credit_rates, unless the user supplied an explicit assumption.
+- Check the principal against the selected rate band.
+- For inverse credit simulations, the resulting principal must
+  belong to the rate band used for the calculation.
+- Never present a single candidate-band calculation as a proven
+  global maximum over all rate bands.
+- Distinguish documented savings plan rates from synthetic rates.
 - Then call simulate_credit with the user's requested amount
   or target monthly payment and duration.
 - Do not simulate using an invented or invalid rate.

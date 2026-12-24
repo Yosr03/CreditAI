@@ -322,6 +322,21 @@ def resolve_status(predicted_status, tool_calls):
     ):
         return "needs_clarification", "capacity_simulation_incomplete"
 
+    if (
+        any(
+            trace.get("result", {}).get("status") == "needs_clarification"
+            and trace.get("result", {}).get("message", "").startswith(
+                "rate_"
+            )
+            for trace in simulation_traces
+        )
+        and not any(
+            trace.get("result", {}).get("status") == "ok"
+            for trace in simulation_traces
+        )
+    ):
+        return "needs_clarification", "simulation_rate_not_verified"
+
     if "error" in statuses and not has_success:
         return "error", "tool_failure"
 
@@ -397,6 +412,13 @@ def finalize_response(
             "disponibles dans les sources consultees."
         )
 
+    elif reason == "simulation_rate_not_verified":
+        answer = (
+            "La simulation ne peut pas etre finalisee avec ce taux. "
+            "Un taux hypothetique explicite ou une source de taux "
+            "compatible avec le montant et la duree est necessaire."
+        )
+
     elif reason == "capacity_simulation_incomplete":
         answer = (
             "La simulation inverse ne peut pas etre terminee : "
@@ -426,6 +448,42 @@ def finalize_response(
 
         if disclosure not in answer:
             answer += "\n\n" + disclosure
+
+    if status == "answered":
+
+        simulations = [
+            trace.get("result", {}).get("data", {})
+            for trace in tool_calls
+            if trace.get("tool_name") == "simulate_credit"
+            and trace.get("result", {}).get("status") == "ok"
+        ]
+
+        if any(
+            data.get("rate_origin") == "user_assumption"
+            for data in simulations
+        ):
+            disclosure = (
+                "Le taux annuel utilise est une hypothese de "
+                "simulation fournie par l'utilisateur, "
+                "et non un taux bancaire officiel."
+            )
+
+            if disclosure not in answer:
+                answer += "\n\n" + disclosure
+
+        if any(
+            data.get("rate_origin") == "synthetic_rate_grid"
+            and data.get("mode") == "inverse"
+            for data in simulations
+        ):
+            disclosure = (
+                "Ce calcul concerne une tranche de taux synthetique. "
+                "Le maximum global sur toutes les tranches "
+                "n'est pas etabli par ce seul calcul."
+            )
+
+            if disclosure not in answer:
+                answer += "\n\n" + disclosure
 
     return {
         "answer": answer,

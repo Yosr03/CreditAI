@@ -19,6 +19,10 @@ from agent.workflow import (
     get_available_payment,
 )
 from tools.registry import execute_tool
+from agent.rate_policy import (
+    authorize_simulation_rate,
+    apply_rate_provenance,
+)
 
 
 FINAL_STATUSES = {
@@ -227,7 +231,12 @@ def has_verified_debt_rule(previous_traces):
 
 def make_tools_node(settings, executor=execute_tool):
 
-    def run_one(call, blocked_reason=None, user_assumption=False):
+    def run_one(
+        call,
+        blocked_reason=None,
+        user_assumption=False,
+        rate_authorization=None,
+    ):
 
         start = time.perf_counter()
 
@@ -240,6 +249,10 @@ def make_tools_node(settings, executor=execute_tool):
                 "debt_ratio_not_verified": (
                     "A verified documentary rule or an explicit "
                     "user debt ratio assumption is required."
+                ),
+                "rate_not_verified": (
+                    "The requested annual rate is not supported by "
+                    "a matching user assumption or authorized rate source."
                 ),
                 "capacity_required": (
                     "A unique successful debt capacity calculation "
@@ -295,6 +308,12 @@ def make_tools_node(settings, executor=execute_tool):
             result["message"] += (
                 " Debt ratio supplied by the user as a simulation "
                 "assumption, not a verified bank condition."
+            )
+
+        if rate_authorization is not None:
+            result = apply_rate_provenance(
+                result,
+                rate_authorization,
             )
 
         content = json.dumps(
@@ -403,6 +422,7 @@ def make_tools_node(settings, executor=execute_tool):
         def execute_call(call, available_traces):
             blocked_reason = None
             user_assumption = False
+            rate_authorization = None
 
             if call["name"] == "calculate_debt_capacity":
 
@@ -438,26 +458,52 @@ def make_tools_node(settings, executor=execute_tool):
                         },
                     }
 
+            if (
+                call["name"] == "simulate_credit"
+                and blocked_reason is None
+            ):
+                rate_authorization = authorize_simulation_rate(
+                    question,
+                    call["args"],
+                    available_traces,
+                )
+
+                if rate_authorization is None:
+                    blocked_reason = "rate_not_verified"
+
             return run_one(
                 call,
                 blocked_reason=blocked_reason,
                 user_assumption=user_assumption,
+                rate_authorization=rate_authorization,
             )
 
         dependent_batch = (
-            capacity_workflow
-            and "calculate_debt_capacity" in current_names
-            and "simulate_credit" in current_names
+            "simulate_credit" in current_names
+            and (
+                bool(
+                    current_names.intersection({
+                        "get_credit_rates",
+                        "get_savings_plans",
+                    })
+                )
+                or (
+                    capacity_workflow
+                    and "calculate_debt_capacity" in current_names
+                )
+            )
         )
 
         if dependent_batch:
 
             ordered_calls = sorted(
                 calls,
-                key=lambda call: (
-                    0 if call["name"] == "calculate_debt_capacity"
-                    else 1
-                ),
+                key=lambda call: {
+                    "get_credit_rates": 0,
+                    "get_savings_plans": 0,
+                    "calculate_debt_capacity": 1,
+                    "simulate_credit": 2,
+                }.get(call["name"], 1),
             )
 
             available_traces = list(previous)
