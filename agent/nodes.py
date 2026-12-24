@@ -19,6 +19,13 @@ from agent.workflow import (
     get_available_payment,
 )
 from tools.registry import execute_tool
+from agent.rate_policy import explicit_annual_rates
+from agent.assumptions import normalize_question
+from agent.grid_optimizer import (
+    optimize_credit_grid,
+    user_payment_matches,
+    attach_grid_result,
+)
 from agent.debt_policy import find_verified_debt_rule
 from agent.rate_policy import (
     authorize_simulation_rate,
@@ -213,6 +220,7 @@ def make_tools_node(settings, executor=execute_tool):
         user_assumption=False,
         rate_authorization=None,
         documentary_rule=None,
+        grid_selection=None,
     ):
 
         start = time.perf_counter()
@@ -226,6 +234,14 @@ def make_tools_node(settings, executor=execute_tool):
                 "debt_ratio_not_verified": (
                     "A verified documentary rule or an explicit "
                     "user debt ratio assumption is required."
+                ),
+                "rate_grid_required": (
+                    "A complete set of applicable synthetic rate "
+                    "bands is required to determine a grid maximum."
+                ),
+                "rate_grid_no_feasible": (
+                    "No amount in the retrieved synthetic grid "
+                    "fits the supplied monthly payment ceiling."
                 ),
                 "rate_not_verified": (
                     "The requested annual rate is not supported by "
@@ -299,6 +315,12 @@ def make_tools_node(settings, executor=execute_tool):
             result = apply_rate_provenance(
                 result,
                 rate_authorization,
+            )
+
+        if grid_selection is not None:
+            result = attach_grid_result(
+                result,
+                grid_selection,
             )
 
         content = json.dumps(
@@ -409,6 +431,7 @@ def make_tools_node(settings, executor=execute_tool):
             user_assumption = False
             rate_authorization = None
             documentary_rule = None
+            grid_selection = None
 
             if call["name"] == "calculate_debt_capacity":
 
@@ -462,14 +485,73 @@ def make_tools_node(settings, executor=execute_tool):
                 call["name"] == "simulate_credit"
                 and blocked_reason is None
             ):
-                rate_authorization = authorize_simulation_rate(
-                    question,
-                    call["args"],
-                    available_traces,
+                text = normalize_question(question)
+
+                is_pel = (
+                    "pel" in text.split()
+                    or "epargne logement" in text
+                    or "home_savings" in text
                 )
 
-                if rate_authorization is None:
-                    blocked_reason = "rate_not_verified"
+                needs_grid_maximum = (
+                    is_maximum_credit_request(question)
+                    and not explicit_annual_rates(question)
+                    and not is_pel
+                )
+
+                if needs_grid_maximum:
+
+                    target = call["args"].get(
+                        "target_monthly_payment_tnd"
+                    )
+
+                    if (
+                        target is None
+                        or (
+                            not capacity_workflow
+                            and not user_payment_matches(
+                                question,
+                                target,
+                            )
+                        )
+                    ):
+                        blocked_reason = "capacity_required"
+
+                    else:
+                        grid_selection, reason = optimize_credit_grid(
+                            available_traces,
+                            call["args"].get("duration_months"),
+                            target,
+                        )
+
+                        if reason is not None:
+                            blocked_reason = reason
+
+                        else:
+                            call = {
+                                **call,
+                                "args": {
+                                    **call["args"],
+                                    "amount_tnd": grid_selection[
+                                        "selected_amount_tnd"
+                                    ],
+                                    "target_monthly_payment_tnd": None,
+                                    "annual_nominal_rate_pct": grid_selection[
+                                        "selected_rate_pct"
+                                    ],
+                                },
+                            }
+
+                if blocked_reason is None:
+
+                    rate_authorization = authorize_simulation_rate(
+                        question,
+                        call["args"],
+                        available_traces,
+                    )
+
+                    if rate_authorization is None:
+                        blocked_reason = "rate_not_verified"
 
             return run_one(
                 call,
@@ -477,6 +559,7 @@ def make_tools_node(settings, executor=execute_tool):
                 user_assumption=user_assumption,
                 rate_authorization=rate_authorization,
                 documentary_rule=documentary_rule,
+                grid_selection=grid_selection,
             )
 
         dependent_batch = (

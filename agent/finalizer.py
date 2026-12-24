@@ -412,6 +412,22 @@ def finalize_response(
             "disponibles dans les sources consultees."
         )
 
+    elif (
+        reason == "simulation_rate_not_verified"
+        and any(
+            trace.get("result", {}).get(
+                "message", ""
+            ).startswith("rate_grid_no_feasible")
+            for trace in tool_calls
+        )
+    ):
+        answer = (
+            "Aucun montant de la grille synthetique consultee "
+            "ne respecte le plafond de mensualite fourni. "
+            "Ce resultat ne constitue pas une decision bancaire."
+        )
+        status = "abstained"
+
     elif reason == "simulation_rate_not_verified":
         answer = (
             "La simulation ne peut pas etre finalisee avec ce taux. "
@@ -431,6 +447,36 @@ def finalize_response(
             "Le calcul de capacite d'endettement n'a pas ete "
             "effectue : la regle bancaire applicable doit d'abord "
             "etre verifiee dans les documents du produit concerne."
+        )
+
+    optimized = [
+        trace.get("result", {}).get("data", {})
+        for trace in tool_calls
+        if trace.get("tool_name") == "simulate_credit"
+        and trace.get("result", {}).get("status") == "ok"
+        and trace.get("result", {}).get("data", {}).get(
+            "grid_optimization", {}
+        ).get("complete") is True
+    ]
+
+    if status == "answered" and len(optimized) == 1:
+
+        data = optimized[0]
+        grid = data["grid_optimization"]
+
+        answer = (
+            "Maximum simule dans la grille pedagogique : "
+            f"{data['amount_tnd']:.3f} TND. "
+            f"Taux synthetique retenu : "
+            f"{data['annual_nominal_rate_pct']} %. "
+            f"Duree : {data['duration_months']} mois. "
+            f"Mensualite simulee : "
+            f"{data['monthly_payment_tnd']:.3f} TND. "
+            f"Plafond de mensualite : "
+            f"{grid['monthly_payment_ceiling_tnd']:.3f} TND. "
+            f"{grid['bands_evaluated']} tranches comparees. "
+            "Frais et assurances exclus. "
+            "Ce resultat n'est pas une autorisation bancaire."
         )
 
     if status == "answered" and any(
