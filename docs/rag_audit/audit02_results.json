@@ -1,0 +1,720 @@
+{
+  "archive_sha256": "9017b89799d2d7565c029be6970155e8027830119cae3b669b49a3ac365cebf5",
+  "verified_evidence_files": 229,
+  "artifact_missing_occurrences": 18,
+  "datasets": [
+    {
+      "sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "locations": [
+        "git/develop/files/tests/fixtures/rag/retrieval_calibration.jsonl",
+        "git/p1_final/files/tests/fixtures/rag/retrieval_calibration.jsonl",
+        "git/p1_freeze/files/tests/fixtures/rag/retrieval_calibration.jsonl",
+        "git/p2_reliability/files/tests/fixtures/rag/retrieval_calibration.jsonl",
+        "git/p3_integration/files/tests/fixtures/rag/retrieval_calibration.jsonl"
+      ],
+      "rows": 40,
+      "positive": 20,
+      "negative": 20,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [
+        {
+          "id": "CAL_001",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_002",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_003",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_004",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_005",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_006",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_007",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_008",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_009",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_010",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_011",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_012",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_013",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_014",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_015",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_016",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_017",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_018",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_019",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_020",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_021",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_022",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_023",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_024",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_025",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_026",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_027",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_028",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_029",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_030",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_031",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_032",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_033",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_034",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_035",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_036",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_037",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_038",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_039",
+          "kind": "pending_human_review"
+        },
+        {
+          "id": "CAL_040",
+          "kind": "pending_human_review"
+        }
+      ],
+      "issue_counts": {
+        "pending_human_review": 40
+      }
+    },
+    {
+      "sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "locations": [
+        "git/develop/files/tests/fixtures/rag/retrieval_gold.jsonl",
+        "git/p1_final/files/tests/fixtures/rag/retrieval_gold.jsonl",
+        "git/p1_freeze/files/tests/fixtures/rag/retrieval_gold.jsonl",
+        "git/p2_reliability/files/tests/fixtures/rag/retrieval_gold.jsonl",
+        "git/p3_integration/files/tests/fixtures/rag/retrieval_gold.jsonl"
+      ],
+      "rows": 30,
+      "positive": 26,
+      "negative": 4,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [],
+      "issue_counts": {}
+    },
+    {
+      "sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "locations": [
+        "git/develop/files/tests/fixtures/rag/retrieval_gold_v2.jsonl",
+        "git/p1_final/files/tests/fixtures/rag/retrieval_gold_v2.jsonl",
+        "git/p1_freeze/files/tests/fixtures/rag/retrieval_gold_v2.jsonl",
+        "git/p2_reliability/files/tests/fixtures/rag/retrieval_gold_v2.jsonl",
+        "git/p3_integration/files/tests/fixtures/rag/retrieval_gold_v2.jsonl"
+      ],
+      "rows": 30,
+      "positive": 26,
+      "negative": 4,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [
+        {
+          "id": "RAG_019",
+          "kind": "evidence_group_difference"
+        }
+      ],
+      "issue_counts": {
+        "evidence_group_difference": 1
+      }
+    },
+    {
+      "sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "locations": [
+        "git/p1_final/files/tests/fixtures/rag/retrieval_holdout.jsonl"
+      ],
+      "rows": 20,
+      "positive": 16,
+      "negative": 4,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [],
+      "issue_counts": {}
+    },
+    {
+      "sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "locations": [
+        "git/p2_reliability/files/tests/fixtures/rag/retrieval_holdout.jsonl",
+        "git/p3_integration/files/tests/fixtures/rag/retrieval_holdout.jsonl"
+      ],
+      "rows": 20,
+      "positive": 18,
+      "negative": 2,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [
+        {
+          "id": "HOLD_001",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_002",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_003",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_004",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_005",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_006",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_007",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_008",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_009",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_010",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_011",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_012",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_013",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_014",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_015",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_016",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_017",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_018",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_019",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_020",
+          "kind": "possible_encoding_corruption"
+        }
+      ],
+      "issue_counts": {
+        "possible_encoding_corruption": 20
+      }
+    },
+    {
+      "sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "locations": [
+        "git/p2_reliability/files/tests/fixtures/rag/retrieval_holdout_semantic.jsonl",
+        "git/p3_integration/files/tests/fixtures/rag/retrieval_holdout_semantic.jsonl"
+      ],
+      "rows": 20,
+      "positive": 18,
+      "negative": 2,
+      "duplicate_ids": [],
+      "duplicate_query_reference_pairs": 0,
+      "issues": [
+        {
+          "id": "HOLD_001",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_002",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_003",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_004",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_005",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_006",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_007",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_008",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_009",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_010",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_011",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_012",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_013",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_014",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_015",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_016",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_017",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_018",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_019",
+          "kind": "possible_encoding_corruption"
+        },
+        {
+          "id": "HOLD_020",
+          "kind": "possible_encoding_corruption"
+        }
+      ],
+      "issue_counts": {
+        "possible_encoding_corruption": 20
+      }
+    }
+  ],
+  "overlaps": [
+    {
+      "left_sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "right_sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 12,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 0
+    },
+    {
+      "left_sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "right_sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 12,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 0
+    },
+    {
+      "left_sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "right_sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 7,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 0
+    },
+    {
+      "left_sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "right_sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 9,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 0
+    },
+    {
+      "left_sha256": "4211ee6870b0fdb92d3e0b02db9d7b8e3b2cb23f654bee4c30a25e80dac0c805",
+      "right_sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 9,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 0
+    },
+    {
+      "left_sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "right_sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "normalized_queries_shared": 28,
+      "document_ids_shared": 19,
+      "question_ids_shared": [
+        "RAG_001",
+        "RAG_002",
+        "RAG_003",
+        "RAG_004",
+        "RAG_005",
+        "RAG_006",
+        "RAG_007",
+        "RAG_008",
+        "RAG_009",
+        "RAG_010",
+        "RAG_011",
+        "RAG_012",
+        "RAG_013",
+        "RAG_014",
+        "RAG_015",
+        "RAG_016",
+        "RAG_017",
+        "RAG_018",
+        "RAG_019",
+        "RAG_020",
+        "RAG_021",
+        "RAG_022",
+        "RAG_023",
+        "RAG_024",
+        "RAG_025",
+        "RAG_026",
+        "RAG_027",
+        "RAG_028",
+        "RAG_029",
+        "RAG_030"
+      ],
+      "identical_normalized_fact_strings": 24
+    },
+    {
+      "left_sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "right_sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 10,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 1
+    },
+    {
+      "left_sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "right_sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 14,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 3
+    },
+    {
+      "left_sha256": "9dce35344bb0e85498f878366c595c1ca9ec4030dafafdbe17e8dcecf7b2818e",
+      "right_sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 14,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 3
+    },
+    {
+      "left_sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "right_sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 10,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 1
+    },
+    {
+      "left_sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "right_sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 13,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 3
+    },
+    {
+      "left_sha256": "2b9f99023b565b8be033b1016328612a10301bd40c746088ff7d558d84580d9a",
+      "right_sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 13,
+      "question_ids_shared": [],
+      "identical_normalized_fact_strings": 3
+    },
+    {
+      "left_sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "right_sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 11,
+      "question_ids_shared": [
+        "HOLD_003",
+        "HOLD_004",
+        "HOLD_011",
+        "HOLD_012",
+        "HOLD_013",
+        "HOLD_017",
+        "HOLD_018",
+        "HOLD_019",
+        "HOLD_020"
+      ],
+      "identical_normalized_fact_strings": 5
+    },
+    {
+      "left_sha256": "92f77318718583d48d1437fbdc3cfe7c892a18fcec11b48fdd2a6e4de266e6d7",
+      "right_sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "normalized_queries_shared": 0,
+      "document_ids_shared": 11,
+      "question_ids_shared": [
+        "HOLD_003",
+        "HOLD_004",
+        "HOLD_011",
+        "HOLD_012",
+        "HOLD_013",
+        "HOLD_017",
+        "HOLD_018",
+        "HOLD_019",
+        "HOLD_020"
+      ],
+      "identical_normalized_fact_strings": 5
+    },
+    {
+      "left_sha256": "865f1568417c02fcabfffae1ec3ca87ac61a53d95ddb66d30ca19440f1a52abf",
+      "right_sha256": "d49f8b7ccb32a3f68b08f212ff0b9eb169cb177d37544f761b31c71763179db0",
+      "normalized_queries_shared": 20,
+      "document_ids_shared": 17,
+      "question_ids_shared": [
+        "HOLD_001",
+        "HOLD_002",
+        "HOLD_003",
+        "HOLD_004",
+        "HOLD_005",
+        "HOLD_006",
+        "HOLD_007",
+        "HOLD_008",
+        "HOLD_009",
+        "HOLD_010",
+        "HOLD_011",
+        "HOLD_012",
+        "HOLD_013",
+        "HOLD_014",
+        "HOLD_015",
+        "HOLD_016",
+        "HOLD_017",
+        "HOLD_018",
+        "HOLD_019",
+        "HOLD_020"
+      ],
+      "identical_normalized_fact_strings": 33
+    }
+  ],
+  "artifacts": [
+    {
+      "workspace": "artifacts/workspace_01",
+      "corpus_sha256": "630dfeea6f5836581f07e8268d4b738c86ed988117c5ff0fe49a1f6da4f3382f",
+      "chunks_sha256": "3c309cc196eefa26c7ac425ee078a9b93916637da97dd2d40c2c71da118bbe53",
+      "documents": 29,
+      "corpus_rows": 29,
+      "chunks": 32,
+      "unique_chunk_ids": 32,
+      "document_sets_match": true,
+      "manifest_chunks_match": true,
+      "manifest_corpus_fingerprint_match": true,
+      "manifest_count_match": true,
+      "binary_index_verified": false
+    },
+    {
+      "workspace": "artifacts/workspace_02",
+      "corpus_sha256": "630dfeea6f5836581f07e8268d4b738c86ed988117c5ff0fe49a1f6da4f3382f",
+      "chunks_sha256": "3c309cc196eefa26c7ac425ee078a9b93916637da97dd2d40c2c71da118bbe53",
+      "documents": 29,
+      "corpus_rows": 29,
+      "chunks": 32,
+      "unique_chunk_ids": 32,
+      "document_sets_match": true,
+      "manifest_chunks_match": true,
+      "manifest_corpus_fingerprint_match": true,
+      "manifest_count_match": true,
+      "binary_index_verified": false
+    },
+    {
+      "workspace": "artifacts/workspace_03",
+      "corpus_sha256": "630dfeea6f5836581f07e8268d4b738c86ed988117c5ff0fe49a1f6da4f3382f",
+      "chunks_sha256": "3c309cc196eefa26c7ac425ee078a9b93916637da97dd2d40c2c71da118bbe53",
+      "documents": 29,
+      "corpus_rows": 29,
+      "chunks": 32,
+      "unique_chunk_ids": 32,
+      "document_sets_match": true,
+      "manifest_chunks_match": true,
+      "manifest_corpus_fingerprint_match": true,
+      "manifest_count_match": true,
+      "binary_index_verified": false
+    },
+    {
+      "workspace": "artifacts/workspace_05",
+      "corpus_sha256": "630dfeea6f5836581f07e8268d4b738c86ed988117c5ff0fe49a1f6da4f3382f",
+      "chunks_sha256": "3c309cc196eefa26c7ac425ee078a9b93916637da97dd2d40c2c71da118bbe53",
+      "documents": 29,
+      "corpus_rows": 29,
+      "chunks": 32,
+      "unique_chunk_ids": 32,
+      "document_sets_match": true,
+      "manifest_chunks_match": true,
+      "manifest_corpus_fingerprint_match": true,
+      "manifest_count_match": true,
+      "binary_index_verified": false
+    }
+  ],
+  "common_document_count": 29,
+  "freeze_comparison": {
+    "rag/evaluate_holdout.py": "identical",
+    "rag/domain_enrichment.py": "identical",
+    "rag/query_decomposition.py": "identical",
+    "rag/composite_retrieval.py": "identical",
+    "rag/embeddings.py": "identical",
+    "rag/reranker.py": "identical",
+    "rag/experiment_top_k.py": "identical",
+    "rag/experiment_enrichment.py": "identical",
+    "rag/experiment_composite.py": "identical",
+    "rag/build_calibration.py": "identical",
+    "rag/profile_calibration.py": "identical",
+    "rag/analyze_calibration.py": "identical",
+    "rag/pipeline.py": "changed",
+    "rag/runtime.py": "changed"
+  },
+  "holdout_correction": {
+    "target_hash_matches_git_lf": false,
+    "target_hash_matches_crlf": true,
+    "source_hash_found_in_exported_datasets": false,
+    "changes": [
+      {
+        "id": "HOLD_026",
+        "field": "expected_facts",
+        "final_matches_declared_after": true
+      }
+    ]
+  },
+  "raw_benchmark_present": false,
+  "v2_index_metadata_present": false,
+  "independence": "not_demonstrated",
+  "scope": "Static snapshot audit; lexical matches are not semantic judgments; no model execution."
+}
