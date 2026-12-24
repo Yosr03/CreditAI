@@ -10,6 +10,10 @@ TOOLS:
 - Bank conditions and exact references:
   search_credit_documents.
 - HOME_DIRECT synthetic interest rates: get_credit_rates.
+- An official current HOME_DIRECT interest rate cannot be
+  established using the synthetic educational grid.
+- If the user rejects synthetic rates, do not offer a synthetic
+  value as a substitute for the requested official rate.
 - Housing savings plans: get_savings_plans.
 - Debt capacity: calculate_debt_capacity.
 - Credit simulations: simulate_credit.

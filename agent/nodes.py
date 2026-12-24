@@ -19,6 +19,10 @@ from agent.workflow import (
     get_available_payment,
 )
 from tools.registry import execute_tool
+from agent.e2e_policy import (
+    explicit_grid_request,
+    candidate_lookup_attempted,
+)
 from agent.rate_policy import explicit_annual_rates
 from agent.assumptions import normalize_question
 from agent.grid_optimizer import (
@@ -426,6 +430,21 @@ def make_tools_node(settings, executor=execute_tool):
             )
         )
 
+        simulation_calls = [
+            call for call in calls
+            if call["name"] == "simulate_credit"
+        ]
+
+        auto_grid = (
+            len(simulation_calls) == 1
+            and explicit_grid_request(
+                question,
+                simulation_calls[0]["args"].get(
+                    "duration_months"
+                ),
+            )
+        )
+
         def execute_call(call, available_traces):
             blocked_reason = None
             user_assumption = False
@@ -583,7 +602,7 @@ def make_tools_node(settings, executor=execute_tool):
             and "calculate_debt_capacity" in current_names
         )
 
-        if dependent_batch or documentary_dependency:
+        if dependent_batch or documentary_dependency or auto_grid:
 
             ordered_calls = sorted(
                 calls,
@@ -600,7 +619,70 @@ def make_tools_node(settings, executor=execute_tool):
             outputs = []
 
             for call in ordered_calls:
-                message, trace = execute_call(call, available_traces)
+
+                if (
+                    auto_grid
+                    and call["name"] == "simulate_credit"
+                    and call["args"].get("amount_tnd") is None
+                ):
+                    duration = call["args"].get("duration_months")
+
+                    if capacity_workflow:
+                        payment = get_available_payment(
+                            available_traces
+                        )
+                        payment_available = payment is not None
+                    else:
+                        payment = call["args"].get(
+                            "target_monthly_payment_tnd"
+                        )
+                        payment_available = (
+                            payment is not None
+                            and user_payment_matches(
+                                question,
+                                payment,
+                            )
+                        )
+
+                    budget_available = (
+                        len(previous) + len(calls) + 1
+                        <= settings.max_tool_calls
+                    )
+
+                    if (
+                        payment_available
+                        and budget_available
+                        and not candidate_lookup_attempted(
+                            available_traces,
+                            duration,
+                        )
+                    ):
+                        prerequisite = {
+                            "name": "get_credit_rates",
+                            "args": {
+                                "product_id": "HOME_DIRECT",
+                                "duration_months": duration,
+                                "amount_tnd": None,
+                            },
+                            "id": "internal-grid-prerequisite",
+                        }
+
+                        _, grid_trace = run_one(prerequisite)
+
+                        grid_trace["execution_origin"] = (
+                            "deterministic_prerequisite"
+                        )
+
+                        available_traces.append(grid_trace)
+
+                        # Record the real internal execution without
+                        # introducing an unmatched LLM tool message.
+                        outputs.append((None, grid_trace))
+
+                message, trace = execute_call(
+                    call,
+                    available_traces,
+                )
                 available_traces.append(trace)
                 outputs.append((message, trace))
 
@@ -624,7 +706,9 @@ def make_tools_node(settings, executor=execute_tool):
 
         for message, trace in outputs:
 
-            messages.append(message)
+            if message is not None:
+                messages.append(message)
+
             traces.append(trace)
 
             sources = merge_sources(

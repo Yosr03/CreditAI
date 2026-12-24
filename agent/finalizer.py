@@ -8,6 +8,11 @@ from langchain_core.messages import SystemMessage, HumanMessage
 
 from agent.llm_factory import create_llm
 from agent.financial_response import render_grounded_financial_answer
+from agent.e2e_policy import (
+    official_direct_rate_requested,
+    official_rate_abstention,
+    explicit_grid_request,
+)
 
 
 FINAL_STATUSES = {
@@ -396,6 +401,17 @@ def finalize_response(
 
     answer = draft.strip()
 
+    if (
+        question is not None
+        and status in {
+            "answered",
+            "needs_clarification",
+            "abstained",
+        }
+        and official_direct_rate_requested(question)
+    ):
+        return official_rate_abstention(sources)
+
     if reason in {
         "tool_failure",
         "invalid_status",
@@ -475,6 +491,23 @@ def finalize_response(
             "grid_optimization", {}
         ).get("complete") is True
     ]
+
+    if (
+        question is not None
+        and len(optimized) == 1
+        and reason == "classified"
+        and status in {
+            "answered",
+            "needs_clarification",
+            "abstained",
+        }
+        and explicit_grid_request(
+            question,
+            optimized[0].get("duration_months"),
+        )
+    ):
+        status = "answered"
+        reason = "grounded_grid_optimization"
 
     if status == "answered" and len(optimized) == 1:
 
