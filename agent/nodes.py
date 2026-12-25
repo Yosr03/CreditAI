@@ -55,6 +55,147 @@ def failure(message, reason, status="error"):
     }
 
 
+def documentary_duration_reference(question):
+    """Identify unambiguous general documentary duration questions."""
+
+    import re
+
+    text = normalize_question(question)
+
+    # Never replace a personal simulation or composite workflow.
+    if re.search(
+        r"\b(simul\w*|calcul\w*|mensualit\w*|revenu\w*|"
+        r"dette\w*|montant\w*|capacite|emprunter|"
+        r"suppos\w*)\b",
+        text,
+    ):
+        return None
+
+    if not re.search(
+        r"\bduree(?:\s+de\s+remboursement)?\s+maximale\b"
+        r"|\bduree\s+maximum\b"
+        r"|\bmaximum\s+de\s+remboursement\b",
+        text,
+    ):
+        return None
+
+    if re.search(r"\bcredit direct\b", text):
+        if re.search(
+            r"\b(pel|epargne logement|hilma|ou|et)\b",
+            text,
+        ):
+            return None
+
+        return "Le Credit Direct"
+
+    if re.search(
+        r"\bpel classique\b"
+        r"|\bcredit d'epargne logement classique\b",
+        text,
+    ):
+        if re.search(r"\b(hilma|ou|et)\b", text):
+            return None
+
+        return "Le Credit d'Epargne Logement Classique"
+
+    return None
+
+
+def extract_documentary_duration(reference, traces):
+    """Extract an explicit maximum repayment duration from real evidence."""
+
+    import re
+
+    expected_sources = {
+        "Le Credit Direct": "SRC001",
+        "Le Credit d'Epargne Logement Classique": "SRC002",
+    }
+
+    source_id = expected_sources.get(reference)
+
+    if source_id is None:
+        return None
+
+    patterns = (
+        r"remboursable sur une periode pouvant atteindre "
+        r"(\d+)\s*(ans?|mois)\b",
+
+        r"duree de remboursement(?: confortable)? "
+        r"(?:pouvant aller jusqu'a|pouvant atteindre|"
+        r"allant jusqu'a|jusqu'a) "
+        r"(\d+)\s*(ans?|mois)\b",
+
+        r"duree maximale de remboursement "
+        r"(?:de|est de) "
+        r"(\d+)\s*(ans?|mois)\b",
+    )
+
+    values = {}
+
+    for trace in traces:
+        if trace.get("tool_name") != "search_credit_documents":
+            continue
+
+        arguments = trace.get("arguments", {})
+
+        if arguments.get("exact_reference") != reference:
+            continue
+
+        result = trace.get("result", {})
+
+        if result.get("status") != "ok":
+            continue
+
+        data = result.get("data", {})
+
+        if data.get("retrieval_mode") != "exact_reference":
+            continue
+
+        verified_sources = [
+            item
+            for item in result.get("sources", [])
+            if item.get("source_id") == source_id
+            and item.get("source_type") == "document"
+            and item.get("is_synthetic") is False
+        ]
+
+        if not verified_sources:
+            continue
+
+        for passage in data.get("passages", []):
+            if passage.get("source_id") != source_id:
+                continue
+
+            text = normalize_question(passage.get("text", ""))
+            text = " ".join(text.split())
+
+            for pattern in patterns:
+                for match in re.finditer(pattern, text):
+                    number = int(match.group(1))
+                    unit = match.group(2)
+
+                    if number <= 0:
+                        continue
+
+                    months = (
+                        number * 12
+                        if unit in ("an", "ans")
+                        else number
+                    )
+
+                    values[months] = (
+                        number,
+                        "ans" if unit in ("an", "ans") else "mois",
+                        source_id,
+                    )
+
+    # Conflicting or missing evidence must not produce a factual answer.
+    if len(values) != 1:
+        return None
+
+    return next(iter(values.values()))
+
+
 def make_llm_node(model, settings):
 
     def llm_node(state):
@@ -122,6 +263,80 @@ def make_llm_node(model, settings):
                 ),
                 "",
             )
+
+            reference = documentary_duration_reference(question)
+
+            if reference is not None:
+                documentary_traces = [
+                    trace
+                    for trace in traces
+                    if trace.get("tool_name")
+                    == "search_credit_documents"
+                ]
+
+                # Use the existing LangGraph tool execution node.
+                # No additional LLM call is needed to select this tool.
+                if not traces:
+                    from uuid import uuid4
+
+                    return {
+                        "messages": [
+                            AIMessage(
+                                content="",
+                                tool_calls=[
+                                    {
+                                        "name": "search_credit_documents",
+                                        "args": {
+                                            "query": question,
+                                            "exact_reference": reference,
+                                        },
+                                        "id": uuid4().hex,
+                                        "type": "tool_call",
+                                    }
+                                ],
+                            )
+                        ],
+                        "llm_calls": count,
+                    }
+
+                if documentary_traces:
+                    evidence = extract_documentary_duration(
+                        reference,
+                        documentary_traces,
+                    )
+
+                    if evidence is None:
+                        statuses = [
+                            trace.get("result", {}).get("status")
+                            for trace in documentary_traces
+                        ]
+
+                        return {
+                            "answer": (
+                                "La duree maximale ne peut pas etre "
+                                "etablie a partir des passages disponibles."
+                            ),
+                            "status": (
+                                "error"
+                                if "error" in statuses
+                                and "ok" not in statuses
+                                else "abstained"
+                            ),
+                            "stop_reason": "maximum_duration_unverified",
+                        }
+
+                    number, unit, source_id = evidence
+
+                    return {
+                        "answer": (
+                            f"Selon le document {reference}, "
+                            "la duree maximale de remboursement "
+                            f"peut atteindre {number} {unit}. "
+                            f"Source documentaire : {source_id}."
+                        ),
+                        "status": "answered",
+                        "stop_reason": "documentary_duration_grounded",
+                    }
 
             payment = get_available_payment(traces)
 
