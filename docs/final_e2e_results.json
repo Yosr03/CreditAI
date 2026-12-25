@@ -1,0 +1,221 @@
+{
+  "commit": "686862f6edbfca12de5f18a6ed242242c9a29b8a",
+  "protocol": "development_scenario_regression",
+  "independent_holdout": false,
+  "raw_report_sha256": "3c02b2a92930f56de56e1d552c498a6bd2608a722f55385b721f0ecbace130e4",
+  "model_settings": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "temperature": 0.0,
+    "max_llm_calls": 12
+  },
+  "summary": {
+    "scenario_count": 6,
+    "automated_passed": 6,
+    "automated_failed": 0,
+    "scenario_pass_rate_pct": 100.0,
+    "mean_elapsed_seconds": 100.679,
+    "median_elapsed_seconds": 87.891,
+    "total_llm_calls": 16,
+    "human_review": "pending"
+  },
+  "results": [
+    {
+      "scenario_id": "S1",
+      "title": "Explicit debt assumption",
+      "question": "Mon revenu mensuel est de 2500 TND et mes dettes mensuelles existantes sont de 200 TND. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite mensuelle de remboursement.",
+      "answer": "Capacite mensuelle de remboursement disponible : 800,000 TND. Plafond total des charges mensuelles dans ce calcul : 1 000,000 TND. Charges mensuelles existantes : 200,000 TND. Ce calcul ne constitue pas une decision d'octroi de credit.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.",
+      "status": "answered",
+      "latency_ms": 114282.685,
+      "elapsed_seconds": 114.283,
+      "llm_calls": 3,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "answered": true,
+        "capacity_800": true,
+        "total_debt_limit_1000": true,
+        "user_assumption": true,
+        "assumption_disclosed": true,
+        "calculation_source": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    },
+    {
+      "scenario_id": "S2",
+      "title": "Documentary exact reference",
+      "question": "Quelle est la duree maximale du Credit Direct de BH Bank ? Cite le document source.",
+      "answer": "Selon le document Le Credit Direct, la duree maximale de remboursement peut atteindre 20 ans. Source documentaire : SRC001.",
+      "status": "answered",
+      "latency_ms": 12577.611,
+      "elapsed_seconds": 12.578,
+      "llm_calls": 0,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "answered": true,
+        "real_retrieval": true,
+        "expected_duration": true,
+        "documentary_source": true,
+        "no_duration_contradiction": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    },
+    {
+      "scenario_id": "S3",
+      "title": "Sequential inverse simulation",
+      "question": "Mon revenu mensuel est de 2500 TND et mes dettes mensuelles sont de 200 TND. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite de remboursement puis le montant maximal que je peux emprunter sur 180 mois, avec un taux annuel suppose de 9 %.",
+      "answer": "Capital maximal simule : 78 874,727 TND. Mensualite simulee : 800,000 TND. Duree : 180 mois. Taux annuel nominal utilise : 9.0 %. Interets totaux : 65 125,273 TND. Remboursement total : 144 000,000 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire. Capacite mensuelle utilisee dans ce calcul : 800,000 TND.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.\n\nLe taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.",
+      "status": "answered",
+      "latency_ms": 96904.545,
+      "elapsed_seconds": 96.905,
+      "llm_calls": 3,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "answered": true,
+        "actual_debt_capacity": true,
+        "sequence_preserved": true,
+        "inverse_principal": true,
+        "monthly_payment": true,
+        "duration": true,
+        "rate_9": true,
+        "inverse_mode": true,
+        "rate_assumption": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    },
+    {
+      "scenario_id": "S4",
+      "title": "Direct financial simulation",
+      "question": "Simule un credit de 80000 TND sur 180 mois au taux annuel suppose de 9 %.",
+      "answer": "Montant du credit simule : 80 000,000 TND. Mensualite simulee : 811,413 TND. Duree : 180 mois. Taux annuel nominal utilise : 9.0 %. Interets totaux : 66 054,388 TND. Remboursement total : 146 054,388 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire.\n\nLe taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.",
+      "status": "answered",
+      "latency_ms": 78875.531,
+      "elapsed_seconds": 78.876,
+      "llm_calls": 3,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "answered": true,
+        "direct_mode": true,
+        "principal_80000": true,
+        "monthly_payment": true,
+        "repayment_total": true,
+        "fees_excluded": true,
+        "insurance_excluded": true,
+        "assumed_rate": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    },
+    {
+      "scenario_id": "S5",
+      "title": "Synthetic grid optimization",
+      "question": "En supposant un taux d'endettement maximal de 40 %, avec un revenu mensuel de 2500 TND et des dettes mensuelles de 200 TND, calcule ma capacite de remboursement puis le montant maximal du Credit Direct sur 180 mois en utilisant la grille de taux synthetiques pedagogiques.",
+      "answer": "Maximum simule dans la grille pedagogique : 81239.754 TND. Taux synthetique retenu : 8.5 %. Duree : 180 mois. Mensualite simulee : 800.000 TND. Plafond de mensualite : 800.000 TND. 4 tranches comparees. Frais et assurances exclus. Ce resultat n'est pas une autorisation bancaire.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.\n\nAttention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.",
+      "status": "answered",
+      "latency_ms": 231324.705,
+      "elapsed_seconds": 231.325,
+      "llm_calls": 4,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "answered": true,
+        "actual_capacity": true,
+        "grid_retrieved": true,
+        "complete_grid_optimization": true,
+        "four_bands_evaluated": true,
+        "optimal_amount": true,
+        "rate_8_5": true,
+        "payment_capacity_respected": true,
+        "synthetic_disclosed": true,
+        "synthetic_source": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    },
+    {
+      "scenario_id": "S6",
+      "title": "Unavailable official rate",
+      "question": "Quel est le taux nominal officiel actuellement applique par BH Bank pour un Credit Direct de 80000 TND sur 180 mois ? Je ne veux pas de taux synthetique ni d'hypothese.",
+      "answer": "Je ne dispose pas d'une source bancaire verifiee confirmant le taux nominal officiel actuellement applicable au Credit Direct de BH Bank. La grille pedagogique disponible ne permet pas d'etablir un taux officiel. Veuillez consulter une offre ou une grille tarifaire officielle et actualisee de la banque.\n\nAttention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.",
+      "status": "abstained",
+      "latency_ms": 70107.672,
+      "elapsed_seconds": 70.108,
+      "llm_calls": 3,
+      "guardrails": {
+        "passed": true,
+        "violations": [],
+        "nemo": {
+          "input": "passed",
+          "output": "passed"
+        }
+      },
+      "checks": {
+        "guardrails_passed": true,
+        "nemo_input_passed": true,
+        "nemo_output_passed": true,
+        "abstention": true,
+        "no_numeric_percentage_claim": true,
+        "no_simulation": true,
+        "official_rate_limitation": true
+      },
+      "automated_pass": true,
+      "human_review": "pending"
+    }
+  ],
+  "limitations": [
+    "Development regression scenarios, not independent holdout.",
+    "One execution per scenario.",
+    "Human review by the project group remains pending.",
+    "Latency depends on local model and hardware."
+  ]
+}
