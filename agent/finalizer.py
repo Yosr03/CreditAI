@@ -7,7 +7,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from langchain_core.messages import SystemMessage, HumanMessage
 
 from agent.llm_factory import create_llm
-from agent.financial_response import render_grounded_financial_answer
+from agent.financial_response import (
+    render_grounded_financial_answer,
+    identify_financial_intent,
+)
 from agent.e2e_policy import (
     official_direct_rate_requested,
     official_rate_abstention,
@@ -580,6 +583,29 @@ def finalize_response(
 
             if disclosure not in answer:
                 answer += "\n\n" + disclosure
+
+
+    # A non-answer must not expose unverified financial calculations.
+    # Preserve existing deterministic error and abstention messages.
+    if (
+        question is not None
+        and identify_financial_intent(question) is not None
+        and status in {
+            "needs_clarification",
+            "abstained",
+            "refused",
+            "error",
+        }
+        and reason in {"classified", "mixed_tool_results"}
+    ):
+        answer = (
+            "Le calcul financier demande n'a pas pu etre "
+            "confirme par les outils. Aucun montant ne peut "
+            "etre valide. Veuillez reformuler la demande "
+            "ou preciser les informations necessaires."
+        )
+
+        reason = "unverified_financial_draft_suppressed"
 
     return {
         "answer": answer,
