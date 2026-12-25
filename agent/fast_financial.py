@@ -148,6 +148,276 @@ def simulation_matches(trace, values, payment=None):
     )
 
 
+GRID_PREFIX = (
+    rf"en supposant un taux d'endettement(?: maximal)? "
+    rf"de (?P<ratio>{RATE})\s*%, "
+    rf"avec un revenu mensuel de (?P<income>{AMOUNT}) tnd "
+    rf"et des dettes(?: mensuelles)?(?: existantes)? "
+    rf"de (?P<debt>{AMOUNT}) tnd, "
+)
+
+GRID_SUFFIX = (
+    r"calcule ma capacite(?: mensuelle)? de remboursement "
+    r"puis le montant maximal du credit direct "
+    r"sur (?P<duration>\d+) mois "
+    r"en utilisant la grille de taux synthetiques"
+    r"(?: pedagogiques)?"
+)
+
+GRID_PATTERNS = (
+    re.compile(GRID_PREFIX + GRID_SUFFIX),
+    re.compile(DEBT_PREFIX + GRID_SUFFIX),
+)
+
+OFFICIAL = re.compile(
+    rf"quel est le taux nominal officiel actuellement "
+    rf"applique par bh bank pour un credit direct de "
+    rf"(?P<amount>{AMOUNT}) tnd "
+    rf"sur (?P<duration>\d+) mois\s*\?\s*"
+    rf"je ne veux pas de taux synthetique ni d'hypothese"
+)
+
+
+def synthetic_rate_trace(trace, duration, amount=None):
+
+    if trace.get("tool_name") != "get_credit_rates":
+        return False
+
+    args = trace["arguments"]
+    result = trace["result"]
+    data = result["data"]
+
+    if not (
+        result.get("status") == "ok"
+        and args.get("product_id") == "HOME_DIRECT"
+        and data.get("product_id") == "HOME_DIRECT"
+        and equal(args.get("duration_months"), duration)
+        and equal(data.get("duration_months"), duration)
+        and data.get("is_synthetic") is True
+        and (
+            data.get("mode")
+            == ("candidate_rates" if amount is None else "single_rate")
+        )
+    ):
+        return False
+
+    if amount is None:
+        if (
+            args.get("amount_tnd") is not None
+            or data.get("amount_tnd") is not None
+        ):
+            return False
+    else:
+        if not (
+            equal(args.get("amount_tnd"), amount)
+            and equal(data.get("amount_tnd"), amount)
+        ):
+            return False
+
+    bands = data.get("rate_bands", [])
+    sources = result.get("sources", [])
+
+    if not bands or not sources:
+        return False
+
+    if amount is not None and len(bands) != 1:
+        return False
+
+    return (
+        all(band.get("is_synthetic") is True for band in bands)
+        and all(
+            item.get("source_type") == "structured"
+            and item.get("is_synthetic") is True
+            for item in sources
+        )
+        and all(
+            any(
+                item.get("source_id") == band.get("source_id")
+                and item.get("reference") == band.get("rate_id")
+                for item in sources
+            )
+            for band in bands
+        )
+    )
+
+
+def fast_grid_or_official(question, text, traces):
+
+    from agent.e2e_policy import (
+        explicit_grid_request,
+        official_direct_rate_requested,
+    )
+
+    from agent.finalizer import ensure_synthetic_disclosure
+    from agent.grid_optimizer import optimize_credit_grid
+
+    matched_grid = next(
+        (
+            pattern.fullmatch(text)
+            for pattern in GRID_PATTERNS
+            if pattern.fullmatch(text) is not None
+        ),
+        None,
+    )
+
+    if matched_grid is not None:
+
+        values = matched_grid.groupdict()
+        duration = int(values["duration"])
+
+        if not explicit_grid_request(question, duration):
+            return None
+
+        names = [trace.get("tool_name") for trace in traces]
+
+        # Both prerequisite orders are supported.
+        # The simulation must always follow its prerequisites.
+        if (
+            len(names) != 3
+            or set(names[:2]) != {
+                "calculate_debt_capacity",
+                "get_credit_rates",
+            }
+            or names[-1] != "simulate_credit"
+        ):
+            return None
+
+        indexed = {
+            trace["tool_name"]: trace for trace in traces
+        }
+
+        debt = indexed["calculate_debt_capacity"]
+        rates = indexed["get_credit_rates"]
+        sim = indexed["simulate_credit"]
+
+        if not debt_matches(debt, values):
+            return None
+
+        if not synthetic_rate_trace(rates, duration):
+            return None
+
+        if not verified_calculation(sim, "CALC_SIM_001"):
+            return None
+
+        payment = number(
+            debt["result"]["data"]["max_monthly_payment_tnd"]
+        )
+
+        if payment is None or payment <= 0:
+            return None
+
+        # Reuse the existing optimizer rather than introducing
+        # any new financial formula or hardcoded amount.
+        selection, error = optimize_credit_grid(
+            traces,
+            duration,
+            payment,
+        )
+
+        if error is not None or selection is None:
+            return None
+
+        if selection.get("complete") is not True:
+            return None
+
+        data = sim["result"]["data"]
+        args = sim["arguments"]
+        monthly = number(data.get("monthly_payment_tnd"))
+
+        if not (
+            data.get("grid_optimization") == selection
+            and data.get("rate_origin") == "synthetic_rate_grid"
+            and data.get("mode") == "direct"
+            and equal(data.get("duration_months"), number(duration))
+            and equal(args.get("duration_months"), number(duration))
+            and equal(
+                data.get("amount_tnd"),
+                number(selection["selected_amount_tnd"]),
+            )
+            and equal(
+                args.get("amount_tnd"),
+                number(selection["selected_amount_tnd"]),
+            )
+            and equal(
+                data.get("annual_nominal_rate_pct"),
+                number(selection["selected_rate_pct"]),
+            )
+            and equal(
+                args.get("annual_nominal_rate_pct"),
+                number(selection["selected_rate_pct"]),
+            )
+            and args.get("target_monthly_payment_tnd") is None
+            and selection["selected_rate_id"]
+                in data.get("rate_references", [])
+            and data.get("fees_included") is False
+            and data.get("insurance_included") is False
+            and monthly is not None
+            and 0 < monthly <= payment
+        ):
+            return None
+
+        result = finalize_response(
+            "Optimisation effectuee par les outils.",
+            "answered",
+            traces,
+            question=question,
+        )
+
+        if not (
+            result.get("status") == "answered"
+            and result.get("stop_reason")
+                == "grounded_grid_optimization"
+        ):
+            return None
+
+    else:
+
+        match = OFFICIAL.fullmatch(text)
+
+        if match is None:
+            return None
+
+        if not official_direct_rate_requested(question):
+            return None
+
+        if len(traces) != 1:
+            return None
+
+        values = match.groupdict()
+
+        if not synthetic_rate_trace(
+            traces[0],
+            int(values["duration"]),
+            parsed_number(values["amount"]),
+        ):
+            return None
+
+        result = finalize_response(
+            "Taux officiel non verifie.",
+            "abstained",
+            traces,
+            question=question,
+        )
+
+        if not (
+            result.get("status") == "abstained"
+            and result.get("stop_reason")
+                == "official_rate_not_verified"
+        ):
+            return None
+
+    result["answer"] = ensure_synthetic_disclosure(
+        result["answer"],
+        result["sources"],
+    )
+
+    result["messages"] = [
+        AIMessage(content=result["answer"])
+    ]
+
+    return result
+
+
 def try_fast_financial(state, traces):
     # Finalize only complete, explicit and verified calculations.
 
@@ -168,6 +438,11 @@ def try_fast_financial(state, traces):
 
         text = " ".join(normalize_question(question).split())
         text = text.rstrip(".?").strip()
+
+        extended = fast_grid_or_official(question, text, traces)
+
+        if extended is not None:
+            return extended
 
         names = [trace.get("tool_name") for trace in traces]
 
