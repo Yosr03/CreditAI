@@ -13,6 +13,7 @@ from agent.nodes import (
 )
 
 from agent.finalizer import make_hybrid_finalize_node
+from agent.fast_financial import try_fast_financial
 from tools.registry import execute_tool
 
 
@@ -36,9 +37,36 @@ def build_graph(
         make_llm_node(model, settings),
     )
 
+    execute_tools = make_tools_node(settings, executor)
+
+    def tools_with_fast_finalization(state):
+        updates = execute_tools(state)
+
+        if legacy_finalizer:
+            return updates
+
+        if updates.get("status") in FINAL_STATUSES:
+            return updates
+
+        traces = updates.get("tool_calls", [])
+
+        completed = try_fast_financial(state, traces)
+
+        if completed is None:
+            return updates
+
+        return {
+            **updates,
+            **completed,
+            "messages": (
+                updates.get("messages", [])
+                + completed.get("messages", [])
+            ),
+        }
+
     builder.add_node(
         "tools",
-        make_tools_node(settings, executor),
+        tools_with_fast_finalization,
     )
 
     final_node = (
