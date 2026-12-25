@@ -1,0 +1,33 @@
+{
+  "source": "retrieval_holdout_semantic_v3.jsonl",
+  "source_sha256": "be581d8c0dcf3e938e4cb6ab0017ffff028e3448e493de56622bbbaa3b9ec42e",
+  "target": "tests\\fixtures\\rag\\retrieval_holdout.jsonl",
+  "target_sha256": "3a377824612e1e65ff916b63f2f01bcb175d71a7e1d479ef6c25b664ded74ab8",
+  "question_count": 20,
+  "changes": [
+    {
+      "question_id": "HOLD_026",
+      "field": "expected_facts",
+      "before": [
+        "crédit anticipé accessible après 2, 3 ou 4 ans selon le régime",
+        "possibilité d'ajouter un crédit complémentaire anticipé",
+        "crédit complémentaire de 12 500 à 97 000 DT",
+        "taux fixe de 5,75 %",
+        "durée de remboursement pouvant atteindre 25 ans"
+      ],
+      "after": [
+        "crédit anticipé accessible après 2, 3 ou 4 ans selon le régime",
+        "possibilité d'ajouter un crédit complémentaire anticipé",
+        "crédit complémentaire de 12 500 à 97 000 DT",
+        "taux fixe de 5,75 %",
+        "durée de remboursement pouvant atteindre 25 ans",
+        "possibilité d'ajouter un crédit d'épargne logement El HILMA",
+        "possibilité d'ajouter un crédit direct"
+      ],
+      "reason": "Complete missing facts verified in SRC002-S11",
+      "query_modified": false,
+      "document_ids_modified": false
+    }
+  ],
+  "retrieval_configurations_modified": false
+}

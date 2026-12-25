@@ -1,4 +1,4 @@
-import unittest
+﻿import unittest
 
 from unittest.mock import patch
 from uuid import uuid4
@@ -71,14 +71,18 @@ class TestHybridIntegration(unittest.TestCase):
         graph = build_graph(**kwargs)
 
         with patch(
-            "agent.runner.get_runtime",
-            return_value=(settings, graph),
+            "agent.nodes.has_verified_debt_rule",
+            return_value=True,
         ):
+            with patch(
+                "agent.runner.get_runtime",
+                return_value=(settings, graph),
+            ):
 
-            result = run_agent(
-                "Test CreditAI",
-                str(uuid4()),
-            )
+                result = run_agent(
+                    "Test CreditAI",
+                    str(uuid4()),
+                )
 
         return result, classifier
 

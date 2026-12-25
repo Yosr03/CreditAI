@@ -73,8 +73,15 @@ class TestAgent(unittest.TestCase):
         )
 
         runtime.start()
-
         self.addCleanup(runtime.stop)
+
+        debt_guard = patch(
+            "agent.nodes.has_verified_debt_rule",
+            return_value=True,
+        )
+
+        debt_guard.start()
+        self.addCleanup(debt_guard.stop)
 
         return model
 
@@ -131,7 +138,7 @@ class TestAgent(unittest.TestCase):
             AIMessage(content="[answered] Simulation terminee."),
         ])
 
-        result = run_agent("Sequential calculation", "t3")
+        result = run_agent("Calcul sequentiel au taux annuel suppose de 9 %", "t3")
 
         self.assertEqual(result["status"], "answered")
         self.assertEqual(result["llm_calls"], 3)
@@ -161,7 +168,7 @@ class TestAgent(unittest.TestCase):
             AIMessage(content="[answered] Deux calculs termines."),
         ])
 
-        result = run_agent("Independent calculations", "t4")
+        result = run_agent("Calculs independants au taux annuel suppose de 9 %", "t4")
 
         self.assertEqual(result["status"], "answered")
         self.assertEqual(result["llm_calls"], 2)

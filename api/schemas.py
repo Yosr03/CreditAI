@@ -3,7 +3,14 @@
 from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    field_validator,
+    model_validator,
+)
 
 
 AgentStatus = Literal[
@@ -42,6 +49,42 @@ class ChatRequest(BaseModel):
         return value
 
 
+RailStatus = Literal[
+    "passed",
+    "blocked",
+    "error",
+    "not_run",
+]
+
+
+class NemoReport(BaseModel):
+    input: RailStatus
+    output: RailStatus
+
+
+class GuardrailsReport(BaseModel):
+    passed: StrictBool
+    violations: list[str]
+    nemo: NemoReport
+
+    @model_validator(mode="after")
+    def validate_consistency(self):
+        if self.passed:
+            if self.violations:
+                raise ValueError("Unexpected guardrail violations")
+
+            if self.nemo.input != "passed":
+                raise ValueError("NeMo input not validated")
+
+            if self.nemo.output != "passed":
+                raise ValueError("NeMo output not validated")
+
+        elif not self.violations:
+            raise ValueError("Missing guardrail failure reason")
+
+        return self
+
+
 class ChatResponse(BaseModel):
     """Réponse structurée destinée au frontend."""
 
@@ -54,12 +97,13 @@ class ChatResponse(BaseModel):
     latency_ms: float = Field(ge=0)
     thread_id: str
 
-    backend_mode: Literal["agent_direct"] = "agent_direct"
-    guardrails_active: bool = False
+    backend_mode: Literal["guarded_pipeline"] = "guarded_pipeline"
+    guardrails_active: Literal[True] = True
+    guardrails: GuardrailsReport
 
 
 class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
     service: str = "CreditAI"
-    backend_mode: str = "agent_direct"
-    guardrails_active: bool = False
+    backend_mode: Literal["guarded_pipeline"] = "guarded_pipeline"
+    guardrails_active: Literal[True] = True

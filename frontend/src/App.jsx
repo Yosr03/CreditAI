@@ -258,16 +258,16 @@ function App() {
 
           <span className="tag">
             <ShieldCheck size={15} />
-            Mode développement
+            Prototype académique
           </span>
         </header>
 
         <div className="development-notice">
           <AlertTriangle size={19} />
           <div>
-            Les Guardrails externes ne sont pas encore intégrés.
-            Les sorties brutes de l’agent ne constituent pas
-            des informations bancaires vérifiées.
+            Le chat utilise un pipeline avec Guardrails et NeMo.
+            Ces contrôles ne garantissent pas l’exactitude de toutes
+            les réponses. Les simulations restent indicatives.
           </div>
         </div>
 
@@ -315,9 +315,7 @@ function App() {
                         <Sparkles size={18} />
                         CreditAI
 
-                        <span className="tag warning">
-                          Sortie brute non vérifiée
-                        </span>
+
                       </div>
 
                       <details>
@@ -446,12 +444,46 @@ function App() {
                   <h3>Mode backend</h3>
                   <code>{lastResult.backend_mode}</code>
 
-                  <h3>Guardrails externes</h3>
+                  <h3>Pipeline Guardrails</h3>
                   <p>
                     {lastResult.guardrails_active
-                      ? 'Actifs'
-                      : 'Non intégrés'}
+                      ? 'Actif'
+                      : 'Non actif'}
                   </p>
+
+                  <h3>Résultat des contrôles</h3>
+                  <p>
+                    {lastResult.guardrails?.passed === true
+                      ? 'Contrôles réussis'
+                      : lastResult.guardrails?.passed === false
+                        ? 'Contrôles non validés'
+                        : 'Non disponible'}
+                  </p>
+
+                  <h3>NeMo Input Rails</h3>
+                  <code>
+                    {lastResult.guardrails?.nemo?.input
+                      ?? 'Non disponible'}
+                  </code>
+
+                  <h3>NeMo Output Rails</h3>
+                  <code>
+                    {lastResult.guardrails?.nemo?.output
+                      ?? 'Non disponible'}
+                  </code>
+
+                  {!!lastResult.guardrails?.violations?.length && (
+                    <>
+                      <h3>Motifs de validation</h3>
+                      <ul>
+                        {lastResult.guardrails.violations.map(
+                          (reason, index) => (
+                            <li key={index}>{reason}</li>
+                          )
+                        )}
+                      </ul>
+                    </>
+                  )}
                 </div>
 
                 <div className="panel">

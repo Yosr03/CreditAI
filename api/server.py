@@ -23,17 +23,17 @@ app = FastAPI(
     description=(
         "API académique de crédit immobilier. "
         "Backend Agentic RAG local. "
-        "Guardrails externes en cours d'intégration."
+        "Pipeline central avec Guardrails et NeMo."
     ),
     version="1.0.0",
 )
 
 
 def run_backend(question: str, thread_id: str) -> dict:
-    """Réutilise l'agent existant sans dupliquer ses outils."""
-    from agent.runner import run_agent
+    """Execute the existing guarded pipeline."""
+    from guardrails.validation import run_pipeline
 
-    return run_agent(question, thread_id)
+    return run_pipeline(question, thread_id)
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -58,17 +58,51 @@ def chat(request: ChatRequest) -> ChatResponse:
 
         response = ChatResponse.model_validate({
             **result,
-            "backend_mode": "agent_direct",
-            "guardrails_active": False,
+            "backend_mode": "guarded_pipeline",
+            "guardrails_active": True,
         })
+
+        # The pipeline intentionally removes unsafe thread identifiers.
+        if (
+            response.thread_id == ""
+            and not response.guardrails.passed
+            and response.status == "error"
+            and any(
+                item in response.guardrails.violations
+                for item in (
+                    "invalid_thread_id",
+                    "thread_id_too_long",
+                    "unsafe_thread_id_characters",
+                    "credential_like_thread_id",
+                )
+            )
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail="Identifiant de conversation invalide.",
+            )
 
         if response.thread_id != request.thread_id:
             raise ValueError("Thread identifier mismatch")
 
+        if not response.guardrails.passed:
+            if response.status not in (
+                "refused",
+                "error",
+                "needs_clarification",
+            ):
+                raise ValueError("Inconsistent guardrail status")
+
+            if response.sources or response.tool_calls:
+                raise ValueError("Unexpected rejected response payload")
+
         return response
 
+    except HTTPException:
+        raise
+
     except (ValidationError, TypeError, ValueError):
-        logger.exception("Contrat backend invalide")
+        logger.error("Contrat backend invalide")
 
         raise HTTPException(
             status_code=502,
@@ -76,7 +110,7 @@ def chat(request: ChatRequest) -> ChatResponse:
         ) from None
 
     except Exception:
-        logger.exception("Erreur technique CreditAI")
+        logger.error("Erreur technique CreditAI")
 
         raise HTTPException(
             status_code=503,

@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -40,11 +40,15 @@ data/processed/*
 .DS_Store
 Thumbs.db
 
-# Generated documentary artifacts
-/data/raw/documents/*
+# Downloaded source documents (local snapshots)
+data/raw/documents/*
 !/data/raw/documents/.gitkeep
+
+# Generated documentary corpus and intermediate files
 /data/curated/
 /data/processed/faiss/
+
+# Frontend generated files
 /frontend/node_modules/
 /frontend/dist/
 /frontend/.vite/

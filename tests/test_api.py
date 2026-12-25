@@ -20,6 +20,14 @@ def response(thread_id="session-001", status="answered"):
         "llm_calls": 1,
         "latency_ms": 20,
         "thread_id": thread_id,
+        "guardrails": {
+            "passed": True,
+            "violations": [],
+            "nemo": {
+                "input": "passed",
+                "output": "passed",
+            },
+        },
     }
 
 
@@ -30,7 +38,7 @@ class TestCreditAIAPI(unittest.TestCase):
 
         self.assertEqual(result.status_code, 200)
         self.assertEqual(result.json()["status"], "ok")
-        self.assertFalse(result.json()["guardrails_active"])
+        self.assertTrue(result.json()["guardrails_active"])
 
     @patch("api.server.run_backend")
     def test_chat_contract(self, backend):
@@ -47,8 +55,13 @@ class TestCreditAIAPI(unittest.TestCase):
 
         self.assertEqual(payload["status"], "answered")
         self.assertEqual(payload["thread_id"], "session-001")
-        self.assertEqual(payload["backend_mode"], "agent_direct")
-        self.assertFalse(payload["guardrails_active"])
+        self.assertEqual(payload["backend_mode"], "guarded_pipeline")
+        self.assertTrue(payload["guardrails_active"])
+        self.assertTrue(payload["guardrails"]["passed"])
+        self.assertEqual(
+            payload["guardrails"]["nemo"],
+            {"input": "passed", "output": "passed"},
+        )
 
         backend.assert_called_once_with(
             "Bonjour",

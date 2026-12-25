@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 from pathlib import Path
 
@@ -156,7 +156,12 @@ class VectorStore:
         )
 
     @classmethod
-    def load(cls, directory: Path = INDEX_DIR):
+    def load(
+        cls,
+        directory: Path = INDEX_DIR,
+        *,
+        expected_chunks: list[dict] | None = None
+    ):
 
         directory = Path(directory)
 
@@ -165,6 +170,28 @@ class VectorStore:
                 encoding="utf-8"
             )
         )
+
+        required_fields = {
+            "model_name",
+            "dimension",
+            "metric",
+            "normalized",
+            "chunk_count",
+            "corpus_sha256",
+            "index_sha256",
+            "chunks_sha256"
+        }
+
+        if not isinstance(manifest, dict):
+            raise ValueError("Invalid manifest format")
+
+        missing_fields = required_fields - manifest.keys()
+
+        if missing_fields:
+            raise ValueError(
+                "Incomplete manifest. Missing fields: "
+                + ", ".join(sorted(missing_fields))
+            )
 
         if manifest["model_name"] != MODEL_NAME:
             raise ValueError("Embedding model mismatch")
@@ -197,7 +224,11 @@ class VectorStore:
         if corpus_fingerprint(chunks) != manifest["corpus_sha256"]:
             raise ValueError("Corpus integrity check failed")
 
-        current_chunks = build_chunks()
+        current_chunks = (
+            build_chunks()
+            if expected_chunks is None
+            else expected_chunks
+        )
 
         if corpus_fingerprint(current_chunks) != manifest["corpus_sha256"]:
             raise ValueError("Corpus changed. Rebuild the index.")
