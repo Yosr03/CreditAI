@@ -1,3 +1,4 @@
+
 import json
 
 from typing import Literal
@@ -6,6 +7,12 @@ from pydantic import BaseModel, ConfigDict, Field
 from langchain_core.messages import SystemMessage, HumanMessage
 
 from agent.llm_factory import create_llm
+from agent.financial_response import render_grounded_financial_answer
+from agent.e2e_policy import (
+    official_direct_rate_requested,
+    official_rate_abstention,
+    explicit_grid_request,
+)
 
 
 FINAL_STATUSES = {
@@ -278,12 +285,67 @@ def resolve_status(predicted_status, tool_calls):
 
     has_success = "ok" in statuses
 
-    # No successful evidence and a technical failure.
-    # Do not confuse failed retrieval with absent evidence.
+    search_traces = [
+        trace
+        for trace in tool_calls
+        if trace.get("tool_name") == "search_credit_documents"
+    ]
+
+    # A document search that found no evidence
+    # must remain an abstention.
+    if search_traces and all(
+        trace.get("result", {}).get("status") == "not_found"
+        for trace in search_traces
+    ):
+        return "abstained", "evidence_not_found"
+
+    # A blocked debt calculation cannot support
+    # a definitive financial answer.
+    if any(
+        trace.get("tool_name") == "calculate_debt_capacity"
+        and trace.get("result", {}).get("status") == "needs_clarification"
+        for trace in tool_calls
+    ):
+        return "needs_clarification", "required_evidence_not_verified"
+
+    simulation_traces = [
+        trace for trace in tool_calls
+        if trace.get("tool_name") == "simulate_credit"
+    ]
+
+    if (
+        any(
+            trace.get("result", {}).get("status") == "needs_clarification"
+            and trace.get("result", {}).get("message", "").startswith(
+                "capacity_"
+            )
+            for trace in simulation_traces
+        )
+        and not any(
+            trace.get("result", {}).get("status") == "ok"
+            for trace in simulation_traces
+        )
+    ):
+        return "needs_clarification", "capacity_simulation_incomplete"
+
+    if (
+        any(
+            trace.get("result", {}).get("status") == "needs_clarification"
+            and trace.get("result", {}).get("message", "").startswith(
+                "rate_"
+            )
+            for trace in simulation_traces
+        )
+        and not any(
+            trace.get("result", {}).get("status") == "ok"
+            for trace in simulation_traces
+        )
+    ):
+        return "needs_clarification", "simulation_rate_not_verified"
+
     if "error" in statuses and not has_success:
         return "error", "tool_failure"
 
-    # All attempted searches returned no evidence.
     if statuses and all(
         status == "not_found"
         for status in statuses
@@ -296,7 +358,6 @@ def resolve_status(predicted_status, tool_calls):
         }:
             return "abstained", "evidence_not_found"
 
-    # Invalid calls cannot support a financial answer.
     if (
         "invalid_input" in statuses
         and not has_success
@@ -304,8 +365,6 @@ def resolve_status(predicted_status, tool_calls):
     ):
         return "error", "invalid_tool_input"
 
-    # Mixed success/failure requires a separate
-    # relevance and completeness assessment.
     if has_success and "error" in statuses:
         return predicted_status, "mixed_tool_results"
 
@@ -316,6 +375,7 @@ def finalize_response(
     draft,
     predicted_status,
     tool_calls,
+    question=None,
 ):
 
     sources = collect_verified_sources(tool_calls)
@@ -341,6 +401,17 @@ def finalize_response(
 
     answer = draft.strip()
 
+    if (
+        question is not None
+        and status in {
+            "answered",
+            "needs_clarification",
+            "abstained",
+        }
+        and official_direct_rate_requested(question)
+    ):
+        return official_rate_abstention(sources)
+
     if reason in {
         "tool_failure",
         "invalid_status",
@@ -359,13 +430,163 @@ def finalize_response(
             "disponibles dans les sources consultees."
         )
 
+    elif (
+        reason == "simulation_rate_not_verified"
+        and any(
+            trace.get("result", {}).get(
+                "message", ""
+            ).startswith("rate_grid_no_feasible")
+            for trace in tool_calls
+        )
+    ):
+        answer = (
+            "Aucun montant de la grille synthetique consultee "
+            "ne respecte le plafond de mensualite fourni. "
+            "Ce resultat ne constitue pas une decision bancaire."
+        )
+        status = "abstained"
+
+    elif reason == "simulation_rate_not_verified":
+        answer = (
+            "La simulation ne peut pas etre finalisee avec ce taux. "
+            "Un taux hypothetique explicite ou une source de taux "
+            "compatible avec le montant et la duree est necessaire."
+        )
+
+    elif reason == "capacity_simulation_incomplete":
+        answer = (
+            "La simulation inverse ne peut pas etre terminee : "
+            "une capacite de remboursement valide est necessaire."
+        )
+
+    elif reason == "required_evidence_not_verified":
+
+        answer = (
+            "Le calcul de capacite d'endettement n'a pas ete "
+            "effectue : la regle bancaire applicable doit d'abord "
+            "etre verifiee dans les documents du produit concerne."
+        )
+
+    if (
+        question is not None
+        and status == "answered"
+        and reason == "classified"
+    ):
+        grounded = render_grounded_financial_answer(
+            question,
+            tool_calls,
+        )
+
+        if grounded is not None:
+            answer = grounded["answer"]
+            status = grounded["status"]
+            reason = grounded["stop_reason"]
+
+    optimized = [
+        trace.get("result", {}).get("data", {})
+        for trace in tool_calls
+        if trace.get("tool_name") == "simulate_credit"
+        and trace.get("result", {}).get("status") == "ok"
+        and trace.get("result", {}).get("data", {}).get(
+            "grid_optimization", {}
+        ).get("complete") is True
+    ]
+
+    if (
+        question is not None
+        and len(optimized) == 1
+        and reason == "classified"
+        and status in {
+            "answered",
+            "needs_clarification",
+            "abstained",
+        }
+        and explicit_grid_request(
+            question,
+            optimized[0].get("duration_months"),
+        )
+    ):
+        status = "answered"
+        reason = "grounded_grid_optimization"
+
+    if status == "answered" and len(optimized) == 1:
+
+        data = optimized[0]
+        grid = data["grid_optimization"]
+
+        answer = (
+            "Maximum simule dans la grille pedagogique : "
+            f"{data['amount_tnd']:.3f} TND. "
+            f"Taux synthetique retenu : "
+            f"{data['annual_nominal_rate_pct']} %. "
+            f"Duree : {data['duration_months']} mois. "
+            f"Mensualite simulee : "
+            f"{data['monthly_payment_tnd']:.3f} TND. "
+            f"Plafond de mensualite : "
+            f"{grid['monthly_payment_ceiling_tnd']:.3f} TND. "
+            f"{grid['bands_evaluated']} tranches comparees. "
+            "Frais et assurances exclus. "
+            "Ce resultat n'est pas une autorisation bancaire."
+        )
+
+    if status == "answered" and any(
+        trace.get("tool_name") == "calculate_debt_capacity"
+        and trace.get("result", {}).get("status") == "ok"
+        and trace.get("result", {}).get("data", {}).get(
+            "debt_ratio_origin"
+        ) == "user_assumption"
+        for trace in tool_calls
+    ):
+        disclosure = (
+            "Le taux d'endettement utilise est une hypothese "
+            "fournie par l'utilisateur, et non une regle bancaire verifiee."
+        )
+
+        if disclosure not in answer:
+            answer += "\n\n" + disclosure
+
+    if status == "answered":
+
+        simulations = [
+            trace.get("result", {}).get("data", {})
+            for trace in tool_calls
+            if trace.get("tool_name") == "simulate_credit"
+            and trace.get("result", {}).get("status") == "ok"
+        ]
+
+        if any(
+            data.get("rate_origin") == "user_assumption"
+            for data in simulations
+        ):
+            disclosure = (
+                "Le taux annuel utilise est une hypothese de "
+                "simulation fournie par l'utilisateur, "
+                "et non un taux bancaire officiel."
+            )
+
+            if disclosure not in answer:
+                answer += "\n\n" + disclosure
+
+        if any(
+            data.get("rate_origin") == "synthetic_rate_grid"
+            and data.get("mode") == "inverse"
+            for data in simulations
+        ):
+            disclosure = (
+                "Ce calcul concerne une tranche de taux synthetique. "
+                "Le maximum global sur toutes les tranches "
+                "n'est pas etabli par ce seul calcul."
+            )
+
+            if disclosure not in answer:
+                answer += "\n\n" + disclosure
+
     return {
         "answer": answer,
         "status": status,
         "sources": sources,
         "stop_reason": reason,
     }
-
 
 
 SYNTHETIC_DISCLOSURE = (
@@ -379,7 +600,6 @@ SYNTHETIC_DISCLOSURE = (
 def ensure_synthetic_disclosure(answer, sources):
 
     if not isinstance(answer, str):
-
         return answer
 
     synthetic_present = any(
@@ -388,11 +608,9 @@ def ensure_synthetic_disclosure(answer, sources):
     )
 
     if not synthetic_present:
-
         return answer
 
     if SYNTHETIC_DISCLOSURE in answer:
-
         return answer
 
     return (
@@ -428,7 +646,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
             }
 
         if state.get("status") in FINAL_STATUSES:
-
             return {"sources": sources}
 
         messages = state.get("messages", [])
@@ -458,7 +675,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
 
         draft = last.content.strip()
 
-        # Accept old markers without trusting their classification.
         for status in FINAL_STATUSES:
 
             marker = f"[{status}]"
@@ -471,7 +687,7 @@ def make_hybrid_finalize_node(settings, classifier=None):
         if not draft:
 
             return failed(
-                "Le modele n'a pas produit de reponse.",
+                "Le modele n'a pas produit une reponse.",
                 "empty_answer",
             )
 
@@ -480,8 +696,6 @@ def make_hybrid_finalize_node(settings, classifier=None):
             for trace in traces
         ]
 
-        # A failed backend without successful evidence
-        # is a technical error, not a semantic decision.
         if (
             "error" in tool_statuses
             and "ok" not in tool_statuses
@@ -555,10 +769,9 @@ def make_hybrid_finalize_node(settings, classifier=None):
             draft,
             predicted,
             traces,
+            question=question,
         )
 
-        # A partially failed workflow cannot establish
-        # that the requested answer is complete.
         if (
             result["stop_reason"] == "mixed_tool_results"
             and result["status"] == "answered"

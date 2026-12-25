@@ -112,7 +112,7 @@ Les simulations réalisées ne constituent pas des offres bancaires officielles.
 
 ```mermaid
 flowchart TD
-    U["Question en langage naturel"] --> I["Input Guardrails - intégration en cours"]
+    U["Question en langage naturel"] --> I["Input Guardrails et NeMo Input Rails"]
     I --> A["Agent LangGraph"]
 
     A <--> M["Mémoire conversationnelle"]
@@ -134,7 +134,7 @@ flowchart TD
     P --> DS
 
     A --> H["Finaliseur hybride"]
-    H --> O["Output Guardrails - intégration en cours"]
+    H --> O["Output Guardrails et NeMo Output Rails"]
     O --> Z["Réponse, statut, sources et traces"]
 ```
 
@@ -146,9 +146,45 @@ Le moteur RAG fournit des passages documentaires accompagnés de leurs métadonn
 
 Le finaliseur hybride combine les résultats du modèle et les contrôles applicatifs pour structurer la réponse.
 
-Les Guardrails d'entrée et de sortie constituent la dernière couche de fiabilité en cours d'intégration.
+Les Guardrails personnalisés et les contrôles NeMo sont intégrés dans le pipeline conversationnel.
+
+L'application est accessible depuis la ligne de commande
+ou depuis une interface web React connectée à FastAPI.
+
+Dans la version finale intégrée, FastAPI appelle le pipeline protégé `run_pipeline(question, thread_id)`.
+
+Le pipeline protégé applique les contrôles personnalisés et NeMo avant et après l'exécution de l'agent LangGraph.
+
+Les endpoints financiers et documentaires permettent également
+une utilisation directe des outils sans génération par le LLM.
 
 ## 7. Pipeline documentaire RAG
+
+### Configuration opérationnelle finale
+
+La configuration V2 est retenue dans la version intégrée :
+
+- Embeddings `intfloat/multilingual-e5-small`, dimension 384.
+- Indexation vectorielle FAISS.
+- Retrieval Top 10.
+- Reranking Cross-Encoder Top 4.
+- Intégration effective de LangChain.
+- Enrichissement métier de 15 chunks sur 32.
+- Préservation des textes documentaires originaux.
+- Recherche par référence exacte.
+- Index V1 et V2 séparés.
+
+V1 est conservée comme baseline et V3 comme variante expérimentale.
+
+Sur le benchmark P1 de 20 questions, V2 conserve les performances
+observées de V1 avec une réduction de latence de 49,34 %.
+L'indépendance complète des datasets reste qualifiée par les
+conclusions et les limites de l'audit documentaire.
+
+Pour certaines questions non ambiguës de durée maximale,
+l'agent déclenche la recherche documentaire puis extrait
+la valeur explicitement présente dans les passages retrouvés.
+La valeur documentaire n'est pas codée en dur.
 
 Le pipeline documentaire comprend les étapes suivantes :
 
@@ -222,7 +258,7 @@ Le modèle local provisoirement retenu est :
 
 `qwen2.5:3b-instruct-q4_K_M`
 
-Le choix définitif dépendra des benchmarks de bout en bout comparant les modèles candidats.
+La configuration opérationnelle validée utilise `qwen2.5:3b-instruct-q4_K_M` avec une température de 0.0. Les comparaisons antérieures de modèles restent préliminaires.
 
 ## 10. Fiabilité et traçabilité
 
@@ -240,7 +276,7 @@ CreditAI associe plusieurs mécanismes pour limiter les réponses non justifiée
 
 L'intégration de NeMo Guardrails complète cette architecture.
 
-Les contrôles supplémentaires en cours de développement concernent notamment les prompt injections, les demandes hors périmètre, la fidélité des citations au niveau des chunks et la cohérence des réponses finales.
+Les contrôles complémentaires intégrés concernent notamment les prompt injections, les demandes hors périmètre, la fidélité des citations au niveau des chunks et la cohérence des réponses finales.
 
 ### Statuts de réponse
 
@@ -268,7 +304,7 @@ Le projet couvre les sept catégories utilisées dans le protocole d'évaluation
 
 Des scénarios avancés concernent également le raisonnement itératif, la mémoire conversationnelle et la recherche d'un montant maximal empruntable.
 
-La couverture complète des scénarios sur le pipeline final reste à valider.
+Les six scénarios historiques de développement ont été réexécutés sur le pipeline final avec succès.
 
 ## 12. Résultats expérimentaux
 
@@ -296,7 +332,7 @@ Validation effectuée sur le commit stable Data & RAG `537389e`, dont le contenu
 
 | Indicateur | Résultat |
 |---|---|
-| Tests de non-régression | 291/291 |
+| Tests de non-régression lors de la première intégration | 291/291 |
 | Contrôles du dataset de taux | 20/20 |
 | Tests réels de recherche documentaire | 3/3 |
 | Empreintes documentaires conformes | 3/3 |
@@ -309,7 +345,55 @@ Validation effectuée sur le commit stable Data & RAG `537389e`, dont le contenu
 
 Les temps d'exécution dépendent du matériel utilisé.
 
-Les benchmarks complets des modèles Ollama, l'évaluation des Guardrails et les métriques finales de bout en bout restent en cours.
+Les résultats historiques sont conservés ci-dessous. Le benchmark final de régression est présenté séparément.
+
+### Validation de l'application web
+
+Résultats obtenus le 24 décembre 2026 :
+
+| Indicateur | Résultat |
+|---|---|
+| Tests automatisés backend | 325/325 réussis |
+| Tests des endpoints financiers | 9/9 réussis |
+| Tests du catalogue bancaire | 7/7 réussis |
+| Endpoints REST disponibles | 6 |
+| Modules React | 6 |
+| Combinaisons d'épargne logement | 27 |
+| Tranches de taux pédagogiques | 4 |
+| Recherche documentaire via React | Validée |
+| Compilation React | Réussie |
+| Temps observé de compilation | 991 ms |
+
+Version de référence : commit 62e376e, Pull Request n°9.
+
+Ces résultats historiques correspondent à la validation technique de l'application web avant l'intégration finale du pipeline protégé.
+
+### Validation de la version finale intégrée
+
+Résultats obtenus le 25 décembre 2026 :
+
+| Indicateur | Résultat |
+|---|---:|
+| Tests de régression | 585/585 |
+| Sous-tests | 21/21 |
+| Échecs | 0 |
+| Scénarios E2E validés | 6/6 |
+| Temps moyen E2E écoulé | 100,679 s |
+| Temps médian E2E écoulé | 87,891 s |
+| Appels LLM totaux | 16 |
+| Backend FastAPI | Pipeline protégé |
+| NeMo Guardrails | Validé dans le pipeline |
+| Frontend React | Build et services web validés |
+
+Le benchmark final utilise les six scénarios de développement.
+Il valide leur régression sur la version intégrée, et ne constitue
+pas une évaluation indépendante de généralisation.
+
+Documentation et résultats :
+
+- [Validation technique finale](docs/final_validation.md)
+- [Résultats du benchmark E2E](docs/final_e2e_results.json)
+- [Audit indépendant des datasets](docs/rag_audit/README.md)
 
 ## 13. Technologies utilisées
 
@@ -326,7 +410,11 @@ Les benchmarks complets des modèles Ollama, l'évaluation des Guardrails et les
 | Extraction PDF | PyMuPDF |
 | Validation des données | Pydantic |
 | Sécurité HTTPS | Truststore |
-| Guardrails | NeMo Guardrails, intégration en cours |
+| Backend web | FastAPI, Uvicorn |
+| Frontend | React, JavaScript, CSS |
+| Environnement frontend | Node.js, npm, Vite |
+| Validation HTTP | FastAPI TestClient, HTTPX |
+| Guardrails | Contrôles personnalisés et NeMo Guardrails intégrés |
 | Tests | Unittest, Pytest |
 | Collaboration | Git, GitHub |
 
@@ -343,6 +431,8 @@ CreditAI/
 │   └── structured/         # Datasets financiers
 ├── rag/                    # Retrieval et reranking
 │   └── results/            # Résultats expérimentaux
+├── api/                    # Backend FastAPI
+├── frontend/               # Application React
 ├── guardrails/             # Contrôles de fiabilité
 ├── evaluation/             # Évaluation du système
 ├── tests/                  # Tests automatisés
@@ -440,13 +530,183 @@ Les modèles d'embeddings et de reranking sont récupérés lors de leur premiè
 .\.venv\Scripts\python.exe data/validate_credit_rates.py
 ```
 
+### Application web React et FastAPI
+
+CreditAI dispose également d'une application web en français,
+connectée au backend FastAPI et aux composants NLP existants.
+
+#### Fonctionnalités de l'interface
+
+| Module | Fonctionnalité |
+|---|---|
+| Assistant IA | Interaction conversationnelle avec LangGraph |
+| Observabilité NLP | Statuts, sources, outils et latence |
+| Simulateur de crédit | Mensualités, intérêts et remboursement total |
+| Capacité de remboursement | Calcul déterministe selon les hypothèses fournies |
+| Catalogue bancaire | Produits, taux pédagogiques et plans d'épargne logement |
+| Recherche documentaire | Passages RAG, scores et identifiants des chunks |
+
+Les calculs financiers directs réutilisent les outils Python existants
+et ne nécessitent aucun appel LLM.
+
+Les données synthétiques sont explicitement identifiées.
+Elles ne constituent pas des offres bancaires officielles.
+
+#### Installation du backend web
+
+Après la création de l'environnement virtuel Python,
+exécuter depuis la racine du dépôt :
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
+    .\.venv\Scripts\python.exe -m pip check
+
+Pour installer également les dépendances de développement :
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+Le corpus documentaire et l'index FAISS doivent être reconstruits
+selon les instructions précédentes.
+
+Ollama et un modèle conversationnel compatible sont nécessaires
+pour utiliser l'assistant IA.
+
+#### Installation du frontend
+
+Environnement validé :
+
+- Node.js 22.20.0
+- npm 10.9.3
+- React 19.3.1
+- Vite 8.4.5
+
+Depuis la racine du dépôt :
+
+    cd frontend
+    npm.cmd ci
+    cd ..
+
+Le fichier package-lock.json permet de reproduire les dépendances
+JavaScript du projet.
+
+#### Démarrage de l'application
+
+Terminal 1 : backend FastAPI.
+
+    .\.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+
+Terminal 2 : frontend React.
+
+    cd frontend
+    npm.cmd run dev
+
+Adresses locales :
+
+- Application : http://127.0.0.1:5173
+- Documentation Swagger : http://127.0.0.1:8000/docs
+- Vérification HTTP : http://127.0.0.1:8000/api/health
+
+Vite transmet les requêtes /api au backend FastAPI via son proxy local.
+
+#### Utilisation hors ligne des modèles NLP
+
+Lorsque les modèles Hugging Face sont déjà présents dans le cache :
+
+    $env:HF_HUB_OFFLINE = "1"
+    $env:TRANSFORMERS_OFFLINE = "1"
+
+La variable HF_HOME permet de sélectionner un cache existant.
+
+Ces options ne doivent être activées qu'après le téléchargement
+des modèles nécessaires.
+
+#### Compilation du frontend
+
+    cd frontend
+    npm.cmd run build
+
+La compilation génère les fichiers dans frontend/dist.
+
+Les répertoires node_modules et dist ne sont pas versionnés.
+
+Le serveur Vite de développement est destiné aux démonstrations locales.
+Un déploiement de production nécessiterait une configuration adaptée.
+
+### API REST
+
+| Méthode | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Disponibilité HTTP du backend |
+| POST | /api/chat | Exécution de l'agent conversationnel |
+| POST | /api/finance/simulate | Simulation financière |
+| POST | /api/finance/debt-capacity | Capacité de remboursement |
+| GET | /api/catalog | Catalogue bancaire et sources |
+| POST | /api/documents/search | Recherche documentaire directe |
+
+Exemple de recherche documentaire avec PowerShell :
+
+    $Body = @{
+        query = "Duree maximale du Credit Direct"
+        exact_reference = "Le Credit Direct"
+    } | ConvertTo-Json
+
+    Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/documents/search" -Method POST -ContentType "application/json" -Body $Body
+
+Les passages retournés sont accompagnés de leurs sources,
+identifiants documentaires et scores de pertinence.
+
+Les scores bruts du Cross-Encoder ne constituent pas des
+probabilités de véracité. La récupération documentaire ne garantit
+pas à elle seule la suffisance des preuves.
+
+### Tests de l'application web
+
+Depuis la racine du dépôt :
+
+    .\.venv\Scripts\python.exe -m unittest tests.test_api -v
+    .\.venv\Scripts\python.exe -m unittest tests.test_finance_api -v
+    .\.venv\Scripts\python.exe -m unittest tests.test_catalog_api -v
+    .\.venv\Scripts\python.exe -m unittest discover -s tests
+
+Les tests RAG nécessitent les ressources documentaires,
+l'index et les modèles NLP attendus.
+
+### État de fiabilité du backend web
+
+Le endpoint conversationnel `POST /api/chat` exécute
+le pipeline central protégé.
+
+Le contrat public comprend :
+
+- `answer` : réponse de l'assistant ;
+- `status` : statut sémantique ;
+- `sources` : sources associées aux résultats des outils ;
+- `tool_calls` : traces des outils exécutés ;
+- `llm_calls` : nombre d'appels LLM ;
+- `latency_ms` : latence mesurée ;
+- `thread_id` : identifiant de conversation ;
+- `backend_mode` : `guarded_pipeline` ;
+- `guardrails_active` : `true` ;
+- `guardrails.passed` : résultat global des contrôles ;
+- `guardrails.violations` : motifs éventuels de non-validation ;
+- `guardrails.nemo.input` : résultat de NeMo Input Rails ;
+- `guardrails.nemo.output` : résultat de NeMo Output Rails.
+
+Les statuts NeMo sont `passed`, `blocked`, `error` et `not_run`.
+
+Une demande peut être bloquée avant tout appel LLM.
+Les contrôles ne constituent pas une garantie absolue
+d'exactitude sémantique.
+
+Les endpoints financiers et documentaires directs restent
+distincts du pipeline conversationnel.
+
 ## 18. Interfaces publiques
 
 | Interface | Fonction |
 |---|---|
 | `rag.pipeline.search_documents(query, exact_reference=None)` | Recherche documentaire |
 | `agent.runner.run_agent(question, thread_id)` | Exécution de l'agent |
-| `run_pipeline(question, thread_id)` | Interface convenue pour le pipeline avec Guardrails, en cours d'intégration |
+| `run_pipeline(question, thread_id)` | Pipeline protégé opérationnel |
 
 La réponse de l'agent contient notamment :
 
@@ -458,7 +718,7 @@ La réponse de l'agent contient notamment :
 - `latency_ms`
 - `thread_id`
 
-L'interface finale doit conserver ces champs et y associer les résultats des Guardrails.
+L'interface finale conserve ces champs et y associe les résultats des Guardrails.
 
 Les contrats techniques complémentaires sont disponibles dans `docs/interfaces.md`.
 
@@ -485,22 +745,38 @@ Les modifications sont intégrées progressivement par Pull Request, après revu
 
 ## 20. État du projet
 
-- [x] Collecte et préparation des données.
-- [x] Construction du corpus documentaire.
-- [x] Indexation FAISS et reranking.
-- [x] Recherche par référence exacte.
-- [x] Outils financiers déterministes.
-- [x] Tool Registry et schémas JSON.
-- [x] Agent LangGraph et mémoire conversationnelle.
-- [x] Finaliseur hybride.
-- [x] Intégration stable Agent et RAG.
-- [x] Validation de l'environnement commun.
-- [ ] Intégration définitive des Guardrails.
-- [ ] Évaluation complète de bout en bout.
-- [ ] Sélection définitive du modèle conversationnel.
-- [ ] Interface utilisateur.
-- [ ] Confirmation et documentation de la réutilisation du premier livrable NLP.
-- [ ] Validation académique finale et livraison.
+État technique au 25 décembre 2026.
+
+- [x] Collecte et structuration des données bancaires.
+- [x] Moteur RAG V2 opérationnel.
+- [x] Outils métier financiers déterministes.
+- [x] Agent LangGraph.
+- [x] Guardrails personnalisés.
+- [x] Intégration effective de NeMo Guardrails.
+- [x] Backend REST FastAPI.
+- [x] Application React à six modules.
+- [x] Intégration du pipeline protégé dans FastAPI.
+- [x] Audit indépendant des snapshots de datasets.
+- [x] Préservation des évaluations historiques.
+- [x] 585 tests de régression réussis.
+- [x] 21 sous-tests réussis.
+- [x] Six scénarios E2E de régression réussis.
+
+Points de validation académique :
+
+- [ ] Revue humaine finale des annotations et des réponses.
+- [ ] Consolidation des preuves d'indépendance du Holdout.
+- [ ] Vérification de la conformité au cahier des charges.
+- [ ] Validation collective du livrable.
+
+Les résultats des versions antérieures restent conservés dans
+les sections historiques et dans leurs branches Git.
+
+Le TP2 NLP a été réalisé rétrospectivement avec une
+validation de réutilisation du composant de reranking.
+Cette chronologie ne doit pas être confondue avec la
+réutilisation d'un premier livrable déjà terminé avant
+le développement de CreditAI.
 
 ## 21. Limites et perspectives
 
