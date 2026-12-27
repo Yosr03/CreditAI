@@ -25,6 +25,7 @@ from agent.e2e_policy import (
 )
 from agent.rate_policy import explicit_annual_rates
 from agent.assumptions import normalize_question
+from agent.documentary_policy import documentary_route
 from agent.grid_optimizer import (
     optimize_credit_grid,
     user_payment_matches,
@@ -404,6 +405,81 @@ def make_llm_node(model, settings, *, fast_conversation=False):
                         "status": "answered",
                         "stop_reason": "documentary_duration_grounded",
                     }
+
+
+            route = documentary_route(question)
+
+            if route is not None:
+                route_kind, route_reference = route
+
+                if (
+                    count == 0
+                    and not traces
+                    and state.get("messages")
+                    and isinstance(
+                        state["messages"][-1],
+                        HumanMessage,
+                    )
+                ):
+                    from uuid import uuid4
+
+                    return {
+                        "messages": [
+                            AIMessage(
+                                content="",
+                                tool_calls=[
+                                    {
+                                        "name": "search_credit_documents",
+                                        "args": {
+                                            "query": question,
+                                            "exact_reference": route_reference,
+                                        },
+                                        "id": uuid4().hex,
+                                        "type": "tool_call",
+                                    }
+                                ],
+                            )
+                        ],
+                        "llm_calls": count,
+                    }
+
+                documentary_traces = [
+                    trace
+                    for trace in traces
+                    if trace.get("tool_name")
+                    == "search_credit_documents"
+                ]
+
+                if documentary_traces:
+                    if route_kind == "documentary":
+                        prompt += (
+                            "\nDOCUMENTARY WORKFLOW:\n"
+                            "The user requests information from bank "
+                            "documents, not a personal calculation.\n"
+                            "Use only the retrieved documentary evidence.\n"
+                            "Do not request income, amount, interest rate "
+                            "or duration unless genuinely indispensable.\n"
+                            "Do not transform the question into a simulation.\n"
+                            "Cite actual source IDs.\n"
+                            "If the requested fact is not supported, say "
+                            "that the consulted documents do not establish "
+                            "it. Do not invent a value or a bank guarantee.\n"
+                            "Do not repeat an identical document lookup."
+                        )
+
+                    elif route_kind == "debt_prerequisite":
+                        prompt += (
+                            "\nDOCUMENTARY DEBT WORKFLOW:\n"
+                            "The user explicitly requested the documented "
+                            "debt rule before calculating capacity.\n"
+                            "Use the ratio only when supported by the "
+                            "retrieved document for the requested product.\n"
+                            "If gross income, existing debt and the rule "
+                            "are established, call calculate_debt_capacity "
+                            "using those values and the documented ratio.\n"
+                            "Do not substitute an unsupported assumption.\n"
+                            "If evidence is absent, explain the limitation."
+                        )
 
             payment = get_available_payment(traces)
 
