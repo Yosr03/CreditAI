@@ -14,6 +14,7 @@ from agent.nodes import (
 
 from agent.finalizer import make_hybrid_finalize_node
 from agent.fast_financial import try_fast_financial
+from agent.documentary_grounding import try_documentary_finalization
 from tools.registry import execute_tool
 
 
@@ -54,7 +55,9 @@ def build_graph(
 
         traces = updates.get("tool_calls", [])
 
-        completed = try_fast_financial(state, traces)
+        completed = try_documentary_finalization(state, traces)
+        if completed is None:
+            completed = try_fast_financial(state, traces)
 
         if completed is None:
             return updates
