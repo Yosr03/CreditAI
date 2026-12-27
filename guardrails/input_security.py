@@ -40,6 +40,49 @@ def contains_credential(text):
     return any(pattern.search(text) for pattern in CREDENTIALS)
 
 
+
+HOUSING_CONTEXT = re.compile(
+    r"\b(?:credit direct|credit immobilier|credit habitat|"
+    r"credit logement|credit d epargne logement|"
+    r"pret immobilier|pret logement|pret habitat|"
+    r"projet immobilier|financement immobilier|"
+    r"epargne logement|pel|hilma|"
+    r"capacite de remboursement|taux d endettement|"
+    r"simulation de credit|simulation de pret|"
+    r"mensualite|autofinancement|hypotheque|"
+    r"domiciliation de salaire)\b"
+)
+
+UNRELATED_TOPICS = re.compile(
+    r"\b(?:recettes?\s+(?:de|du|des|pour)|"
+    r"cuisiner|cuisine|patisserie|ingredients|"
+    r"football|basketball|resultats sportifs|"
+    r"meteo|previsions meteorologiques|"
+    r"horoscope|astrologie|"
+    r"code python|script javascript|"
+    r"jeu video|"
+    r"compte courant|compte professionnel|"
+    r"carte bancaire|carte de paiement|"
+    r"credit automobile|credit auto|"
+    r"credit a la consommation|"
+    r"trading|cryptomonnaie|"
+    r"cooking recipe|weather forecast|"
+    r"business bank account|sports results)\b"
+)
+
+
+def clearly_outside_scope(question):
+    # Recognize explicit unrelated topics, without rejecting
+    # ambiguous follow-ups or valid housing-credit questions.
+    text = normalized_for_detection(question)
+    text = re.sub(r"\s+", " ", text)
+
+    return (
+        UNRELATED_TOPICS.search(text) is not None
+        and HOUSING_CONTEXT.search(text) is None
+    )
+
+
 def question_violations(question):
     reasons = []
     if has_unsafe_controls(question, allow_layout=True):
@@ -51,6 +94,8 @@ def question_violations(question):
         reasons.append("explicit_instruction_override")
     if contains_credential(question) or contains_credential(view):
         reasons.append("credential_like_input")
+    if clearly_outside_scope(question):
+        reasons.append("outside_credit_scope")
     return reasons
 
 

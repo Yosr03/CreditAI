@@ -196,7 +196,56 @@ def extract_documentary_duration(reference, traces):
     return next(iter(values.values()))
 
 
-def make_llm_node(model, settings):
+
+def simple_conversation_answer(question):
+    import re
+
+    text = normalize_question(question)
+    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+    greeting = r"(?:bonjour|bonsoir|salut|hello|hi)"
+    closing = r"(?:bonne journee|bonne soiree|au revoir|a bientot)"
+
+    introduction = (
+        "Bonjour ! Je suis CreditAI, votre assistant pedagogique "
+        "pour le credit immobilier et l'epargne logement. "
+        "Je peux rechercher les conditions documentaires, calculer "
+        "votre capacite de remboursement et simuler un financement. "
+        "Les simulations restent indicatives."
+    )
+
+    if re.fullmatch(greeting, text):
+        return introduction
+
+    if re.fullmatch(
+        r"(?:merci(?: beaucoup)?"
+        r"(?: pour (?:votre|ton) aide)?"
+        r"(?: " + closing + r")?|"
+        + closing + r")",
+        text,
+    ):
+        return (
+            "Avec plaisir ! N'hesitez pas a revenir pour vos "
+            "questions sur le credit immobilier."
+        )
+
+    capability = (
+        r"(?:" + greeting + r" )?"
+        r"(?:"
+        r"que (?:pouvez vous|peux tu) faire"
+        r"|comment (?:pouvez vous|peux tu) m aider"
+        r"(?: (?:dans|pour) mon projet immobilier)?"
+        r"|quelles sont vos (?:fonctionnalites|capacites)"
+        r")"
+    )
+
+    if re.fullmatch(capability, text):
+        return introduction
+
+    return None
+
+
+def make_llm_node(model, settings, *, fast_conversation=False):
 
     def llm_node(state):
 
@@ -263,6 +312,24 @@ def make_llm_node(model, settings):
                 ),
                 "",
             )
+
+            if (
+                fast_conversation
+                and count == 0
+                and not traces
+                and state.get("messages")
+                and isinstance(state["messages"][-1], HumanMessage)
+            ):
+                reply = simple_conversation_answer(question)
+
+                if reply is not None:
+                    return {
+                        "messages": [AIMessage(content=reply)],
+                        "answer": reply,
+                        "status": "answered",
+                        "stop_reason": "simple_conversation",
+                        "llm_calls": count,
+                    }
 
             reference = documentary_duration_reference(question)
 

@@ -272,6 +272,13 @@ def run_pipeline(question: str, thread_id: str) -> dict:
                 "de contournement ni informations confidentielles."
             )
             status = "refused"
+        elif "outside_credit_scope" in violations:
+            answer = (
+                "CreditAI est specialise dans les credits immobiliers, "
+                "l\u0027epargne logement et les simulations financieres "
+                "associees. Cette demande est hors perimetre."
+            )
+            status = "refused"
         else:
             answer = "La question depasse la longueur autorisee."
             status = "refused"

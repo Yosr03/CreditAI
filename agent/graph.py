@@ -34,7 +34,11 @@ def build_graph(
 
     builder.add_node(
         "llm",
-        make_llm_node(model, settings),
+        make_llm_node(
+            model,
+            settings,
+            fast_conversation=not legacy_finalizer,
+        ),
     )
 
     execute_tools = make_tools_node(settings, executor)
