@@ -335,6 +335,9 @@ def make_llm_node(model, settings, *, fast_conversation=False):
             if fast_conversation and count == 0:
                 from agent.sequential_policy import try_sequential_plan
                 planned = try_sequential_plan(state, traces)
+                if planned is None:
+                    from agent.parallel_policy import try_parallel_plan
+                    planned = try_parallel_plan(state, traces)
                 if planned is not None:
                     return planned
 
