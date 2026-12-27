@@ -338,6 +338,9 @@ def make_llm_node(model, settings, *, fast_conversation=False):
                 if planned is None:
                     from agent.parallel_policy import try_parallel_plan
                     planned = try_parallel_plan(state, traces)
+                if planned is None:
+                    from agent.memory_policy import try_memory_plan
+                    planned = try_memory_plan(state, traces)
                 if planned is not None:
                     return planned
 
@@ -825,6 +828,12 @@ def make_tools_node(settings, executor=execute_tool):
                     question,
                     call["args"].get("max_debt_ratio"),
                 )
+
+                if not user_assumption:
+                    from agent.memory_policy import contextual_debt_authorized
+                    user_assumption = contextual_debt_authorized(
+                        state, call['args']
+                    )
 
                 if not user_assumption:
 
