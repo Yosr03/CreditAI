@@ -55,7 +55,10 @@ def build_graph(
 
         traces = updates.get("tool_calls", [])
 
-        completed = try_documentary_finalization(state, traces)
+        from agent.sequential_policy import try_sequential_finalization
+        completed = try_sequential_finalization(state, traces)
+        if completed is None:
+            completed = try_documentary_finalization(state, traces)
         if completed is None:
             completed = try_fast_financial(state, traces)
 

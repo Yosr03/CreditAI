@@ -27,7 +27,7 @@ def identify_topic(question):
             r"\b(?:pere|mere|parents?|enfants?|fils|fille)\b"
         ),
         "married_savings": (
-            r"\b(?:maries?|conjoints?|epoux|couple)\b"
+            r"\b(?:marie(?:e)?s?|conjoints?|epoux|couple)\b"
         ),
         "existing_credits": (
             r"\bcredits? (?:deja )?en cours\b"
