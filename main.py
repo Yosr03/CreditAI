@@ -7,10 +7,10 @@ from uuid import uuid4
 
 
 def run_backend(question, thread_id):
-    """Exécute le backend agentique stable."""
-    from agent.runner import run_agent
+    """Exécute le pipeline agentique protégé."""
+    from guardrails.validation import run_pipeline
 
-    return run_agent(question, thread_id)
+    return run_pipeline(question, thread_id)
 
 
 def display_result(result):
@@ -83,7 +83,7 @@ def main(argv=None):
     thread_id = args.thread_id or f"cli-{uuid4()}"
 
     print(
-        "Mode agent direct : Guardrails externes non intégrés.",
+        "Mode sécurisé : contrôles d'entrée et de sortie actifs.",
         file=sys.stderr,
     )
 
