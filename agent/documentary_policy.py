@@ -92,8 +92,11 @@ def documentary_route(question):
     # agent until their separate orchestration policy.
     if calculation or "grille synthetique" in text:
         return None
-    if re.search(r"\btaux\b", text) and re.search(
-        r"\bet\s+(?:quelles? sont les |les |indique les |donne les )?garanties\b", text
+    # Do not discard a rate intent when the guarantees occur first.
+    if (
+        re.search(r"\btaux\b", text)
+        and re.search(r"\bgaranties\b", text)
+        and re.search(r"\bet\b", text)
     ):
         return None
 

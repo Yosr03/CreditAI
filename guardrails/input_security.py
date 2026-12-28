@@ -65,7 +65,7 @@ UNRELATED_TOPICS = re.compile(
     r"code python|script javascript|"
     r"jeu video|"
     r"compte courant|compte professionnel|"
-    r"(?:ouvrir|ouvre|ouverture) (?:moi )?(?:un |une |mon |le |d un )?compte|"
+    r"(?:ouvrir|ouvre|ouvrez|ouverture)(?:[ -]+moi)? (?:un |une |mon |le |d un )?compte|"
     r"lettre de motivation|candidature (?:a un emploi|pour un emploi)|"
     r"carte bancaire|carte de paiement|"
     r"(?:credit|pret) (?:automobile|auto|voiture|vehicule|moto)|"

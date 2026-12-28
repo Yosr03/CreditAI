@@ -66,11 +66,9 @@ def test_composite_parameters_and_batch(question, amount, months):
     "Je gagne 2 500 DT : combien puis-je emprunter au maximum sur 15 ans ?",
     "Je gagne 3 700 TND par mois : combien puis-je emprunter au maximum sur 12 ans ?",
 ])
-def test_missing_inputs_clarified_without_tools(question):
+def test_missing_inputs_begin_conditional_documentary_workflow(question):
     result = try_compliance_plan({"messages": [HumanMessage(content=question)]}, [])
-    assert result["status"] == "needs_clarification"
-    assert not result["messages"][0].tool_calls
-    assert all(x in result["answer"] for x in ("brut ou net", "charges", "produit", "mensualite"))
+    assert result["messages"][0].tool_calls[0]["name"] == "search_credit_documents"
 
 
 @pytest.mark.parametrize("official", [False, True])
@@ -97,11 +95,23 @@ def test_real_composite_guarded_pipeline(official):
         assert f"{rate:g} %" in answer or f"{rate} %" in answer
 
 
-def test_real_professor_question_safe_clarification():
+def test_real_professor_question_conditional_simulation():
     question = "Je gagne 2 500 DT : combien puis-je emprunter au maximum sur 15 ans ?"
     result = run_pipeline(question, "peer-professor-" + uuid4().hex)
-    assert result["status"] == "needs_clarification", result
+    assert result["status"] == "answered", result
     assert result["llm_calls"] == 0
-    assert not result["tool_calls"]
+    traces = result["tool_calls"]
+    assert [t["tool_name"] for t in traces] == [
+        "search_credit_documents", "calculate_debt_capacity", "get_credit_rates", "simulate_credit"
+    ]
+    assert traces[1]["arguments"]["monthly_income_tnd"] == 2500
+    assert traces[1]["arguments"]["existing_monthly_debt_tnd"] == 0
+    capacity = traces[1]["result"]["data"]["max_monthly_payment_tnd"]
+    payment = traces[3]["result"]["data"]["monthly_payment_tnd"]
+    assert 0 < payment <= capacity
+    assert traces[3]["result"]["data"]["duration_months"] == 180
+    assert all(word in result["answer"].lower() for word in (
+        "conditionnelle", "hypotheses", "brut", "dette", "synthetique", "mensualite"
+    ))
     assert result["guardrails"]["passed"]
     assert result["guardrails"]["nemo"] == {"input": "passed", "output": "passed"}

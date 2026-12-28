@@ -29,7 +29,8 @@ RATE_REQUEST = re.compile(
 
 # A rate without an explicit synthetic label must never be presented as official.
 GENERAL_RATE_REQUEST = re.compile(
-    rf"quel est le taux(?: nominal)?(?P<official> officiel)? du credit direct "
+    rf"(?:(?:quel est|indique|donne|precise|retrouve) )?le taux"
+    rf"(?: nominal)?(?P<official> officiel)?(?: du credit direct)? "
     rf"pour (?P<amount>{AMOUNT}) (?:dt|tnd) sur "
     r"(?P<duration>\d+) (?P<unit>ans?|mois)"
 )
@@ -61,15 +62,15 @@ def parse_parallel(question):
     text = " ".join(normalize_question(question).split())
     text = text.rstrip(".?").strip()
 
-    parts = re.split(
-        r",?\s+et\s+(?=(?:les garanties|quelles sont les garanties|indique|donne|precise|retrouve))",
-        text,
-    )
+    # The two independent intents can be expressed in either order.
+    parts = re.split(r",?\s+et\s+", text)
 
     if len(parts) != 2:
         return None
 
     financial, documentary = parts
+    if GUARANTEE_REQUEST.fullmatch(financial) or FORM_REQUEST.fullmatch(financial):
+        financial, documentary = documentary, financial
 
     rate_match = RATE_REQUEST.fullmatch(financial)
     general_rate = GENERAL_RATE_REQUEST.fullmatch(financial)
@@ -79,7 +80,8 @@ def parse_parallel(question):
     rate_match = rate_match or general_rate
     simulation_match = SIMULATION_REQUEST.fullmatch(financial)
 
-    if rate_match and GUARANTEE_REQUEST.fullmatch(documentary):
+    if (rate_match and GUARANTEE_REQUEST.fullmatch(documentary)
+            and "credit direct" in text):
         values = rate_match.groupdict()
         kind = "rate"
         reference = "Le Credit Direct"
