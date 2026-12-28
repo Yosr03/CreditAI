@@ -1,4 +1,3 @@
-
 import json
 import time
 
@@ -208,7 +207,7 @@ def simple_conversation_answer(question):
     closing = r"(?:bonne journee|bonne soiree|au revoir|a bientot)"
 
     introduction = (
-        "Bonjour ! Je suis CreditAI, votre assistant pedagogique "
+        "Bonjour ! Je suis CreditAI, votre conseiller "
         "pour le credit immobilier et l'epargne logement. "
         "Je peux rechercher les conditions documentaires, calculer "
         "votre capacite de remboursement et simuler un financement. "
@@ -341,6 +340,12 @@ def make_llm_node(model, settings, *, fast_conversation=False):
                 if planned is None:
                     from agent.memory_policy import try_memory_plan
                     planned = try_memory_plan(state, traces)
+                if planned is None:
+                    from agent.savings_policy import try_savings_plan
+                    planned = try_savings_plan(state, traces)
+                if planned is None:
+                    from agent.direct_assumption_policy import try_direct_assumption_plan
+                    planned = try_direct_assumption_plan(state, traces)
                 if planned is not None:
                     return planned
 

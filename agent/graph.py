@@ -64,6 +64,12 @@ def build_graph(
             from agent.memory_policy import try_memory_finalization
             completed = try_memory_finalization(state, traces)
         if completed is None:
+            from agent.savings_policy import try_savings_finalization
+            completed = try_savings_finalization(state, traces)
+        if completed is None:
+            from agent.direct_assumption_policy import try_direct_assumption_finalization
+            completed = try_direct_assumption_finalization(state, traces)
+        if completed is None:
             completed = try_documentary_finalization(state, traces)
         if completed is None:
             completed = try_fast_financial(state, traces)
