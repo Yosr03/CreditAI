@@ -86,9 +86,9 @@ def explicit_grid_request(question, duration):
         return False
 
     durations = {
-        int(value)
-        for value in re.findall(
-            r"\b(?:sur|pendant|duree de)\s+(\d+)\s+mois\b",
+        int(value) * (12 if unit.startswith("an") else 1)
+        for value, unit in re.findall(
+            r"\b(?:sur|pendant|duree de)\s+(\d+)\s+(mois|ans?)\b",
             text,
         )
     }

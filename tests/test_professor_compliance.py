@@ -139,3 +139,106 @@ def test_existing_workflows_not_intercepted(question):
 def test_context_not_intercepted():
     assert try_compliance_plan({"messages": [HumanMessage(content="Bonjour"),
                                               HumanMessage(content=INVALID)]}, []) is None
+
+
+@pytest.mark.parametrize(
+    "income,debt,years,expected_capacity",
+    [
+        (3000, 250, 15, 950),
+        (3400, 300, 12, 1060),
+    ],
+)
+def test_documented_grid_natural_year_variants(
+    income, debt, years, expected_capacity
+):
+    question = (
+        f"Avec un salaire brut de {income} DT et des charges "
+        f"de credit de {debt} DT par mois, estime combien je "
+        "pourrais emprunter au maximum pour un Credit Direct "
+        f"sur {years} ans. Utilise la regle documentaire "
+        "et uniquement la grille synthetique."
+    )
+
+    result = execute(question, documentary())
+
+    assert result["status"] == "answered"
+
+    traces = result["tool_calls"]
+
+    assert [item["tool_name"] for item in traces] == [
+        "search_credit_documents",
+        "calculate_debt_capacity",
+        "get_credit_rates",
+        "simulate_credit",
+    ]
+
+    debt_data = traces[1]["result"]["data"]
+    sim_data = traces[-1]["result"]["data"]
+
+    assert debt_data["max_monthly_payment_tnd"] == expected_capacity
+    assert debt_data["debt_ratio_origin"] == "documentary_rule"
+
+    assert sim_data["duration_months"] == years * 12
+    assert sim_data["monthly_payment_tnd"] <= expected_capacity
+    assert sim_data["grid_optimization"]["complete"] is True
+    assert sim_data["rate_origin"] == "synthetic_rate_grid"
+
+
+@pytest.mark.parametrize(
+    "question,expected_months",
+    [
+        (
+            "Est-ce possible de rembourser mon Credit Direct sur 30 ans ?",
+            360,
+        ),
+        (
+            "Puis-je rembourser mon Credit Direct sur 27 ans ?",
+            324,
+        ),
+    ],
+)
+def test_repayment_eligibility_variants(question, expected_months):
+    result = execute(question, documentary(years=20))
+
+    assert result["status"] == "abstained"
+    assert f"{expected_months} mois" in result["answer"]
+    assert "20 ans" in result["answer"]
+    assert len(result["tool_calls"]) == 1
+
+
+@pytest.mark.parametrize("amount", [-25000, -18000, 0])
+def test_invalid_monthly_payment_request(amount):
+    question = (
+        f"Calcule la mensualite d'un credit de {amount} TND "
+        "sur 60 mois au taux annuel suppose de 7 %."
+    )
+
+    result = execute(question)
+
+    assert result["status"] == "needs_clarification"
+    assert "positif" in result["answer"]
+    assert result["tool_calls"] == []
+
+
+def test_year_grid_policy_rejects_conflicting_durations():
+    from agent.e2e_policy import explicit_grid_request
+
+    question = (
+        "Pour le Credit Direct, calcule le montant maximal "
+        "empruntable sur 15 ans avec la grille synthetique "
+        "et compare avec un pret sur 120 mois."
+    )
+
+    assert not explicit_grid_request(question, 180)
+
+
+def test_valid_monthly_payment_not_intercepted():
+    question = (
+        "Calcule la mensualite d'un credit de 25000 TND "
+        "sur 60 mois au taux annuel suppose de 7 %."
+    )
+
+    assert try_compliance_plan(
+        {"messages": [HumanMessage(content=question)]},
+        [],
+    ) is None

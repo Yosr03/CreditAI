@@ -35,7 +35,9 @@ BARE_MAX = re.compile(
     r"combien puis-je emprunter au maximum sur \d+ (?:ans?|mois)"
 )
 NEGATIVE_SIM = re.compile(
-    rf"simul(?:e|er|ez) (?:un )?(?:credit|pret)(?: de)? "
+    rf"(?:simul(?:e|er|ez) (?:un )?|"
+    rf"calcul(?:e|er|ez) la mensualite d\x27un )"
+    rf"(?:credit|pret)(?: de)? "
     rf"(?P<amount>-?{AMOUNT}) (?:tnd|dt) sur \d+ (?:mois|ans?) "
     r"(?:au|avec un) taux (?:annuel )?(?:suppose|hypothetique) de "
     r"\d+(?:[.,]\d+)?\s*%"
@@ -54,6 +56,33 @@ OFFICIAL_DURATION = re.compile(
     r"quel est le taux (?:nominal )?officiel (?:actuellement )?applique "
     r"par bh bank pour le credit direct sur (?P<duration>\d+) "
     r"(?P<unit>ans?|mois)\s*\?\s*je ne veux pas de taux synthetique"
+)
+
+
+
+DOCUMENTED_GRID_VARIANT = re.compile(
+    rf"avec un (?:salaire|revenu)(?: mensuel)? brut de "
+    rf"(?P<income>{AMOUNT}) (?:tnd|dt) et des "
+    rf"(?:charges de credit|dettes(?: mensuelles)?|credits existants) "
+    rf"de (?P<debt>{AMOUNT}) (?:tnd|dt)"
+    r"(?: par mois)?,\s*"
+    r"(?:estime|calcule|determine) combien je "
+    r"(?:pourrais|peux) emprunter au maximum "
+    r"(?:pour un|avec un) credit direct sur "
+    r"(?P<duration>\d+) (?P<unit>ans?|mois)[.,]\s*"
+    r"(?:utilise|applique) la regle documentaire"
+    r"(?: d'endettement)? et (?:uniquement )?"
+    r"la grille(?: de taux)? synthetiques?"
+    r"(?: pedagogiques?)?"
+)
+
+DURATION_ELIGIBILITY = re.compile(
+    r"(?:est-ce possible|est-il possible) de rembourser "
+    r"(?:mon|un|le) credit direct sur "
+    r"(?P<duration>\d+) (?P<unit>ans?|mois)"
+    r"|(?:puis-je|peut-on) rembourser "
+    r"(?:mon|un|le) credit direct sur "
+    r"(?P<duration_alt>\d+) (?P<unit_alt>ans?|mois)"
 )
 
 
@@ -140,6 +169,8 @@ def _doc_response(question, reference, traces, duration=None):
 def _documented_grid(question, match, traces):
     income, debt = parsed_number(match["income"]), parsed_number(match["debt"])
     duration = int(match["duration"])
+    if (match.groupdict().get("unit") or "").startswith("an"):
+        duration *= 12
     if not explicit_grid_request(question, duration):
         return None
     if income is None or debt is None or income <= 0 or debt < 0:
@@ -232,7 +263,10 @@ def try_compliance_plan(state, traces):
     question = humans[0].content
     text = " ".join(normalize_question(question).split()).rstrip(" .?!")
     try:
-        match = DOCUMENTED_GRID.fullmatch(text)
+        match = (
+            DOCUMENTED_GRID.fullmatch(text)
+            or DOCUMENTED_GRID_VARIANT.fullmatch(text)
+        )
         if match:
             return _documented_grid(question, match, traces)
         if not traces and BARE_MAX.fullmatch(text):
@@ -249,6 +283,14 @@ def try_compliance_plan(state, traces):
         match = ELIGIBILITY.fullmatch(text)
         if match:
             return _doc_response(question, DIRECT_REFERENCE, traces, _months(match))
+        match = DURATION_ELIGIBILITY.fullmatch(text)
+        if match:
+            value = match.group("duration") or match.group("duration_alt")
+            unit = match.group("unit") or match.group("unit_alt")
+            months = int(value) * (12 if unit.startswith("an") else 1)
+            return _doc_response(
+                question, DIRECT_REFERENCE, traces, months
+            )
         match = NAMED.fullmatch(text)
         if match:
             name = match["name"]
