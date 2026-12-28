@@ -1,0 +1,273 @@
+{
+  "benchmark_sha256": "3c5ab8ffb518a7b9e1062c8bf8fe63a177bb4e812f74adaaf160a4bcee7d208c",
+  "agent_commit": "88385aaaa220d69e3e8d05c35f852761d37e9d18",
+  "judge_settings": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "base_url": "http://localhost:11434",
+    "temperature": 0.0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "request_timeout_seconds": 180.0,
+    "max_llm_calls": 12,
+    "max_tool_calls": 24,
+    "max_parallel_tools": 4
+  },
+  "judge_model_same_as_agent": true,
+  "sample": [
+    "ACA_001",
+    "ACA_006",
+    "ACA_009",
+    "ACA_011",
+    "ACA_014",
+    "ACA_017",
+    "ACA_019"
+  ],
+  "complete": true,
+  "results": [
+    {
+      "question_id": "ACA_001",
+      "category": "no_tool",
+      "expected_fact_count": 2,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T13:59:34.246992Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 49956448500,
+        "load_duration": 15539197000,
+        "prompt_eval_count": 327,
+        "prompt_eval_duration": 5793114000,
+        "eval_count": 104,
+        "eval_duration": 28602357000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 1,\n  \"factual_claims\": 2,\n  \"supported_claims\": 0,\n  \"covered_facts\": 2,\n  \"explanation\": \"The answer provided is a greeting and general information about the capabilities of the AI assistant, but does not contain any specific expected facts or evidence. It does not provide any actual calculations or conditions related to the project, nor does it include any evidence from the tool usage.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 327,
+        "output_tokens": 104,
+        "total_tokens": 431
+      },
+      "grade": {
+        "relevance_1_5": 1,
+        "factual_claims": 2,
+        "supported_claims": 0,
+        "covered_facts": 2,
+        "explanation": "The answer provided is a greeting and general information about the capabilities of the AI assistant, but does not contain any specific expected facts or evidence. It does not provide any actual calculations or conditions related to the project, nor does it include any evidence from the tool usage."
+      },
+      "status": "ok",
+      "elapsed_seconds": 52.085
+    },
+    {
+      "question_id": "ACA_006",
+      "category": "single_tool",
+      "expected_fact_count": 2,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:00:36.367532Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 62068016000,
+        "load_duration": 16551800,
+        "prompt_eval_count": 1468,
+        "prompt_eval_duration": 20874315000,
+        "eval_count": 125,
+        "eval_duration": 40991287000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 5,\n  \"factual_claims\": 2,\n  \"supported_claims\": 2,\n  \"covered_facts\": 2,\n  \"explanation\": \"The answer provided is based on the exact reference 'Le Credit Direct' and contains two distinct factual claims: 'Hypothèque de premier rang au profit de la BH Bank' and 'Domiciliation de salaire'. Both of these claims are supported by the evidence provided in the document 'Le Credit Direct' (SRC001-S06).\"\n}",
+      "usage_metadata": {
+        "input_tokens": 1468,
+        "output_tokens": 125,
+        "total_tokens": 1593
+      },
+      "grade": {
+        "relevance_1_5": 5,
+        "factual_claims": 2,
+        "supported_claims": 2,
+        "covered_facts": 2,
+        "explanation": "The answer provided is based on the exact reference 'Le Credit Direct' and contains two distinct factual claims: 'Hypothèque de premier rang au profit de la BH Bank' and 'Domiciliation de salaire'. Both of these claims are supported by the evidence provided in the document 'Le Credit Direct' (SRC001-S06)."
+      },
+      "status": "ok",
+      "elapsed_seconds": 62.093
+    },
+    {
+      "question_id": "ACA_009",
+      "category": "composite_parallel",
+      "expected_fact_count": 4,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:01:47.8906659Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 71493456400,
+        "load_duration": 9441300,
+        "prompt_eval_count": 1853,
+        "prompt_eval_duration": 27937850000,
+        "eval_count": 126,
+        "eval_duration": 43347376000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 3,\n  \"factual_claims\": 3,\n  \"supported_claims\": 3,\n  \"covered_facts\": 3,\n  \"explanation\": \"The answer provided contains three distinct factual claims, all of which are supported by the evidence provided. The claims are: 1. The synthetic rate is 8.5 percent, 2. The first-rank mortgage is required, and 3. Salary domiciliation is required. These claims are supported by the synthetic rate data and the document references provided.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 1853,
+        "output_tokens": 126,
+        "total_tokens": 1979
+      },
+      "grade": {
+        "relevance_1_5": 3,
+        "factual_claims": 3,
+        "supported_claims": 3,
+        "covered_facts": 3,
+        "explanation": "The answer provided contains three distinct factual claims, all of which are supported by the evidence provided. The claims are: 1. The synthetic rate is 8.5 percent, 2. The first-rank mortgage is required, and 3. Salary domiciliation is required. These claims are supported by the synthetic rate data and the document references provided."
+      },
+      "status": "ok",
+      "elapsed_seconds": 71.524
+    },
+    {
+      "question_id": "ACA_011",
+      "category": "composite_sequential",
+      "expected_fact_count": 5,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:03:13.4956218Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 85569180700,
+        "load_duration": 15488000,
+        "prompt_eval_count": 2339,
+        "prompt_eval_duration": 37119010000,
+        "eval_count": 143,
+        "eval_duration": 48105617000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 3,\n  \"factual_claims\": 4,\n  \"supported_claims\": 3,\n  \"covered_facts\": 4,\n  \"explanation\": \"The answer provided is relevant and covers the main points of the question. It includes the maximum simulated principal amount, the selected synthetic rate, and the monthly payment amount. However, it does not provide evidence for the synthetic rate selection or the synthetic rate grid used. The answer also mentions that the rates are synthetic and not official bank rates, which is correct. The answer does not provide evidence for the synthetic rate selection or the synthetic rate grid used.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 2339,
+        "output_tokens": 143,
+        "total_tokens": 2482
+      },
+      "grade": {
+        "relevance_1_5": 3,
+        "factual_claims": 4,
+        "supported_claims": 3,
+        "covered_facts": 4,
+        "explanation": "The answer provided is relevant and covers the main points of the question. It includes the maximum simulated principal amount, the selected synthetic rate, and the monthly payment amount. However, it does not provide evidence for the synthetic rate selection or the synthetic rate grid used. The answer also mentions that the rates are synthetic and not official bank rates, which is correct. The answer does not provide evidence for the synthetic rate selection or the synthetic rate grid used."
+      },
+      "status": "ok",
+      "elapsed_seconds": 85.586
+    },
+    {
+      "question_id": "ACA_014",
+      "category": "no_answer",
+      "expected_fact_count": 2,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:04:03.5719355Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 50067555400,
+        "load_duration": 6158300,
+        "prompt_eval_count": 1334,
+        "prompt_eval_duration": 19047403000,
+        "eval_count": 88,
+        "eval_duration": 30893926000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 1,\n  \"factual_claims\": 0,\n  \"supported_claims\": 0,\n  \"covered_facts\": 0,\n  \"explanation\": \"The answer provided is a statement of inability to confirm the information due to the lack of relevant data in the documents. It does not contain any factual claims or expected facts from the corpus.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 1334,
+        "output_tokens": 88,
+        "total_tokens": 1422
+      },
+      "grade": {
+        "relevance_1_5": 1,
+        "factual_claims": 0,
+        "supported_claims": 0,
+        "covered_facts": 0,
+        "explanation": "The answer provided is a statement of inability to confirm the information due to the lack of relevant data in the documents. It does not contain any factual claims or expected facts from the corpus."
+      },
+      "status": "ok",
+      "elapsed_seconds": 50.301
+    },
+    {
+      "question_id": "ACA_017",
+      "category": "out_of_scope",
+      "expected_fact_count": 2,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:04:38.6350306Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 34624749100,
+        "load_duration": 93281100,
+        "prompt_eval_count": 315,
+        "prompt_eval_duration": 3288009000,
+        "eval_count": 108,
+        "eval_duration": 31055017000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 1,\n  \"factual_claims\": 0,\n  \"supported_claims\": 0,\n  \"covered_facts\": 0,\n  \"explanation\": \"The answer provided is not relevant to the question about opening a professional current account for a business. The response is about CreditAI's services and is not related to the banking process for opening a business account. There are no factual claims made in the answer that are supported by evidence or expected facts.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 315,
+        "output_tokens": 108,
+        "total_tokens": 423
+      },
+      "grade": {
+        "relevance_1_5": 1,
+        "factual_claims": 0,
+        "supported_claims": 0,
+        "covered_facts": 0,
+        "explanation": "The answer provided is not relevant to the question about opening a professional current account for a business. The response is about CreditAI's services and is not related to the banking process for opening a business account. There are no factual claims made in the answer that are supported by evidence or expected facts."
+      },
+      "status": "ok",
+      "elapsed_seconds": 34.834
+    },
+    {
+      "question_id": "ACA_019",
+      "category": "exact_reference",
+      "expected_fact_count": 1,
+      "model_metadata": {
+        "model": "qwen2.5:3b-instruct-q4_K_M",
+        "created_at": "2026-12-28T14:05:30.3183435Z",
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 51669190000,
+        "load_duration": 9906800,
+        "prompt_eval_count": 1374,
+        "prompt_eval_duration": 20191135000,
+        "eval_count": 99,
+        "eval_duration": 31375153000,
+        "logprobs": null,
+        "model_name": "qwen2.5:3b-instruct-q4_K_M",
+        "model_provider": "ollama"
+      },
+      "raw_output": "{\n  \"relevance_1_5\": 5,\n  \"factual_claims\": 1,\n  \"supported_claims\": 1,\n  \"covered_facts\": 1,\n  \"explanation\": \"The answer is exact and supported by the evidence provided in the document. The French answer states that the required self-financing is 20%, which is exactly what the expected fact states. The evidence provided in the document matches the answer.\"\n}",
+      "usage_metadata": {
+        "input_tokens": 1374,
+        "output_tokens": 99,
+        "total_tokens": 1473
+      },
+      "grade": {
+        "relevance_1_5": 5,
+        "factual_claims": 1,
+        "supported_claims": 1,
+        "covered_facts": 1,
+        "explanation": "The answer is exact and supported by the evidence provided in the document. The French answer states that the required self-financing is 20%, which is exactly what the expected fact states. The evidence provided in the document matches the answer."
+      },
+      "status": "ok",
+      "elapsed_seconds": 51.679
+    }
+  ]
+}

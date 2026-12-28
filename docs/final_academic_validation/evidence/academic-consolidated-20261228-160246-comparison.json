@@ -1,0 +1,131 @@
+{
+  "previous_commit": "88385aaaa220d69e3e8d05c35f852761d37e9d18",
+  "current_commit": "9695c307dbe71239288de09e37bbdf72c3c55bf6",
+  "automatic_passed": 20,
+  "automatic_total": 20,
+  "memory_passed": true,
+  "unchanged_cases": [
+    "ACA_001",
+    "ACA_002",
+    "ACA_003",
+    "ACA_004",
+    "ACA_005",
+    "ACA_006",
+    "ACA_007",
+    "ACA_008",
+    "ACA_009",
+    "ACA_010",
+    "ACA_011",
+    "ACA_012",
+    "ACA_013",
+    "ACA_014",
+    "ACA_015",
+    "ACA_016",
+    "ACA_017",
+    "ACA_018",
+    "ACA_019",
+    "ACA_020"
+  ],
+  "review_required": [],
+  "previous_summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "pass_rate_ci95_pct": [
+      83.89,
+      100
+    ],
+    "latency_seconds": {
+      "mean": 16.138,
+      "n": 20,
+      "bootstrap_ci95": [
+        6.906,
+        26.931
+      ]
+    },
+    "llm_calls": {
+      "mean": 0.35,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.1,
+        0.7
+      ]
+    },
+    "tool_calls": {
+      "mean": 1.1,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.75,
+        1.45
+      ]
+    },
+    "source_precision": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "source_recall": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "current_summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "pass_rate_ci95_pct": [
+      83.89,
+      100
+    ],
+    "latency_seconds": {
+      "mean": 16.435,
+      "n": 20,
+      "bootstrap_ci95": [
+        7.352,
+        27.183
+      ]
+    },
+    "llm_calls": {
+      "mean": 0.35,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.1,
+        0.7
+      ]
+    },
+    "tool_calls": {
+      "mean": 1.1,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.75,
+        1.45
+      ]
+    },
+    "source_precision": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "source_recall": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "human_review_status": "pending_consolidation"
+}

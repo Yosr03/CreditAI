@@ -55,8 +55,11 @@ def build_graph(
 
         traces = updates.get("tool_calls", [])
 
-        from agent.sequential_policy import try_sequential_finalization
-        completed = try_sequential_finalization(state, traces)
+        from agent.synthetic_direct_policy import try_synthetic_direct_finalization
+        completed = try_synthetic_direct_finalization(state, traces)
+        if completed is None:
+            from agent.sequential_policy import try_sequential_finalization
+            completed = try_sequential_finalization(state, traces)
         if completed is None:
             from agent.parallel_policy import try_parallel_finalization
             completed = try_parallel_finalization(state, traces)
