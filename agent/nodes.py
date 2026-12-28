@@ -332,6 +332,11 @@ def make_llm_node(model, settings, *, fast_conversation=False):
                     }
 
             if fast_conversation and count == 0:
+                from agent.compliance_policy import try_compliance_plan
+                compliance = try_compliance_plan(state, traces)
+                if compliance is not None:
+                    return compliance
+
                 from agent.sequential_policy import try_sequential_plan
                 planned = try_sequential_plan(state, traces)
                 if planned is None:
