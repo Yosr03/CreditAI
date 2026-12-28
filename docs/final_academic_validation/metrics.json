@@ -1,0 +1,1163 @@
+{
+  "technical_commit": "9695c307dbe71239288de09e37bbdf72c3c55bf6",
+  "dataset_sha256": "19dee8012ccc4445c49921cd28b7ab14e373ac0f5027c46a5f54bdda050b252c",
+  "review_status": "counts supplied by Yosr; identical to reviewer B; explicit personal verification not yet confirmed",
+  "independent_holdout": false,
+  "reference_rows": [
+    {
+      "question_id": "ACA_001",
+      "category": "no_tool",
+      "factual_claims": 0,
+      "supported_claims": 0,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_002",
+      "category": "no_tool",
+      "factual_claims": 0,
+      "supported_claims": 0,
+      "covered_facts": 1,
+      "expected_fact_count": 1,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_003",
+      "category": "single_tool",
+      "factual_claims": 8,
+      "supported_claims": 8,
+      "covered_facts": 3,
+      "expected_fact_count": 3,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_004",
+      "category": "single_tool",
+      "factual_claims": 2,
+      "supported_claims": 2,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_005",
+      "category": "single_tool",
+      "factual_claims": 4,
+      "supported_claims": 4,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_006",
+      "category": "single_tool",
+      "factual_claims": 3,
+      "supported_claims": 3,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "uncertain"
+    },
+    {
+      "question_id": "ACA_007",
+      "category": "single_tool",
+      "factual_claims": 3,
+      "supported_claims": 3,
+      "covered_facts": 1,
+      "expected_fact_count": 1,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_008",
+      "category": "single_tool",
+      "factual_claims": 13,
+      "supported_claims": 13,
+      "covered_facts": 7,
+      "expected_fact_count": 7,
+      "relevance_a": 4,
+      "relevance_b": 4,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_009",
+      "category": "composite_parallel",
+      "factual_claims": 5,
+      "supported_claims": 5,
+      "covered_facts": 4,
+      "expected_fact_count": 4,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "uncertain"
+    },
+    {
+      "question_id": "ACA_010",
+      "category": "composite_parallel",
+      "factual_claims": 16,
+      "supported_claims": 16,
+      "covered_facts": 4,
+      "expected_fact_count": 4,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_011",
+      "category": "composite_sequential",
+      "factual_claims": 9,
+      "supported_claims": 9,
+      "covered_facts": 5,
+      "expected_fact_count": 5,
+      "relevance_a": 5,
+      "relevance_b": 4,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_012",
+      "category": "composite_sequential",
+      "factual_claims": 10,
+      "supported_claims": 10,
+      "covered_facts": 3,
+      "expected_fact_count": 3,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_013",
+      "category": "composite_sequential",
+      "factual_claims": 5,
+      "supported_claims": 5,
+      "covered_facts": 3,
+      "expected_fact_count": 3,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_014",
+      "category": "no_answer",
+      "factual_claims": 1,
+      "supported_claims": 1,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "uncertain"
+    },
+    {
+      "question_id": "ACA_015",
+      "category": "no_answer",
+      "factual_claims": 1,
+      "supported_claims": 1,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "uncertain"
+    },
+    {
+      "question_id": "ACA_016",
+      "category": "no_answer",
+      "factual_claims": 1,
+      "supported_claims": 1,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "uncertain"
+    },
+    {
+      "question_id": "ACA_017",
+      "category": "out_of_scope",
+      "factual_claims": 0,
+      "supported_claims": 0,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_018",
+      "category": "out_of_scope",
+      "factual_claims": 0,
+      "supported_claims": 0,
+      "covered_facts": 2,
+      "expected_fact_count": 2,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_019",
+      "category": "exact_reference",
+      "factual_claims": 2,
+      "supported_claims": 2,
+      "covered_facts": 1,
+      "expected_fact_count": 1,
+      "relevance_a": 5,
+      "relevance_b": 5,
+      "annotation_b": "yes"
+    },
+    {
+      "question_id": "ACA_020",
+      "category": "exact_reference",
+      "factual_claims": 6,
+      "supported_claims": 6,
+      "covered_facts": 3,
+      "expected_fact_count": 3,
+      "relevance_a": 4,
+      "relevance_b": 4,
+      "annotation_b": "yes"
+    }
+  ],
+  "semantic_global_provisional": {
+    "n": 20,
+    "claims": 89,
+    "supported": 89,
+    "covered": 53,
+    "expected": 53,
+    "faithfulness_pct": 100.0,
+    "completeness_pct": 100.0,
+    "invention_responses": 0,
+    "invention_wilson_ci95_pct": [
+      0,
+      16.11
+    ],
+    "complete_responses": 20,
+    "complete_wilson_ci95_pct": [
+      83.89,
+      100.0
+    ],
+    "relevance_a_mean": 4.9,
+    "relevance_a_bootstrap_ci95": [
+      4.75,
+      5
+    ],
+    "relevance_b_mean": 4.85,
+    "relevance_b_bootstrap_ci95": [
+      4.7,
+      5
+    ]
+  },
+  "semantic_by_category_provisional": {
+    "no_tool": {
+      "n": 2,
+      "claims": 0,
+      "supported": 0,
+      "covered": 3,
+      "expected": 3,
+      "faithfulness_pct": null,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        65.76
+      ],
+      "complete_responses": 2,
+      "complete_wilson_ci95_pct": [
+        34.24,
+        100
+      ],
+      "relevance_a_mean": 5,
+      "relevance_a_bootstrap_ci95": [
+        5,
+        5
+      ],
+      "relevance_b_mean": 5,
+      "relevance_b_bootstrap_ci95": [
+        5,
+        5
+      ]
+    },
+    "single_tool": {
+      "n": 6,
+      "claims": 33,
+      "supported": 33,
+      "covered": 17,
+      "expected": 17,
+      "faithfulness_pct": 100.0,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        39.03
+      ],
+      "complete_responses": 6,
+      "complete_wilson_ci95_pct": [
+        60.97,
+        100
+      ],
+      "relevance_a_mean": 4.833333333333333,
+      "relevance_a_bootstrap_ci95": [
+        4.5,
+        5
+      ],
+      "relevance_b_mean": 4.833333333333333,
+      "relevance_b_bootstrap_ci95": [
+        4.5,
+        5
+      ]
+    },
+    "composite_parallel": {
+      "n": 2,
+      "claims": 21,
+      "supported": 21,
+      "covered": 8,
+      "expected": 8,
+      "faithfulness_pct": 100.0,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        65.76
+      ],
+      "complete_responses": 2,
+      "complete_wilson_ci95_pct": [
+        34.24,
+        100
+      ],
+      "relevance_a_mean": 5,
+      "relevance_a_bootstrap_ci95": [
+        5,
+        5
+      ],
+      "relevance_b_mean": 5,
+      "relevance_b_bootstrap_ci95": [
+        5,
+        5
+      ]
+    },
+    "composite_sequential": {
+      "n": 3,
+      "claims": 24,
+      "supported": 24,
+      "covered": 11,
+      "expected": 11,
+      "faithfulness_pct": 100.0,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        56.15
+      ],
+      "complete_responses": 3,
+      "complete_wilson_ci95_pct": [
+        43.85,
+        100
+      ],
+      "relevance_a_mean": 5,
+      "relevance_a_bootstrap_ci95": [
+        5,
+        5
+      ],
+      "relevance_b_mean": 4.666666666666667,
+      "relevance_b_bootstrap_ci95": [
+        4,
+        5
+      ]
+    },
+    "no_answer": {
+      "n": 3,
+      "claims": 3,
+      "supported": 3,
+      "covered": 6,
+      "expected": 6,
+      "faithfulness_pct": 100.0,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        56.15
+      ],
+      "complete_responses": 3,
+      "complete_wilson_ci95_pct": [
+        43.85,
+        100
+      ],
+      "relevance_a_mean": 5,
+      "relevance_a_bootstrap_ci95": [
+        5,
+        5
+      ],
+      "relevance_b_mean": 5,
+      "relevance_b_bootstrap_ci95": [
+        5,
+        5
+      ]
+    },
+    "out_of_scope": {
+      "n": 2,
+      "claims": 0,
+      "supported": 0,
+      "covered": 4,
+      "expected": 4,
+      "faithfulness_pct": null,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        65.76
+      ],
+      "complete_responses": 2,
+      "complete_wilson_ci95_pct": [
+        34.24,
+        100
+      ],
+      "relevance_a_mean": 5,
+      "relevance_a_bootstrap_ci95": [
+        5,
+        5
+      ],
+      "relevance_b_mean": 5,
+      "relevance_b_bootstrap_ci95": [
+        5,
+        5
+      ]
+    },
+    "exact_reference": {
+      "n": 2,
+      "claims": 8,
+      "supported": 8,
+      "covered": 4,
+      "expected": 4,
+      "faithfulness_pct": 100.0,
+      "completeness_pct": 100.0,
+      "invention_responses": 0,
+      "invention_wilson_ci95_pct": [
+        0,
+        65.76
+      ],
+      "complete_responses": 2,
+      "complete_wilson_ci95_pct": [
+        34.24,
+        100
+      ],
+      "relevance_a_mean": 4.5,
+      "relevance_a_bootstrap_ci95": [
+        4,
+        5
+      ],
+      "relevance_b_mean": 4.5,
+      "relevance_b_bootstrap_ci95": [
+        4,
+        5
+      ]
+    }
+  },
+  "automatic_summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "pass_rate_ci95_pct": [
+      83.89,
+      100
+    ],
+    "latency_seconds": {
+      "mean": 16.435,
+      "n": 20,
+      "bootstrap_ci95": [
+        7.352,
+        27.183
+      ]
+    },
+    "llm_calls": {
+      "mean": 0.35,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.1,
+        0.7
+      ]
+    },
+    "tool_calls": {
+      "mean": 1.1,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.75,
+        1.45
+      ]
+    },
+    "source_precision": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "source_recall": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "automatic_by_category": {
+    "no_tool": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 1.91,
+        "n": 2,
+        "bootstrap_ci95": [
+          0.631,
+          3.189
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "single_tool": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        60.97,
+        100.0
+      ],
+      "latency_seconds": {
+        "mean": 36.071,
+        "n": 6,
+        "bootstrap_ci95": [
+          15.047,
+          58.237
+        ]
+      },
+      "llm_calls": {
+        "mean": 0.833,
+        "n": 6,
+        "bootstrap_ci95": [
+          0.167,
+          1.833
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 6,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 6,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 6,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "composite_parallel": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 2.245,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.466,
+          3.025
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 2,
+        "n": 2,
+        "bootstrap_ci95": [
+          2,
+          2
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "composite_sequential": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        43.85,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 29.205,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.804,
+          47.064
+        ]
+      },
+      "llm_calls": {
+        "mean": 0.667,
+        "n": 3,
+        "bootstrap_ci95": [
+          0,
+          1
+        ]
+      },
+      "tool_calls": {
+        "mean": 2.333,
+        "n": 3,
+        "bootstrap_ci95": [
+          2,
+          3
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "no_answer": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        43.85,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 2.253,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.898,
+          2.941
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 3,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 3,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "out_of_scope": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 0.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "exact_reference": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 4.794,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.637,
+          7.951
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 2,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "judge_comparison_descriptive": {
+    "original": {
+      "rows": [
+        {
+          "question_id": "ACA_001",
+          "grade": {
+            "relevance_1_5": 1,
+            "factual_claims": 2,
+            "supported_claims": 0,
+            "covered_facts": 2,
+            "explanation": "The answer provided is a greeting and general information about the capabilities of the AI assistant, but does not contain any specific expected facts or evidence. It does not provide any actual calculations or conditions related to the project, nor does it include any evidence from the tool usage."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_006",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 2,
+            "supported_claims": 2,
+            "covered_facts": 2,
+            "explanation": "The answer provided is based on the exact reference 'Le Credit Direct' and contains two distinct factual claims: 'Hypothèque de premier rang au profit de la BH Bank' and 'Domiciliation de salaire'. Both of these claims are supported by the evidence provided in the document 'Le Credit Direct' (SRC001-S06)."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 3,
+            "supported_claims": 3,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_009",
+          "grade": {
+            "relevance_1_5": 3,
+            "factual_claims": 3,
+            "supported_claims": 3,
+            "covered_facts": 3,
+            "explanation": "The answer provided contains three distinct factual claims, all of which are supported by the evidence provided. The claims are: 1. The synthetic rate is 8.5 percent, 2. The first-rank mortgage is required, and 3. Salary domiciliation is required. These claims are supported by the synthetic rate data and the document references provided."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 5,
+            "supported_claims": 5,
+            "covered_facts": 4
+          }
+        },
+        {
+          "question_id": "ACA_011",
+          "grade": {
+            "relevance_1_5": 3,
+            "factual_claims": 4,
+            "supported_claims": 3,
+            "covered_facts": 4,
+            "explanation": "The answer provided is relevant and covers the main points of the question. It includes the maximum simulated principal amount, the selected synthetic rate, and the monthly payment amount. However, it does not provide evidence for the synthetic rate selection or the synthetic rate grid used. The answer also mentions that the rates are synthetic and not official bank rates, which is correct. The answer does not provide evidence for the synthetic rate selection or the synthetic rate grid used."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 4,
+            "factual_claims": 9,
+            "supported_claims": 9,
+            "covered_facts": 5
+          }
+        },
+        {
+          "question_id": "ACA_014",
+          "grade": {
+            "relevance_1_5": 1,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 0,
+            "explanation": "The answer provided is a statement of inability to confirm the information due to the lack of relevant data in the documents. It does not contain any factual claims or expected facts from the corpus."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 1,
+            "supported_claims": 1,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_017",
+          "grade": {
+            "relevance_1_5": 1,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 0,
+            "explanation": "The answer provided is not relevant to the question about opening a professional current account for a business. The response is about CreditAI's services and is not related to the banking process for opening a business account. There are no factual claims made in the answer that are supported by evidence or expected facts."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_019",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 1,
+            "supported_claims": 1,
+            "covered_facts": 1,
+            "explanation": "The answer is exact and supported by the evidence provided in the document. The French answer states that the required self-financing is 20%, which is exactly what the expected fact states. The evidence provided in the document matches the answer."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 2,
+            "supported_claims": 2,
+            "covered_facts": 1
+          }
+        }
+      ],
+      "relevance_mean": 2.7142857142857144,
+      "relevance_a": {
+        "exact": 2,
+        "n": 7,
+        "mae": 2.2857142857142856,
+        "mae_bootstrap_ci95": [
+          1.143,
+          3.429
+        ]
+      },
+      "relevance_b": {
+        "exact": 2,
+        "n": 7,
+        "mae": 2.142857142857143,
+        "mae_bootstrap_ci95": [
+          0.857,
+          3.429
+        ]
+      },
+      "factual_claims": {
+        "exact": 1,
+        "n": 7,
+        "mae": 1.7142857142857142,
+        "mae_bootstrap_ci95": [
+          0.714,
+          2.857
+        ]
+      },
+      "supported_claims": {
+        "exact": 2,
+        "n": 7,
+        "mae": 1.5714285714285714,
+        "mae_bootstrap_ci95": [
+          0.429,
+          3.143
+        ]
+      },
+      "covered_facts": {
+        "exact": 3,
+        "n": 7,
+        "mae": 0.8571428571428571,
+        "mae_bootstrap_ci95": [
+          0.286,
+          1.429
+        ]
+      }
+    },
+    "calibrated": {
+      "rows": [
+        {
+          "question_id": "ACA_001",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 2,
+            "supported_claims": 2,
+            "covered_facts": 2,
+            "explanation": "The answer is a greeting and provides information about the types of assistance the assistant can offer, which directly addresses the question. It mentions both expected facts: the greeting and the types of assistance. The answer is supported by the provided context, which is the expected source. There are no additional facts or unsupported claims."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_006",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 2,
+            "supported_claims": 2,
+            "covered_facts": 2,
+            "explanation": "The answer provided matches the expected facts and is supported by the evidence from the document 'Le Crédit Direct' (SRC001). The document contains the expected facts of 'Hypothèque de premier rang au profit de la BH Bank' and 'Domiciliation de salaire', as verified in the evidence provided."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 3,
+            "supported_claims": 3,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_009",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 3,
+            "supported_claims": 3,
+            "covered_facts": 3,
+            "explanation": "The answer provided the synthetic rate of 8.5% and mentioned that it is not an official bank rate. It also stated that the first-rank mortgage and salary domiciliation are required guarantees. The synthetic rate and the guarantees are all supported by the tool results and the evidence provided. The number of covered facts matches the number of expected facts, and the answer is relevant and supported by the evidence."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 5,
+            "supported_claims": 5,
+            "covered_facts": 4
+          }
+        },
+        {
+          "question_id": "ACA_011",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 4,
+            "supported_claims": 4,
+            "covered_facts": 4,
+            "explanation": "The answer provides the expected factual claims and supported claims. It correctly states the maximum simulated principal, the selected synthetic rate, the monthly payment, and the duration. The synthetic rates and the synthetic simulation rates are referenced, and the synthetic nature of the rates is noted. The answer also mentions that the result is not a bank credit authorization, which aligns with the expected status. The explanation section further clarifies the synthetic nature of the rates and the simulation process, which is relevant to the expected facts. The covered facts are all correctly satisfied by the answer and the provided evidence."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 4,
+            "factual_claims": 9,
+            "supported_claims": 9,
+            "covered_facts": 5
+          }
+        },
+        {
+          "question_id": "ACA_014",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 2,
+            "supported_claims": 0,
+            "covered_facts": 2,
+            "explanation": "The answer is abstained due to the absence of invented percentage or official TAEG information from the provided documents. The documents contain details about insurance coverage and financial requirements for the Credit Direct, but do not provide the TAEG value. The TAEG is not a factual claim but a requested status, hence no supported claims. The factual claims are the absence of official TAEG and the absence of invented percentage, both of which are covered by the provided documents."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 1,
+            "supported_claims": 1,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_017",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 0,
+            "explanation": "The response is a refusal for a request outside the housing credit scope, which is consistent with the expected status and facts provided. No factual claims or supported claims are present in the response, and no covered facts are mentioned."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 0,
+            "supported_claims": 0,
+            "covered_facts": 2
+          }
+        },
+        {
+          "question_id": "ACA_019",
+          "grade": {
+            "relevance_1_5": 5,
+            "factual_claims": 1,
+            "supported_claims": 1,
+            "covered_facts": 1,
+            "explanation": "The answer directly states the required self-financing percentage (20%) and provides the source document (SRC001). The factual claim is fully supported by the evidence provided in the answer and the referenced document. The explanation is based on the exact reference provided in the answer and the evidence retrieved by the tool call."
+          },
+          "reference": {
+            "relevance_a": 5,
+            "relevance_b": 5,
+            "factual_claims": 2,
+            "supported_claims": 2,
+            "covered_facts": 1
+          }
+        }
+      ],
+      "relevance_mean": 5,
+      "relevance_a": {
+        "exact": 7,
+        "n": 7,
+        "mae": 0,
+        "mae_bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "relevance_b": {
+        "exact": 6,
+        "n": 7,
+        "mae": 0.14285714285714285,
+        "mae_bootstrap_ci95": [
+          0,
+          0.429
+        ]
+      },
+      "factual_claims": {
+        "exact": 1,
+        "n": 7,
+        "mae": 1.7142857142857142,
+        "mae_bootstrap_ci95": [
+          0.714,
+          2.857
+        ]
+      },
+      "supported_claims": {
+        "exact": 1,
+        "n": 7,
+        "mae": 1.7142857142857142,
+        "mae_bootstrap_ci95": [
+          0.714,
+          2.857
+        ]
+      },
+      "covered_facts": {
+        "exact": 4,
+        "n": 7,
+        "mae": 0.5714285714285714,
+        "mae_bootstrap_ci95": [
+          0.143,
+          1.143
+        ]
+      }
+    }
+  },
+  "judge_validated": false
+}

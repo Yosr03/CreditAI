@@ -817,3 +817,19 @@ Les perspectives comprennent l'ajout d'autres établissements bancaires, l'enric
 ---
 
 **CreditAI — Projet académique NLP : recherche documentaire, orchestration agentique, outils financiers et fiabilité des réponses.**
+
+## Final academic validation
+
+- Regression baseline: 781 passing tests.
+- Final automated academic benchmark: 20/20 scenarios.
+- Conversational memory: PASS.
+- MQ04 guarded integration: 4/4 scenarios.
+- MQ04 observed latency: 195.471 s before optimization,
+  2.815 s after optimization, 0.468 s on repeat execution.
+- Human review counts and judge calibration are documented
+  with their methodological limitations.
+- The calibrated LLM judge is not validated for producing
+  definitive semantic evaluation scores.
+
+See [Final academic validation](docs/final_academic_validation/VALIDATION_ACADEMIQUE.md)
+for results by query category, uncertainty intervals and reproducibility evidence.

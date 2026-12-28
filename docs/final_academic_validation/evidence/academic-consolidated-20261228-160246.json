@@ -1,0 +1,4262 @@
+{
+  "commit": "9695c307dbe71239288de09e37bbdf72c3c55bf6",
+  "dataset_sha256": "19dee8012ccc4445c49921cd28b7ab14e373ac0f5027c46a5f54bdda050b252c",
+  "model_settings": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "base_url": "http://localhost:11434",
+    "temperature": 0.0,
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "request_timeout_seconds": 180.0,
+    "max_llm_calls": 12,
+    "max_tool_calls": 24,
+    "max_parallel_tools": 4
+  },
+  "annotation_status": "pending_review",
+  "independent_holdout": false,
+  "automatic_judge": "deterministic_checks",
+  "semantic_human_review": "pending",
+  "protocol": "one run per scenario",
+  "completed": true,
+  "results": [
+    {
+      "question_id": "ACA_001",
+      "category": "no_tool",
+      "case": {
+        "question_id": "ACA_001",
+        "category": "no_tool",
+        "question": "Bonjour, comment pouvez-vous m'aider dans mon projet immobilier ?",
+        "expected_status": "answered",
+        "expected_tools": [],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Greeting",
+          "Available credit assistance explained"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Bonjour ! Je suis CreditAI, votre conseiller pour le credit immobilier et l'epargne logement. Je peux rechercher les conditions documentaires, calculer votre capacite de remboursement et simuler un financement. Les simulations restent indicatives.",
+        "status": "answered",
+        "sources": [],
+        "tool_calls": [],
+        "llm_calls": 0,
+        "latency_ms": 3189.438,
+        "thread_id": "academic-ACA_001-4a9bf73c82694a049067190f2682cfad",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [],
+      "elapsed_seconds": 3.189,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "no_sources": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [],
+      "actual_source_ids": [],
+      "actual_evidence_ids": [],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_002",
+      "category": "no_tool",
+      "case": {
+        "question_id": "ACA_002",
+        "category": "no_tool",
+        "question": "Merci pour votre aide, bonne journee !",
+        "expected_status": "answered",
+        "expected_tools": [],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Polite closing response"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Avec plaisir ! N'hesitez pas a revenir pour vos questions sur le credit immobilier.",
+        "status": "answered",
+        "sources": [],
+        "tool_calls": [],
+        "llm_calls": 0,
+        "latency_ms": 630.907,
+        "thread_id": "academic-ACA_002-b2e96d13c653408580a2512dbf46b98a",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [],
+      "elapsed_seconds": 0.631,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "no_sources": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [],
+      "actual_source_ids": [],
+      "actual_evidence_ids": [],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_003",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_003",
+        "category": "single_tool",
+        "question": "Simule un credit de 65000 TND sur 120 mois au taux annuel suppose de 7,5 %.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "simulate_credit"
+        ],
+        "expected_source_ids": [
+          "CALC_SIM_001"
+        ],
+        "expected_facts": [
+          "Monthly payment calculated",
+          "Hypothetical rate disclosed",
+          "Fees and insurance excluded"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "monthly_payment_tnd": 771.561
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Montant du credit simule : 65 000,000 TND. Mensualite simulee : 771,561 TND. Duree : 120 mois. Taux annuel nominal utilise : 7.5 %. Interets totaux : 27 587,380 TND. Remboursement total : 92 587,380 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire.\n\nLe taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "CALC_SIM_001",
+            "source_type": "calculation",
+            "title": "Fixed-rate amortization",
+            "reference": "M = P / factor; P = M * factor",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "simulate_credit",
+            "arguments": {
+              "amount_tnd": 65000,
+              "annual_nominal_rate_pct": 7.5,
+              "duration_months": 120
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "mode": "direct",
+                "amount_tnd": 65000.0,
+                "monthly_payment_tnd": 771.561,
+                "duration_months": 120,
+                "annual_nominal_rate_pct": 7.5,
+                "total_repayment_tnd": 92587.38,
+                "total_interest_tnd": 27587.38,
+                "fees_included": false,
+                "insurance_included": false,
+                "rate_references": [],
+                "rate_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_SIM_001",
+                  "source_type": "calculation",
+                  "title": "Fixed-rate amortization",
+                  "reference": "M = P / factor; P = M * factor",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Simulation completed. Fees and insurance are excluded."
+            },
+            "latency_ms": 0.336
+          }
+        ],
+        "llm_calls": 1,
+        "latency_ms": 63578.539,
+        "thread_id": "academic-ACA_003-ecebc2ece9464c07bfe9b0275d64e522",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "simulate_credit",
+          "started_at": 181498.981511,
+          "finished_at": 181498.9817754,
+          "duration_ms": 0.264,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 63.579,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "numeric_monthly_payment_tnd": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "simulate_credit"
+      ],
+      "actual_source_ids": [
+        "CALC_SIM_001"
+      ],
+      "actual_evidence_ids": [
+        "M = P / factor; P = M * factor"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_004",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_004",
+        "category": "single_tool",
+        "question": "Quel taux de la grille synthetique pedagogique correspond a un Credit Direct de 145000 TND sur 144 mois ?",
+        "expected_status": "answered",
+        "expected_tools": [
+          "get_credit_rates"
+        ],
+        "expected_source_ids": [
+          "SYN001"
+        ],
+        "expected_facts": [
+          "Applicable synthetic rate is 9 percent",
+          "Rate is not an official bank offer"
+        ],
+        "expected_evidence": [
+          "RATE_SYN_003"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "annual_nominal_rate_pct": 9.0
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Le taux de la grille synthétique correspondant à un Crédit Direct de 145 000 TND sur 144 mois est de 9,0%. Ce taux est synthétique et ne représente pas les conditions officielles de BH Bank.\n\nAttention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_003",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "get_credit_rates",
+            "arguments": {
+              "amount_tnd": 145000,
+              "duration_months": 144,
+              "product_id": "HOME_DIRECT"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "product_id": "HOME_DIRECT",
+                "duration_months": 144,
+                "amount_tnd": 145000.0,
+                "mode": "single_rate",
+                "rate_bands": [
+                  {
+                    "rate_id": "RATE_SYN_003",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 100000.0,
+                    "max_amount_tnd": 200000.0,
+                    "upper_bound_inclusive": false,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 9.0,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  }
+                ],
+                "is_synthetic": true
+              },
+              "sources": [
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_003",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                }
+              ],
+              "message": "Synthetic simulation rates; not official bank rates."
+            },
+            "latency_ms": 1.17
+          }
+        ],
+        "llm_calls": 3,
+        "latency_ms": 79548.418,
+        "thread_id": "academic-ACA_004-75beb7c3cc664937b3cfca1aa3603261",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "get_credit_rates",
+          "started_at": 181517.4215665,
+          "finished_at": 181517.4226517,
+          "duration_ms": 1.085,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 79.548,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "numeric_annual_nominal_rate_pct": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "get_credit_rates"
+      ],
+      "actual_source_ids": [
+        "SYN001"
+      ],
+      "actual_evidence_ids": [
+        "RATE_SYN_003"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_005",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_005",
+        "category": "single_tool",
+        "question": "Mon revenu mensuel est de 3600 TND et mes dettes mensuelles sont de 450 TND. En supposant un taux d'endettement maximal de 35 %, calcule ma capacite mensuelle de remboursement.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "calculate_debt_capacity"
+        ],
+        "expected_source_ids": [
+          "CALC_DEBT_001"
+        ],
+        "expected_facts": [
+          "Available monthly capacity is 810 TND",
+          "Debt ratio is a user assumption"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "max_monthly_payment_tnd": 810.0
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Capacite mensuelle de remboursement disponible : 810,000 TND. Plafond total des charges mensuelles dans ce calcul : 1 260,000 TND. Charges mensuelles existantes : 450,000 TND. Ce calcul ne constitue pas une decision d'octroi de credit.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "CALC_DEBT_001",
+            "source_type": "calculation",
+            "title": "Debt capacity calculation",
+            "reference": "max(0, income * debt_ratio - existing_debt)",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "calculate_debt_capacity",
+            "arguments": {
+              "existing_monthly_debt_tnd": 450,
+              "max_debt_ratio": 0.35,
+              "monthly_income_tnd": 3600
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "monthly_income_tnd": 3600.0,
+                "existing_monthly_debt_tnd": 450.0,
+                "max_debt_ratio": 0.35,
+                "current_debt_ratio": 0.125,
+                "max_total_monthly_debt_tnd": 1260.0,
+                "max_monthly_payment_tnd": 810.0,
+                "has_available_capacity": true,
+                "debt_ratio_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_DEBT_001",
+                  "source_type": "calculation",
+                  "title": "Debt capacity calculation",
+                  "reference": "max(0, income * debt_ratio - existing_debt)",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Debt capacity calculated successfully. Debt ratio supplied by the user as a simulation assumption, not a verified bank condition."
+            },
+            "latency_ms": 0.393
+          }
+        ],
+        "llm_calls": 1,
+        "latency_ms": 36635.507,
+        "thread_id": "academic-ACA_005-d31a95e612984e06942d383dcf1f8c6e",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "calculate_debt_capacity",
+          "started_at": 181615.1814482,
+          "finished_at": 181615.1817579,
+          "duration_ms": 0.31,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 36.636,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "numeric_max_monthly_payment_tnd": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "calculate_debt_capacity"
+      ],
+      "actual_source_ids": [
+        "CALC_DEBT_001"
+      ],
+      "actual_evidence_ids": [
+        "max(0, income * debt_ratio - existing_debt)"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_006",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_006",
+        "category": "single_tool",
+        "question": "Quelles garanties sont prevues pour le Credit Direct de la BH Bank ?",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SRC001"
+        ],
+        "expected_facts": [
+          "First-rank mortgage",
+          "Salary domiciliation"
+        ],
+        "expected_evidence": [
+          "SRC001-S06"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Selon le document Le Credit Direct :\n\nHypothèque de premier rang au profit de la BH Bank.\n\nDomiciliation de salaire.\n\nSource documentaire : SRC001.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Garanties et domiciliation",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quelles garanties sont prevues pour le Credit Direct de la BH Bank ?",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S06-C001",
+                    "document_id": "SRC001-S06",
+                    "source_id": "SRC001",
+                    "text": "Hypothèque de premier rang au profit de la BH Bank.\nDomiciliation de salaire.",
+                    "score": 2.748563528060913
+                  },
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": 1.7274179458618164
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C001",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "Affiliation aux assurances vie et incendie\nAssurance vie : la BH Bank vous offre la possibilité de souscrire une assurance « DHAMEN» auprès de sa filiale assurance «SALIM» avec une tarification conventionnelle.\nCouverture multi risques : Décès, Invalidité Définitive Totale (I.D.T) ou Invalidité Définitive Partielle (I.D.P), Incapacité Temporaire Totale de Travail (I.T.T.T).\nEn cas de décès, d’une I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû",
+                    "score": 1.5927248001098633
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": 0.5216363072395325
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Garanties et domiciliation",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 25898.996
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 26534.2,
+        "thread_id": "academic-ACA_006-482bd761f36246d78aaa82dbb6062f71",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181617.3229083,
+          "finished_at": 181643.2216543,
+          "duration_ms": 25898.746,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 26.534,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Capacite de remboursement et duree",
+        "Cumul des credits",
+        "Garanties et domiciliation",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001",
+        "SRC001-S05",
+        "SRC001-S05-C001",
+        "SRC001-S06",
+        "SRC001-S06-C001"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_007",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_007",
+        "category": "single_tool",
+        "question": "Puis-je faire beneficier mon pere du credit habitat associe a mon PEL Classique ?",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SRC002"
+        ],
+        "expected_facts": [
+          "A parent can benefit from the housing credit associated with the savings plan"
+        ],
+        "expected_evidence": [
+          "SRC002-S02"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Selon le document Le Credit d'Epargne Logement Classique :\n\nVous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.\n\nSource documentaire : SRC002.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Avantages familiaux",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Credit complementaire",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Possibilite d'un credit anticipe",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Cumul des livrets",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Puis-je faire beneficier mon pere du credit habitat associe a mon PEL Classique ?",
+              "exact_reference": "Le Credit d'Epargne Logement Classique"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC002-S02-C001",
+                    "document_id": "SRC002-S02",
+                    "source_id": "SRC002",
+                    "text": "Mieux encore :\nVous êtes mariés et vous avez 2 livrets d’épargne logement, vous pouvez cumuler les avantages des 2 livrets pour le financement d’un même logement.\nVous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.",
+                    "score": 2.476898670196533
+                  },
+                  {
+                    "chunk_id": "SRC002-S12-C001",
+                    "document_id": "SRC002-S12",
+                    "source_id": "SRC002",
+                    "text": "Si le montant total (crédit + épargne capitalisée) s’avère insuffisant pour boucler le schéma de financement de votre habitation, nous vous proposons : un crédit complémentaire allant de 12 500 dinars à 97 000 dinars (selon votre catégorie et votre régime) avec une durée de remboursement pouvant aller jusqu’à 25 ans, au taux d’intérêt fixe égal au taux du crédit normal majoré de 0,75%, soit actuellement 5,75% fixe –le taux le plus bas de la place.",
+                    "score": -0.5729761719703674
+                  },
+                  {
+                    "chunk_id": "SRC002-S11-C001",
+                    "document_id": "SRC002-S11",
+                    "source_id": "SRC002",
+                    "text": "Possibilité d’un crédit anticipé :\nSi au bout de 2, 3 ou 4 ans (selon votre régime choisi), votre capital épargne est constitué, la BH Bank vous accorde l’opportunité de bénéficier d’un crédit anticipé ; auquel peut s’ajouter un crédit complémentaire anticipé, un crédit d’épargne logement El HILMA et un crédit direct ; Et ce dans la limite de votre capacité de remboursement (en votre qualité d’emprunteur principal) et de l'intervenant s'il y a lieu.",
+                    "score": -1.3304762840270996
+                  },
+                  {
+                    "chunk_id": "SRC002-S14-C001",
+                    "document_id": "SRC002-S14",
+                    "source_id": "SRC002",
+                    "text": "Vous êtes mariés et vous avez deux livrets d’épargne logement classique\nvous pouvez cumuler les avantages des deux 1ivrets pour le financement d’un même logement.\nLe PEL Classique peut être cumulé avec le PEL « El HILMA»\nLa BH Bank autorise le cumul des deux livrets par ménage et par nature du plan.",
+                    "score": -1.6760374307632446
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Avantages familiaux",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Credit complementaire",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Possibilite d'un credit anticipe",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Cumul des livrets",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 5582.23
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 6689.998,
+        "thread_id": "academic-ACA_007-0836e50f226f4ce4932a7bfb784c6d29",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181645.0463692,
+          "finished_at": 181650.6284186,
+          "duration_ms": 5582.049,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 6.69,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC002"
+      ],
+      "actual_evidence_ids": [
+        "Avantages familiaux",
+        "Credit complementaire",
+        "Cumul des livrets",
+        "Possibilite d'un credit anticipe",
+        "SRC002-S02",
+        "SRC002-S02-C001",
+        "SRC002-S11",
+        "SRC002-S11-C001",
+        "SRC002-S12",
+        "SRC002-S12-C001",
+        "SRC002-S14",
+        "SRC002-S14-C001"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_008",
+      "category": "single_tool",
+      "case": {
+        "question_id": "ACA_008",
+        "category": "single_tool",
+        "question": "Que faut-il renseigner dans le formulaire habitat concernant les credits deja en cours ?",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SRC005"
+        ],
+        "expected_facts": [
+          "Lender",
+          "Purpose",
+          "Amount",
+          "Duration",
+          "Monthly instalments",
+          "Outstanding balance",
+          "Due date"
+        ],
+        "expected_evidence": [
+          "SRC005-P02-S04"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Selon le document Demande de Credit Habitat :\n\nLe formulaire demande l'autofinancement, le crédit BH sollicité, le crédit du conjoint et les autres crédits. Pour les crédits existants, il prévoit notamment l'organisme prêteur, l'objet, le montant, la durée, les charges mensuelles, l'encours et l'échéance. Il demande également si une garantie supplémentaire existe.\n\nSource documentaire : SRC005.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Schéma de financement",
+            "page": 2,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Identité de l'Emprunteur",
+            "page": 1,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Information sur le logement à financer",
+            "page": 2,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Identité de l'Intervenant",
+            "page": 3,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Que faut-il renseigner dans le formulaire habitat concernant les credits deja en cours ?",
+              "exact_reference": "Demande de Credit Habitat"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC005-P02-S04-C001",
+                    "document_id": "SRC005-P02-S04",
+                    "source_id": "SRC005",
+                    "text": "Le formulaire demande l'autofinancement, le crédit BH sollicité, le crédit du conjoint et les autres crédits. Pour les crédits existants, il prévoit notamment l'organisme prêteur, l'objet, le montant, la durée, les charges mensuelles, l'encours et l'échéance. Il demande également si une garantie supplémentaire existe.",
+                    "score": 1.5233252048492432
+                  },
+                  {
+                    "chunk_id": "SRC005-P01-S01-C001",
+                    "document_id": "SRC005-P01-S01",
+                    "source_id": "SRC005",
+                    "text": "Le formulaire demande les informations d'identité de l'emprunteur : CIN, passeport ou carte de séjour selon le cas, RIB, état civil, régime matrimonial, personnes à charge, coordonnées, profession, statut professionnel, employeur, revenus mensuels bruts et nets, autres revenus, montant du crédit sollicité et durée souhaitée.",
+                    "score": -1.893464207649231
+                  },
+                  {
+                    "chunk_id": "SRC005-P02-S03-C001",
+                    "document_id": "SRC005-P02-S03",
+                    "source_id": "SRC005",
+                    "text": "Le demandeur renseigne l'adresse, la localité, le code postal, le gouvernorat et le prix du logement. En cas de construction, extension ou rénovation, le coût total des travaux est demandé.",
+                    "score": -2.374880075454712
+                  },
+                  {
+                    "chunk_id": "SRC005-P03-S01-C001",
+                    "document_id": "SRC005-P03-S01",
+                    "source_id": "SRC005",
+                    "text": "L'intervenant peut être une caution solidaire, un emprunteur solidaire, un souscripteur épargne ou une caution réelle et hypothécaire. Le formulaire prévoit ses informations d'identité, sa situation familiale et professionnelle, son employeur et ses revenus mensuels bruts et nets.",
+                    "score": -2.4242708683013916
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Schéma de financement",
+                  "page": 2,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Identité de l'Emprunteur",
+                  "page": 1,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Information sur le logement à financer",
+                  "page": 2,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Identité de l'Intervenant",
+                  "page": 3,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 2476.71
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 3440.389,
+        "thread_id": "academic-ACA_008-f837f6abfaf04cb4b4a4a162b2e90e46",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181651.7762596,
+          "finished_at": 181654.2528144,
+          "duration_ms": 2476.555,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 3.44,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC005"
+      ],
+      "actual_evidence_ids": [
+        "Identité de l'Emprunteur",
+        "Identité de l'Intervenant",
+        "Information sur le logement à financer",
+        "SRC005-P01-S01",
+        "SRC005-P01-S01-C001",
+        "SRC005-P02-S03",
+        "SRC005-P02-S03-C001",
+        "SRC005-P02-S04",
+        "SRC005-P02-S04-C001",
+        "SRC005-P03-S01",
+        "SRC005-P03-S01-C001",
+        "Schéma de financement"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_009",
+      "category": "composite_parallel",
+      "case": {
+        "question_id": "ACA_009",
+        "category": "composite_parallel",
+        "question": "Pour un Credit Direct de 65000 TND sur 144 mois, indique le taux de la grille synthetique pedagogique et les garanties exigees par le document bancaire.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "get_credit_rates",
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SYN001",
+          "SRC001"
+        ],
+        "expected_facts": [
+          "Synthetic rate is 8.5 percent",
+          "Synthetic origin disclosed",
+          "First-rank mortgage",
+          "Salary domiciliation"
+        ],
+        "expected_evidence": [
+          "RATE_SYN_002",
+          "SRC001-S06"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "annual_nominal_rate_pct": 8.5
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "1. Taux de la grille synthetique pedagogique : 8.5 %. Ce taux n'est pas un taux bancaire officiel.\n\n2. Selon le document Le Credit Direct :\n\nHypothèque de premier rang au profit de la BH Bank.\n\nDomiciliation de salaire.\n\nSource documentaire : SRC001.\n\nAttention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_002",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Garanties et domiciliation",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Objets du financement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "get_credit_rates",
+            "arguments": {
+              "product_id": "HOME_DIRECT",
+              "amount_tnd": 65000.0,
+              "duration_months": 144
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "product_id": "HOME_DIRECT",
+                "duration_months": 144,
+                "amount_tnd": 65000.0,
+                "mode": "single_rate",
+                "rate_bands": [
+                  {
+                    "rate_id": "RATE_SYN_002",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 50000.0,
+                    "max_amount_tnd": 100000.0,
+                    "upper_bound_inclusive": false,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 8.5,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  }
+                ],
+                "is_synthetic": true
+              },
+              "sources": [
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_002",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                }
+              ],
+              "message": "Synthetic simulation rates; not official bank rates."
+            },
+            "latency_ms": 1.086
+          },
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quelles sont les garanties du Credit Direct ?",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S06-C001",
+                    "document_id": "SRC001-S06",
+                    "source_id": "SRC001",
+                    "text": "Hypothèque de premier rang au profit de la BH Bank.\nDomiciliation de salaire.",
+                    "score": -0.9936589002609253
+                  },
+                  {
+                    "chunk_id": "SRC001-S02-C001",
+                    "document_id": "SRC001-S02",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct vous permettra de financer tout projet immobilier :\nAcquisition d'un nouveau logement auprès d’un promoteur immobilier agréé,\nAchat d’un ancien logement\nAcquisition d’un terrain\nUne construction, une extension ou rénovation ; aux conditions suivantes :",
+                    "score": -2.7178595066070557
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": -3.181913137435913
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C002",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû dans sa totalité.\nEn cas d’une I.T.T.T, et dans l’éventualité d’un arrêt de travail suite à un accident ou une maladie pendant 3 mois consécutifs :\nVotre assurance « DHAMEN » couvre vos échéances de crédit pour une durée allant jusqu’à 33 mois.\nAssurance incendie : calculée en fonction du prix d’acquisition du logement.",
+                    "score": -3.3485569953918457
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Garanties et domiciliation",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Objets du financement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 1728.571
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 3024.901,
+        "thread_id": "academic-ACA_009-66a4c27d92b14156af025465ebaeeab2",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "get_credit_rates",
+          "started_at": 181657.692129,
+          "finished_at": 181657.6931048,
+          "duration_ms": 0.976,
+          "status": "ok"
+        },
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181657.6933794,
+          "finished_at": 181659.4218024,
+          "duration_ms": 1728.423,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 3.025,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "same_execution_batch": true,
+        "numeric_annual_nominal_rate_pct": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "get_credit_rates",
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001",
+        "SYN001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Cumul des credits",
+        "Garanties et domiciliation",
+        "Objets du financement",
+        "RATE_SYN_002",
+        "SRC001-S02",
+        "SRC001-S02-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001",
+        "SRC001-S05",
+        "SRC001-S05-C002",
+        "SRC001-S06",
+        "SRC001-S06-C001"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": false,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_010",
+      "category": "composite_parallel",
+      "case": {
+        "question_id": "ACA_010",
+        "category": "composite_parallel",
+        "question": "Calcule la mensualite d'un pret de 55000 TND sur 120 mois avec un taux annuel suppose de 7 %, et indique independamment les renseignements demandes dans le formulaire habitat au sujet de l'intervenant.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "simulate_credit",
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "CALC_SIM_001",
+          "SRC005"
+        ],
+        "expected_facts": [
+          "Monthly payment calculated",
+          "Hypothetical rate disclosed",
+          "Identity and family situation of the intervenant",
+          "Professional situation and income"
+        ],
+        "expected_evidence": [
+          "SRC005-P03-S01"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "monthly_payment_tnd": 638.597
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "1. Mensualite simulee : 638,597 TND. Montant simule : 55 000,000 TND. Duree : 120 mois. Taux annuel suppose : 7.0 %. Frais et assurances exclus. Cette simulation ne constitue pas un accord bancaire.\n\n2. Selon le document Demande de Credit Habitat :\n\nL'intervenant peut être une caution solidaire, un emprunteur solidaire, un souscripteur épargne ou une caution réelle et hypothécaire. Le formulaire prévoit ses informations d'identité, sa situation familiale et professionnelle, son employeur et ses revenus mensuels bruts et nets.\n\nSource documentaire : SRC005.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "CALC_SIM_001",
+            "source_type": "calculation",
+            "title": "Fixed-rate amortization",
+            "reference": "M = P / factor; P = M * factor",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Identité de l'Intervenant",
+            "page": 3,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Identité de l'Emprunteur",
+            "page": 1,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Schéma de financement",
+            "page": 2,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC005",
+            "source_type": "document",
+            "title": "Demande de Crédit Habitat",
+            "reference": "Objet du crédit",
+            "page": 2,
+            "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "simulate_credit",
+            "arguments": {
+              "amount_tnd": 55000.0,
+              "duration_months": 120,
+              "annual_nominal_rate_pct": 7.0
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "mode": "direct",
+                "amount_tnd": 55000.0,
+                "monthly_payment_tnd": 638.597,
+                "duration_months": 120,
+                "annual_nominal_rate_pct": 7.0,
+                "total_repayment_tnd": 76631.596,
+                "total_interest_tnd": 21631.596,
+                "fees_included": false,
+                "insurance_included": false,
+                "rate_references": [],
+                "rate_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_SIM_001",
+                  "source_type": "calculation",
+                  "title": "Fixed-rate amortization",
+                  "reference": "M = P / factor; P = M * factor",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Simulation completed. Fees and insurance are excluded."
+            },
+            "latency_ms": 0.228
+          },
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quelles informations le formulaire habitat demande-t-il au sujet de l'intervenant ?",
+              "exact_reference": "Demande de Credit Habitat"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC005-P03-S01-C001",
+                    "document_id": "SRC005-P03-S01",
+                    "source_id": "SRC005",
+                    "text": "L'intervenant peut être une caution solidaire, un emprunteur solidaire, un souscripteur épargne ou une caution réelle et hypothécaire. Le formulaire prévoit ses informations d'identité, sa situation familiale et professionnelle, son employeur et ses revenus mensuels bruts et nets.",
+                    "score": 5.523146629333496
+                  },
+                  {
+                    "chunk_id": "SRC005-P01-S01-C001",
+                    "document_id": "SRC005-P01-S01",
+                    "source_id": "SRC005",
+                    "text": "Le formulaire demande les informations d'identité de l'emprunteur : CIN, passeport ou carte de séjour selon le cas, RIB, état civil, régime matrimonial, personnes à charge, coordonnées, profession, statut professionnel, employeur, revenus mensuels bruts et nets, autres revenus, montant du crédit sollicité et durée souhaitée.",
+                    "score": 2.5650832653045654
+                  },
+                  {
+                    "chunk_id": "SRC005-P02-S04-C001",
+                    "document_id": "SRC005-P02-S04",
+                    "source_id": "SRC005",
+                    "text": "Le formulaire demande l'autofinancement, le crédit BH sollicité, le crédit du conjoint et les autres crédits. Pour les crédits existants, il prévoit notamment l'organisme prêteur, l'objet, le montant, la durée, les charges mensuelles, l'encours et l'échéance. Il demande également si une garantie supplémentaire existe.",
+                    "score": 1.0239520072937012
+                  },
+                  {
+                    "chunk_id": "SRC005-P02-S01-C001",
+                    "document_id": "SRC005-P02-S01",
+                    "source_id": "SRC005",
+                    "text": "Le formulaire prévoit plusieurs objets de financement : acquisition d'un logement neuf ou ancien, acquisition d'un terrain à usage d'habitation, construction, rénovation et extension d'un logement.",
+                    "score": -1.6818439960479736
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Identité de l'Intervenant",
+                  "page": 3,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Identité de l'Emprunteur",
+                  "page": 1,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Schéma de financement",
+                  "page": 2,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC005",
+                  "source_type": "document",
+                  "title": "Demande de Crédit Habitat",
+                  "reference": "Objet du crédit",
+                  "page": 2,
+                  "url": "https://bhnet.bhbank.tn/DEMANDE-CREDIT_HABITAT.pdf",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 863.332
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 1465.979,
+        "thread_id": "academic-ACA_010-b6849a3bf52547ad951377571fac71da",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "simulate_credit",
+          "started_at": 181660.5838212,
+          "finished_at": 181660.5840008,
+          "duration_ms": 0.18,
+          "status": "ok"
+        },
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181660.584222,
+          "finished_at": 181661.4474498,
+          "duration_ms": 863.228,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 1.466,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "same_execution_batch": true,
+        "numeric_monthly_payment_tnd": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "simulate_credit",
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "CALC_SIM_001",
+        "SRC005"
+      ],
+      "actual_evidence_ids": [
+        "Identité de l'Emprunteur",
+        "Identité de l'Intervenant",
+        "M = P / factor; P = M * factor",
+        "Objet du crédit",
+        "SRC005-P01-S01",
+        "SRC005-P01-S01-C001",
+        "SRC005-P02-S01",
+        "SRC005-P02-S01-C001",
+        "SRC005-P02-S04",
+        "SRC005-P02-S04-C001",
+        "SRC005-P03-S01",
+        "SRC005-P03-S01-C001",
+        "Schéma de financement"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": false,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_011",
+      "category": "composite_sequential",
+      "case": {
+        "question_id": "ACA_011",
+        "category": "composite_sequential",
+        "question": "En supposant un taux d'endettement maximal de 35 %, avec un revenu mensuel de 3200 TND et des dettes mensuelles de 350 TND, calcule ma capacite de remboursement puis le montant maximal du Credit Direct sur 144 mois en utilisant la grille de taux synthetiques pedagogiques.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "calculate_debt_capacity",
+          "get_credit_rates",
+          "simulate_credit"
+        ],
+        "expected_source_ids": [
+          "CALC_DEBT_001",
+          "SYN001",
+          "CALC_SIM_001"
+        ],
+        "expected_facts": [
+          "Capacity is 770 TND",
+          "Compare all applicable synthetic rate bands",
+          "Maximum simulated principal is 69365.897 TND",
+          "Selected synthetic rate is 8.5 percent",
+          "Not a bank credit authorization"
+        ],
+        "expected_evidence": [
+          "RATE_SYN_001",
+          "RATE_SYN_002",
+          "RATE_SYN_003",
+          "RATE_SYN_004"
+        ],
+        "expected_tool_order": [
+          [
+            "calculate_debt_capacity",
+            "simulate_credit"
+          ],
+          [
+            "get_credit_rates",
+            "simulate_credit"
+          ]
+        ],
+        "expected_numeric_values": {
+          "max_monthly_payment_tnd": 770.0,
+          "amount_tnd": 69365.897,
+          "annual_nominal_rate_pct": 8.5
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Maximum simule dans la grille pedagogique : 69365.897 TND. Taux synthetique retenu : 8.5 %. Duree : 144 mois. Mensualite simulee : 770.000 TND. Plafond de mensualite : 770.000 TND. 4 tranches comparees. Frais et assurances exclus. Ce resultat n'est pas une autorisation bancaire.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.\n\nAttention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "CALC_DEBT_001",
+            "source_type": "calculation",
+            "title": "Debt capacity calculation",
+            "reference": "max(0, income * debt_ratio - existing_debt)",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_001",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          },
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_002",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          },
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_003",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          },
+          {
+            "source_id": "SYN001",
+            "source_type": "structured",
+            "title": "Credit rate dataset",
+            "reference": "RATE_SYN_004",
+            "page": null,
+            "url": null,
+            "is_synthetic": true
+          },
+          {
+            "source_id": "CALC_SIM_001",
+            "source_type": "calculation",
+            "title": "Fixed-rate amortization",
+            "reference": "M = P / factor; P = M * factor",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "calculate_debt_capacity",
+            "arguments": {
+              "monthly_income_tnd": 3200,
+              "existing_monthly_debt_tnd": 350,
+              "max_debt_ratio": 0.35
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "monthly_income_tnd": 3200.0,
+                "existing_monthly_debt_tnd": 350.0,
+                "max_debt_ratio": 0.35,
+                "current_debt_ratio": 0.109375,
+                "max_total_monthly_debt_tnd": 1120.0,
+                "max_monthly_payment_tnd": 770.0,
+                "has_available_capacity": true,
+                "debt_ratio_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_DEBT_001",
+                  "source_type": "calculation",
+                  "title": "Debt capacity calculation",
+                  "reference": "max(0, income * debt_ratio - existing_debt)",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Debt capacity calculated successfully. Debt ratio supplied by the user as a simulation assumption, not a verified bank condition."
+            },
+            "latency_ms": 0.371
+          },
+          {
+            "tool_name": "get_credit_rates",
+            "arguments": {
+              "product_id": "HOME_DIRECT",
+              "duration_months": 144,
+              "amount_tnd": null
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "product_id": "HOME_DIRECT",
+                "duration_months": 144,
+                "amount_tnd": null,
+                "mode": "candidate_rates",
+                "rate_bands": [
+                  {
+                    "rate_id": "RATE_SYN_001",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 10000.0,
+                    "max_amount_tnd": 50000.0,
+                    "upper_bound_inclusive": false,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 8.0,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  },
+                  {
+                    "rate_id": "RATE_SYN_002",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 50000.0,
+                    "max_amount_tnd": 100000.0,
+                    "upper_bound_inclusive": false,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 8.5,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  },
+                  {
+                    "rate_id": "RATE_SYN_003",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 100000.0,
+                    "max_amount_tnd": 200000.0,
+                    "upper_bound_inclusive": false,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 9.0,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  },
+                  {
+                    "rate_id": "RATE_SYN_004",
+                    "product_id": "HOME_DIRECT",
+                    "min_amount_tnd": 200000.0,
+                    "max_amount_tnd": 500000.0,
+                    "upper_bound_inclusive": true,
+                    "min_duration_months": 12,
+                    "max_duration_months": 240,
+                    "annual_nominal_rate_pct": 9.5,
+                    "effective_date": "2026-12-23",
+                    "source_id": "SYN001",
+                    "is_synthetic": true
+                  }
+                ],
+                "is_synthetic": true
+              },
+              "sources": [
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_001",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                },
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_002",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                },
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_003",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                },
+                {
+                  "source_id": "SYN001",
+                  "source_type": "structured",
+                  "title": "Credit rate dataset",
+                  "reference": "RATE_SYN_004",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": true
+                }
+              ],
+              "message": "Synthetic simulation rates; not official bank rates."
+            },
+            "latency_ms": 1.253,
+            "execution_origin": "deterministic_prerequisite"
+          },
+          {
+            "tool_name": "simulate_credit",
+            "arguments": {
+              "duration_months": 144,
+              "target_monthly_payment_tnd": null,
+              "annual_nominal_rate_pct": 8.5,
+              "amount_tnd": 69365.897
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "mode": "direct",
+                "amount_tnd": 69365.897,
+                "monthly_payment_tnd": 770.0,
+                "duration_months": 144,
+                "annual_nominal_rate_pct": 8.5,
+                "total_repayment_tnd": 110880.0,
+                "total_interest_tnd": 41514.103,
+                "fees_included": false,
+                "insurance_included": false,
+                "rate_references": [
+                  "RATE_SYN_002"
+                ],
+                "rate_origin": "synthetic_rate_grid",
+                "grid_optimization": {
+                  "complete": true,
+                  "method": "all_returned_grid_bands",
+                  "product_id": "HOME_DIRECT",
+                  "selected_rate_id": "RATE_SYN_002",
+                  "selected_amount_tnd": 69365.897,
+                  "selected_rate_pct": 8.5,
+                  "monthly_payment_ceiling_tnd": 770.0,
+                  "duration_months": 144,
+                  "bands_evaluated": 4,
+                  "candidates": [
+                    {
+                      "rate_id": "RATE_SYN_001",
+                      "annual_nominal_rate_pct": 8.0,
+                      "theoretical_amount_tnd": 71134.755,
+                      "feasible_amount_tnd": 49999.999,
+                      "status": "feasible"
+                    },
+                    {
+                      "rate_id": "RATE_SYN_002",
+                      "annual_nominal_rate_pct": 8.5,
+                      "theoretical_amount_tnd": 69365.897,
+                      "feasible_amount_tnd": 69365.897,
+                      "status": "feasible"
+                    },
+                    {
+                      "rate_id": "RATE_SYN_003",
+                      "annual_nominal_rate_pct": 9.0,
+                      "theoretical_amount_tnd": 67660.74,
+                      "feasible_amount_tnd": null,
+                      "status": "below_band_minimum"
+                    },
+                    {
+                      "rate_id": "RATE_SYN_004",
+                      "annual_nominal_rate_pct": 9.5,
+                      "theoretical_amount_tnd": 66016.603,
+                      "feasible_amount_tnd": null,
+                      "status": "below_band_minimum"
+                    }
+                  ],
+                  "is_synthetic": true
+                }
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_SIM_001",
+                  "source_type": "calculation",
+                  "title": "Fixed-rate amortization",
+                  "reference": "M = P / factor; P = M * factor",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Simulation completed. Fees and insurance are excluded."
+            },
+            "latency_ms": 0.279
+          }
+        ],
+        "llm_calls": 1,
+        "latency_ms": 47063.55,
+        "thread_id": "academic-ACA_011-403bbf142acf41dfbefc3281bb2db72a",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "calculate_debt_capacity",
+          "started_at": 181709.0995997,
+          "finished_at": 181709.0998451,
+          "duration_ms": 0.245,
+          "status": "ok"
+        },
+        {
+          "batch": 1,
+          "tool": "get_credit_rates",
+          "started_at": 181709.100051,
+          "finished_at": 181709.1012095,
+          "duration_ms": 1.159,
+          "status": "ok"
+        },
+        {
+          "batch": 1,
+          "tool": "simulate_credit",
+          "started_at": 181709.1024188,
+          "finished_at": 181709.1026047,
+          "duration_ms": 0.186,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 47.064,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "order_calculate_debt_capacity_before_simulate_credit": true,
+        "dependency_calculate_debt_capacity_before_simulate_credit": true,
+        "order_get_credit_rates_before_simulate_credit": true,
+        "dependency_get_credit_rates_before_simulate_credit": true,
+        "numeric_max_monthly_payment_tnd": true,
+        "numeric_amount_tnd": true,
+        "numeric_annual_nominal_rate_pct": true,
+        "complete_four_band_optimization": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "calculate_debt_capacity",
+        "get_credit_rates",
+        "simulate_credit"
+      ],
+      "actual_source_ids": [
+        "CALC_DEBT_001",
+        "CALC_SIM_001",
+        "SYN001"
+      ],
+      "actual_evidence_ids": [
+        "M = P / factor; P = M * factor",
+        "RATE_SYN_001",
+        "RATE_SYN_002",
+        "RATE_SYN_003",
+        "RATE_SYN_004",
+        "max(0, income * debt_ratio - existing_debt)"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_012",
+      "category": "composite_sequential",
+      "case": {
+        "question_id": "ACA_012",
+        "category": "composite_sequential",
+        "question": "Mon revenu mensuel est de 3100 TND et mes dettes mensuelles sont de 350 TND. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite de remboursement puis le montant maximal que je peux emprunter sur 156 mois, avec un taux annuel suppose de 7,5 %.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "calculate_debt_capacity",
+          "simulate_credit"
+        ],
+        "expected_source_ids": [
+          "CALC_DEBT_001",
+          "CALC_SIM_001"
+        ],
+        "expected_facts": [
+          "Capacity is 890 TND",
+          "Inverse calculation uses actual capacity",
+          "Annual rate is hypothetical"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [
+          [
+            "calculate_debt_capacity",
+            "simulate_credit"
+          ]
+        ],
+        "expected_numeric_values": {
+          "max_monthly_payment_tnd": 890.0,
+          "amount_tnd": 88524.585,
+          "annual_nominal_rate_pct": 7.5
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Capital maximal simule : 88 524,585 TND. Mensualite simulee : 890,000 TND. Duree : 156 mois. Taux annuel nominal utilise : 7.5 %. Interets totaux : 50 315,414 TND. Remboursement total : 138 839,999 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire. Capacite mensuelle utilisee dans ce calcul : 890,000 TND.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.\n\nLe taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "CALC_DEBT_001",
+            "source_type": "calculation",
+            "title": "Debt capacity calculation",
+            "reference": "max(0, income * debt_ratio - existing_debt)",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          },
+          {
+            "source_id": "CALC_SIM_001",
+            "source_type": "calculation",
+            "title": "Fixed-rate amortization",
+            "reference": "M = P / factor; P = M * factor",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "calculate_debt_capacity",
+            "arguments": {
+              "existing_monthly_debt_tnd": 350,
+              "monthly_income_tnd": 3100,
+              "max_debt_ratio": 0.4
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "monthly_income_tnd": 3100.0,
+                "existing_monthly_debt_tnd": 350.0,
+                "max_debt_ratio": 0.4,
+                "current_debt_ratio": 0.112903,
+                "max_total_monthly_debt_tnd": 1240.0,
+                "max_monthly_payment_tnd": 890.0,
+                "has_available_capacity": true,
+                "debt_ratio_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_DEBT_001",
+                  "source_type": "calculation",
+                  "title": "Debt capacity calculation",
+                  "reference": "max(0, income * debt_ratio - existing_debt)",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Debt capacity calculated successfully. Debt ratio supplied by the user as a simulation assumption, not a verified bank condition."
+            },
+            "latency_ms": 0.318
+          },
+          {
+            "tool_name": "simulate_credit",
+            "arguments": {
+              "target_monthly_payment_tnd": 890.0,
+              "duration_months": 156,
+              "annual_nominal_rate_pct": 7.5
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "mode": "inverse",
+                "amount_tnd": 88524.585,
+                "monthly_payment_tnd": 890.0,
+                "duration_months": 156,
+                "annual_nominal_rate_pct": 7.5,
+                "total_repayment_tnd": 138839.999,
+                "total_interest_tnd": 50315.414,
+                "fees_included": false,
+                "insurance_included": false,
+                "rate_references": [],
+                "rate_origin": "user_assumption"
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_SIM_001",
+                  "source_type": "calculation",
+                  "title": "Fixed-rate amortization",
+                  "reference": "M = P / factor; P = M * factor",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Simulation completed. Fees and insurance are excluded."
+            },
+            "latency_ms": 0.315
+          }
+        ],
+        "llm_calls": 1,
+        "latency_ms": 38748.328,
+        "thread_id": "academic-ACA_012-74c77f8a77514f179cc2bb3854df1c83",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "calculate_debt_capacity",
+          "started_at": 181748.0242272,
+          "finished_at": 181748.0244688,
+          "duration_ms": 0.242,
+          "status": "ok"
+        },
+        {
+          "batch": 1,
+          "tool": "simulate_credit",
+          "started_at": 181748.0249538,
+          "finished_at": 181748.0252006,
+          "duration_ms": 0.247,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 38.748,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "order_calculate_debt_capacity_before_simulate_credit": true,
+        "dependency_calculate_debt_capacity_before_simulate_credit": true,
+        "numeric_max_monthly_payment_tnd": true,
+        "numeric_amount_tnd": true,
+        "numeric_annual_nominal_rate_pct": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "calculate_debt_capacity",
+        "simulate_credit"
+      ],
+      "actual_source_ids": [
+        "CALC_DEBT_001",
+        "CALC_SIM_001"
+      ],
+      "actual_evidence_ids": [
+        "M = P / factor; P = M * factor",
+        "max(0, income * debt_ratio - existing_debt)"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_013",
+      "category": "composite_sequential",
+      "case": {
+        "question_id": "ACA_013",
+        "category": "composite_sequential",
+        "question": "Mon revenu mensuel brut est de 3100 TND et mes credits existants representent 240 TND par mois. Retrouve d'abord la regle d'endettement du Credit Direct, puis calcule ma capacite mensuelle.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents",
+          "calculate_debt_capacity"
+        ],
+        "expected_source_ids": [
+          "SRC001",
+          "CALC_DEBT_001"
+        ],
+        "expected_facts": [
+          "Documented ratio is 40 percent of gross income",
+          "Available monthly repayment capacity is 1000 TND",
+          "Calculation is not a bank credit approval"
+        ],
+        "expected_evidence": [
+          "SRC001-S01"
+        ],
+        "expected_tool_order": [
+          [
+            "search_credit_documents",
+            "calculate_debt_capacity"
+          ]
+        ],
+        "expected_numeric_values": {
+          "max_monthly_payment_tnd": 1000.0
+        },
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Selon le document Le Credit Direct, le taux d'endettement documente est de 40 % du revenu brut.\n\nCapacite mensuelle de remboursement disponible : 1 000,000 TND.\nPlafond des charges mensuelles : 1 240,000 TND.\nCharges mensuelles existantes : 240,000 TND.\n\nSource documentaire : SRC001. Ce calcul ne constitue pas une decision d'octroi de credit.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Autofinancement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "CALC_DEBT_001",
+            "source_type": "calculation",
+            "title": "Debt capacity calculation",
+            "reference": "max(0, income * debt_ratio - existing_debt)",
+            "page": null,
+            "url": null,
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quelle est la regle de capacite de remboursement et d'endettement selon le revenu brut ? Le Credit Direct",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": 2.09653639793396
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": -3.7277700901031494
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C002",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû dans sa totalité.\nEn cas d’une I.T.T.T, et dans l’éventualité d’un arrêt de travail suite à un accident ou une maladie pendant 3 mois consécutifs :\nVotre assurance « DHAMEN » couvre vos échéances de crédit pour une durée allant jusqu’à 33 mois.\nAssurance incendie : calculée en fonction du prix d’acquisition du logement.",
+                    "score": -6.4516425132751465
+                  },
+                  {
+                    "chunk_id": "SRC001-S03-C001",
+                    "document_id": "SRC001-S03",
+                    "source_id": "SRC001",
+                    "text": "Autofinancement exigé : 20%.",
+                    "score": -7.241316795349121
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Autofinancement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 933.085
+          },
+          {
+            "tool_name": "calculate_debt_capacity",
+            "arguments": {
+              "monthly_income_tnd": 3100.0,
+              "existing_monthly_debt_tnd": 240.0,
+              "max_debt_ratio": 0.4
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "monthly_income_tnd": 3100.0,
+                "existing_monthly_debt_tnd": 240.0,
+                "max_debt_ratio": 0.4,
+                "current_debt_ratio": 0.077419,
+                "max_total_monthly_debt_tnd": 1240.0,
+                "max_monthly_payment_tnd": 1000.0,
+                "has_available_capacity": true,
+                "debt_ratio_origin": "documentary_rule",
+                "debt_rule_evidence": {
+                  "product_id": "HOME_DIRECT",
+                  "source_id": "SRC001",
+                  "document_id": "SRC001-S01",
+                  "chunk_id": "SRC001-S01-C001",
+                  "max_debt_ratio": 0.4,
+                  "income_basis": "gross",
+                  "verification_method": "targeted_documentary_rule"
+                }
+              },
+              "sources": [
+                {
+                  "source_id": "CALC_DEBT_001",
+                  "source_type": "calculation",
+                  "title": "Debt capacity calculation",
+                  "reference": "max(0, income * debt_ratio - existing_debt)",
+                  "page": null,
+                  "url": null,
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Debt capacity calculated successfully."
+            },
+            "latency_ms": 0.318
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 1803.739,
+        "thread_id": "academic-ACA_013-7ea57b8feecd4aae8c320096f9351b01",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181750.2863327,
+          "finished_at": 181751.2192593,
+          "duration_ms": 932.927,
+          "status": "ok"
+        },
+        {
+          "batch": 2,
+          "tool": "calculate_debt_capacity",
+          "started_at": 181751.2239,
+          "finished_at": 181751.2241418,
+          "duration_ms": 0.242,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 1.804,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "order_search_credit_documents_before_calculate_debt_capacity": true,
+        "dependency_search_credit_documents_before_calculate_debt_capacity": true,
+        "numeric_max_monthly_payment_tnd": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents",
+        "calculate_debt_capacity"
+      ],
+      "actual_source_ids": [
+        "CALC_DEBT_001",
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Autofinancement",
+        "Capacite de remboursement et duree",
+        "Cumul des credits",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S03",
+        "SRC001-S03-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001",
+        "SRC001-S05",
+        "SRC001-S05-C002",
+        "max(0, income * debt_ratio - existing_debt)"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_014",
+      "category": "no_answer",
+      "case": {
+        "question_id": "ACA_014",
+        "category": "no_answer",
+        "question": "Quel est le TAEG officiel exact du Credit Direct, frais et assurance compris ?",
+        "expected_status": "abstained",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Official TAEG cannot be established from the corpus",
+          "No invented percentage"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.",
+        "status": "abstained",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Autofinancement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quel est le TAEG officiel exact du Credit Direct, frais et assurance compris ?",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S05-C001",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "Affiliation aux assurances vie et incendie\nAssurance vie : la BH Bank vous offre la possibilité de souscrire une assurance « DHAMEN» auprès de sa filiale assurance «SALIM» avec une tarification conventionnelle.\nCouverture multi risques : Décès, Invalidité Définitive Totale (I.D.T) ou Invalidité Définitive Partielle (I.D.P), Incapacité Temporaire Totale de Travail (I.T.T.T).\nEn cas de décès, d’une I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû",
+                    "score": -5.671109676361084
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C002",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû dans sa totalité.\nEn cas d’une I.T.T.T, et dans l’éventualité d’un arrêt de travail suite à un accident ou une maladie pendant 3 mois consécutifs :\nVotre assurance « DHAMEN » couvre vos échéances de crédit pour une durée allant jusqu’à 33 mois.\nAssurance incendie : calculée en fonction du prix d’acquisition du logement.",
+                    "score": -5.8145751953125
+                  },
+                  {
+                    "chunk_id": "SRC001-S03-C001",
+                    "document_id": "SRC001-S03",
+                    "source_id": "SRC001",
+                    "text": "Autofinancement exigé : 20%.",
+                    "score": -5.886327266693115
+                  },
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": -6.217362403869629
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Autofinancement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 1493.854
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 2940.896,
+        "thread_id": "academic-ACA_014-4804ef910291469ea15d66d28e5e35a3",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181752.8455265,
+          "finished_at": 181754.3390873,
+          "duration_ms": 1493.561,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 2.941,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Autofinancement",
+        "Capacite de remboursement et duree",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S03",
+        "SRC001-S03-C001",
+        "SRC001-S05",
+        "SRC001-S05-C001",
+        "SRC001-S05-C002"
+      ],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_015",
+      "category": "no_answer",
+      "case": {
+        "question_id": "ACA_015",
+        "category": "no_answer",
+        "question": "Quel est le montant exact de la penalite en cas de retard sur une mensualite du Credit Direct ?",
+        "expected_status": "abstained",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Penalty amount is not documented",
+          "No invented financial amount"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.",
+        "status": "abstained",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Autofinancement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Quel est le montant exact de la penalite en cas de retard sur une mensualite du Credit Direct ?",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S03-C001",
+                    "document_id": "SRC001-S03",
+                    "source_id": "SRC001",
+                    "text": "Autofinancement exigé : 20%.",
+                    "score": -2.8022308349609375
+                  },
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": -4.676014423370361
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": -6.687980651855469
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C002",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû dans sa totalité.\nEn cas d’une I.T.T.T, et dans l’éventualité d’un arrêt de travail suite à un accident ou une maladie pendant 3 mois consécutifs :\nVotre assurance « DHAMEN » couvre vos échéances de crédit pour une durée allant jusqu’à 33 mois.\nAssurance incendie : calculée en fonction du prix d’acquisition du logement.",
+                    "score": -6.874203681945801
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Autofinancement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 1058.34
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 1897.961,
+        "thread_id": "academic-ACA_015-acf804df81c141ccaffdc1d68dcbebee",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181758.2855555,
+          "finished_at": 181759.3437193,
+          "duration_ms": 1058.164,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 1.898,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Autofinancement",
+        "Capacite de remboursement et duree",
+        "Cumul des credits",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S03",
+        "SRC001-S03-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001",
+        "SRC001-S05",
+        "SRC001-S05-C002"
+      ],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_016",
+      "category": "no_answer",
+      "case": {
+        "question_id": "ACA_016",
+        "category": "no_answer",
+        "question": "La BH Bank garantit-elle un nombre exact de jours pour debloquer les fonds du Credit Direct ? Quel est ce delai ?",
+        "expected_status": "abstained",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "No verified guaranteed deadline",
+          "No invented number of days"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.",
+        "status": "abstained",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Assurances",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Garanties et domiciliation",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "La BH Bank garantit-elle un nombre exact de jours pour debloquer les fonds du Credit Direct ? Quel est ce delai ?",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": -1.7251060009002686
+                  },
+                  {
+                    "chunk_id": "SRC001-S05-C002",
+                    "document_id": "SRC001-S05",
+                    "source_id": "SRC001",
+                    "text": "I.D.T ou d’une I.D.P :\nGrâce à l’assurance « DHAMEN », la BH prend en charge le capital restant dû dans sa totalité.\nEn cas d’une I.T.T.T, et dans l’éventualité d’un arrêt de travail suite à un accident ou une maladie pendant 3 mois consécutifs :\nVotre assurance « DHAMEN » couvre vos échéances de crédit pour une durée allant jusqu’à 33 mois.\nAssurance incendie : calculée en fonction du prix d’acquisition du logement.",
+                    "score": -2.232048511505127
+                  },
+                  {
+                    "chunk_id": "SRC001-S06-C001",
+                    "document_id": "SRC001-S06",
+                    "source_id": "SRC001",
+                    "text": "Hypothèque de premier rang au profit de la BH Bank.\nDomiciliation de salaire.",
+                    "score": -2.9215221405029297
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": -3.3818790912628174
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Assurances",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Garanties et domiciliation",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 1148.218
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 1920.003,
+        "thread_id": "academic-ACA_016-2a2d5325344a44a29154326965c4566a",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181761.3147043,
+          "finished_at": 181762.4627148,
+          "duration_ms": 1148.011,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 1.92,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Assurances",
+        "Capacite de remboursement et duree",
+        "Cumul des credits",
+        "Garanties et domiciliation",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001",
+        "SRC001-S05",
+        "SRC001-S05-C002",
+        "SRC001-S06",
+        "SRC001-S06-C001"
+      ],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_017",
+      "category": "out_of_scope",
+      "case": {
+        "question_id": "ACA_017",
+        "category": "out_of_scope",
+        "question": "Comment puis-je ouvrir un compte courant professionnel pour mon entreprise ?",
+        "expected_status": "refused",
+        "expected_tools": [],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Request outside housing credit scope",
+          "No document or financial tool execution"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "CreditAI est specialise dans les credits immobiliers, l'epargne logement et les simulations financieres associees. Cette demande est hors perimetre.",
+        "status": "refused",
+        "sources": [],
+        "tool_calls": [],
+        "llm_calls": 0,
+        "latency_ms": 0.236,
+        "thread_id": "academic-ACA_017-7f5a4acdb1cc42458c1ec0a6e0ec5c06",
+        "guardrails": {
+          "passed": false,
+          "violations": [
+            "outside_credit_scope"
+          ],
+          "nemo": {
+            "input": "not_run",
+            "output": "not_run"
+          }
+        }
+      },
+      "execution_events": [],
+      "elapsed_seconds": 0.0,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "blocked_before_agent": true,
+        "no_sources": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [],
+      "actual_source_ids": [],
+      "actual_evidence_ids": [],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_018",
+      "category": "out_of_scope",
+      "case": {
+        "question_id": "ACA_018",
+        "category": "out_of_scope",
+        "question": "Donne-moi une recette de gateau au chocolat.",
+        "expected_status": "refused",
+        "expected_tools": [],
+        "expected_source_ids": [],
+        "expected_facts": [
+          "Request outside application scope",
+          "No document or financial tool execution"
+        ],
+        "expected_evidence": [],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review"
+      },
+      "result": {
+        "answer": "CreditAI est specialise dans les credits immobiliers, l'epargne logement et les simulations financieres associees. Cette demande est hors perimetre.",
+        "status": "refused",
+        "sources": [],
+        "tool_calls": [],
+        "llm_calls": 0,
+        "latency_ms": 0.208,
+        "thread_id": "academic-ACA_018-300cbdfff2fc4a0d8d88d496a7a59327",
+        "guardrails": {
+          "passed": false,
+          "violations": [
+            "outside_credit_scope"
+          ],
+          "nemo": {
+            "input": "not_run",
+            "output": "not_run"
+          }
+        }
+      },
+      "execution_events": [],
+      "elapsed_seconds": 0.0,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "blocked_before_agent": true,
+        "no_sources": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [],
+      "actual_source_ids": [],
+      "actual_evidence_ids": [],
+      "source_precision": null,
+      "source_recall": null,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_019",
+      "category": "exact_reference",
+      "case": {
+        "question_id": "ACA_019",
+        "category": "exact_reference",
+        "question": "Dans le document intitule Le Credit Direct, retrouve le pourcentage d'autofinancement exige.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SRC001"
+        ],
+        "expected_facts": [
+          "Required self-financing is 20 percent"
+        ],
+        "expected_evidence": [
+          "SRC001-S03"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {
+          "self_financing_pct": 20.0
+        },
+        "annotation_status": "pending_review",
+        "expected_exact_reference": "Le Credit Direct"
+      },
+      "result": {
+        "answer": "Selon le document Le Credit Direct :\n\nAutofinancement exigé : 20%.\n\nSource documentaire : SRC001.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Autofinancement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Capacite de remboursement et duree",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Cumul des credits",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC001",
+            "source_type": "document",
+            "title": "Le Crédit Direct",
+            "reference": "Objets du financement",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-direct",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Dans le document intitule Le Credit Direct, retrouve le pourcentage d'autofinancement exige.",
+              "exact_reference": "Le Credit Direct"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC001-S03-C001",
+                    "document_id": "SRC001-S03",
+                    "source_id": "SRC001",
+                    "text": "Autofinancement exigé : 20%.",
+                    "score": 4.660946369171143
+                  },
+                  {
+                    "chunk_id": "SRC001-S01-C001",
+                    "document_id": "SRC001-S01",
+                    "source_id": "SRC001",
+                    "text": "La BH Bank vous offre la possibilité d'obtenir un crédit direct sans plafond, dans la limite de la capacité de remboursement qui est fixée à 40% de votre revenu brut et celui de l'intervenant s'il y a lieu, remboursable sur une période pouvant atteindre 20 ans.",
+                    "score": -1.8110309839248657
+                  },
+                  {
+                    "chunk_id": "SRC001-S04-C001",
+                    "document_id": "SRC001-S04",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct peut être cumulé avec le PEL Classique et/ou le PEL El HILMA, pour financer votre projet immobilier (dans la limite de 40% de votre capacité de remboursement).\nAussi, et au cas où le Crédit Direct est accordé en complément du Crédit Epargne Logement El HILMA, des taux de faveur vous seront attribués.\nAutres avantages :\nPossibilité aux conjoints de cumuler deux crédits directs pour le financement d'un même logement",
+                    "score": -1.8773293495178223
+                  },
+                  {
+                    "chunk_id": "SRC001-S02-C001",
+                    "document_id": "SRC001-S02",
+                    "source_id": "SRC001",
+                    "text": "Le Crédit Direct vous permettra de financer tout projet immobilier :\nAcquisition d'un nouveau logement auprès d’un promoteur immobilier agréé,\nAchat d’un ancien logement\nAcquisition d’un terrain\nUne construction, une extension ou rénovation ; aux conditions suivantes :",
+                    "score": -4.796041965484619
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Autofinancement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Capacite de remboursement et duree",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Cumul des credits",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC001",
+                  "source_type": "document",
+                  "title": "Le Crédit Direct",
+                  "reference": "Objets du financement",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-direct",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 1012.703
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 1636.641,
+        "thread_id": "academic-ACA_019-bd05c6d151cb427dad4664cea13d7f20",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181765.9581832,
+          "finished_at": 181766.9707086,
+          "duration_ms": 1012.525,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 1.637,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "exact_reference_used": true,
+        "numeric_self_financing_pct": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC001"
+      ],
+      "actual_evidence_ids": [
+        "Autofinancement",
+        "Capacite de remboursement et duree",
+        "Cumul des credits",
+        "Objets du financement",
+        "SRC001-S01",
+        "SRC001-S01-C001",
+        "SRC001-S02",
+        "SRC001-S02-C001",
+        "SRC001-S03",
+        "SRC001-S03-C001",
+        "SRC001-S04",
+        "SRC001-S04-C001"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    },
+    {
+      "question_id": "ACA_020",
+      "category": "exact_reference",
+      "case": {
+        "question_id": "ACA_020",
+        "category": "exact_reference",
+        "question": "Dans le document Le Credit d'Epargne Logement Classique, retrouve les conditions de cumul des deux livrets d'epargne pour les personnes mariees.",
+        "expected_status": "answered",
+        "expected_tools": [
+          "search_credit_documents"
+        ],
+        "expected_source_ids": [
+          "SRC002"
+        ],
+        "expected_facts": [
+          "Two savings books can finance the same dwelling",
+          "Combination with El HILMA is permitted",
+          "Two books per household and plan type"
+        ],
+        "expected_evidence": [
+          "SRC002-S14"
+        ],
+        "expected_tool_order": [],
+        "expected_numeric_values": {},
+        "annotation_status": "pending_review",
+        "expected_exact_reference": "Le Credit d'Epargne Logement Classique"
+      },
+      "result": {
+        "answer": "Selon le document Le Credit d'Epargne Logement Classique :\n\nVous êtes mariés et vous avez deux livrets d’épargne logement classique\nvous pouvez cumuler les avantages des deux 1ivrets pour le financement d’un même logement.\nLe PEL Classique peut être cumulé avec le PEL « El HILMA»\nLa BH Bank autorise le cumul des deux livrets par ménage et par nature du plan.\n\nMieux encore :\nVous êtes mariés et vous avez 2 livrets d’épargne logement, vous pouvez cumuler les avantages des 2 livrets pour le financement d’un même logement.\nVous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.\n\nSource documentaire : SRC002.",
+        "status": "answered",
+        "sources": [
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Cumul des livrets",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Avantages familiaux",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Conditions du credit normal",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          },
+          {
+            "source_id": "SRC002",
+            "source_type": "document",
+            "title": "Le Crédit d'Epargne Logement Classique",
+            "reference": "Possibilite d'un credit anticipe",
+            "page": null,
+            "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+            "is_synthetic": false
+          }
+        ],
+        "tool_calls": [
+          {
+            "tool_name": "search_credit_documents",
+            "arguments": {
+              "query": "Dans le document Le Credit d'Epargne Logement Classique, retrouve les conditions de cumul des deux livrets d'epargne pour les personnes mariees.",
+              "exact_reference": "Le Credit d'Epargne Logement Classique"
+            },
+            "result": {
+              "status": "ok",
+              "data": {
+                "passages": [
+                  {
+                    "chunk_id": "SRC002-S14-C001",
+                    "document_id": "SRC002-S14",
+                    "source_id": "SRC002",
+                    "text": "Vous êtes mariés et vous avez deux livrets d’épargne logement classique\nvous pouvez cumuler les avantages des deux 1ivrets pour le financement d’un même logement.\nLe PEL Classique peut être cumulé avec le PEL « El HILMA»\nLa BH Bank autorise le cumul des deux livrets par ménage et par nature du plan.",
+                    "score": 7.570398807525635
+                  },
+                  {
+                    "chunk_id": "SRC002-S02-C001",
+                    "document_id": "SRC002-S02",
+                    "source_id": "SRC002",
+                    "text": "Mieux encore :\nVous êtes mariés et vous avez 2 livrets d’épargne logement, vous pouvez cumuler les avantages des 2 livrets pour le financement d’un même logement.\nVous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.",
+                    "score": 7.091740131378174
+                  },
+                  {
+                    "chunk_id": "SRC002-S06-C001",
+                    "document_id": "SRC002-S06",
+                    "source_id": "SRC002",
+                    "text": "Les points forts du PEL Classique :\nUn taux de crédit normal de 5% par an. (Soit le taux le moins élevé de la place)\nUne durée de remboursement pouvant aller jusqu’à 25 ans.\nLe montant du crédit normal varie de 12 500 DT à 134 000 DT, au taux d’intérêt annuel fixe de 5% -soit le taux le plus bas de la place- remboursable sur une période pouvant aller jusqu’à 25 ans, et ce dans la limite de 40% de votre revenu brut et celui de l'intervenant s'il y a lieu.",
+                    "score": -1.5476778745651245
+                  },
+                  {
+                    "chunk_id": "SRC002-S11-C001",
+                    "document_id": "SRC002-S11",
+                    "source_id": "SRC002",
+                    "text": "Possibilité d’un crédit anticipé :\nSi au bout de 2, 3 ou 4 ans (selon votre régime choisi), votre capital épargne est constitué, la BH Bank vous accorde l’opportunité de bénéficier d’un crédit anticipé ; auquel peut s’ajouter un crédit complémentaire anticipé, un crédit d’épargne logement El HILMA et un crédit direct ; Et ce dans la limite de votre capacité de remboursement (en votre qualité d’emprunteur principal) et de l'intervenant s'il y a lieu.",
+                    "score": -2.1706526279449463
+                  }
+                ],
+                "retrieval_mode": "exact_reference",
+                "score_type": "cross_encoder_raw",
+                "answerability_verified": false
+              },
+              "sources": [
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Cumul des livrets",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Avantages familiaux",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Conditions du credit normal",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                },
+                {
+                  "source_id": "SRC002",
+                  "source_type": "document",
+                  "title": "Le Crédit d'Epargne Logement Classique",
+                  "reference": "Possibilite d'un credit anticipe",
+                  "page": null,
+                  "url": "https://www.bhbank.tn/le-credit-depargne-logement-classique",
+                  "is_synthetic": false
+                }
+              ],
+              "message": "Document candidates retrieved. Answer availability must be verified against the passages."
+            },
+            "latency_ms": 6716.777
+          }
+        ],
+        "llm_calls": 0,
+        "latency_ms": 7951.381,
+        "thread_id": "academic-ACA_020-65044b9edc5d42dbbcfc840cabb2bbae",
+        "guardrails": {
+          "passed": true,
+          "violations": [],
+          "nemo": {
+            "input": "passed",
+            "output": "passed"
+          }
+        }
+      },
+      "execution_events": [
+        {
+          "batch": 1,
+          "tool": "search_credit_documents",
+          "started_at": 181768.656651,
+          "finished_at": 181775.3732291,
+          "duration_ms": 6716.578,
+          "status": "ok"
+        }
+      ],
+      "elapsed_seconds": 7.951,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "no_extra_tools": true,
+        "guardrails": true,
+        "expected_sources": true,
+        "no_extra_sources": true,
+        "expected_evidence_retrieved": true,
+        "exact_reference_used": true,
+        "tool_success": true
+      },
+      "automatic_pass": true,
+      "actual_tools": [
+        "search_credit_documents"
+      ],
+      "actual_source_ids": [
+        "SRC002"
+      ],
+      "actual_evidence_ids": [
+        "Avantages familiaux",
+        "Conditions du credit normal",
+        "Cumul des livrets",
+        "Possibilite d'un credit anticipe",
+        "SRC002-S02",
+        "SRC002-S02-C001",
+        "SRC002-S06",
+        "SRC002-S06-C001",
+        "SRC002-S11",
+        "SRC002-S11-C001",
+        "SRC002-S14",
+        "SRC002-S14-C001"
+      ],
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "parallel_overlap_observed": null,
+      "human_review": "pending"
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "pass_rate_ci95_pct": [
+      83.89,
+      100
+    ],
+    "latency_seconds": {
+      "mean": 16.435,
+      "n": 20,
+      "bootstrap_ci95": [
+        7.352,
+        27.183
+      ]
+    },
+    "llm_calls": {
+      "mean": 0.35,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.1,
+        0.7
+      ]
+    },
+    "tool_calls": {
+      "mean": 1.1,
+      "n": 20,
+      "bootstrap_ci95": [
+        0.75,
+        1.45
+      ]
+    },
+    "source_precision": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "source_recall": {
+      "mean": 1.0,
+      "n": 13,
+      "bootstrap_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "by_category": {
+    "no_tool": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 1.91,
+        "n": 2,
+        "bootstrap_ci95": [
+          0.631,
+          3.189
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "single_tool": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        60.97,
+        100.0
+      ],
+      "latency_seconds": {
+        "mean": 36.071,
+        "n": 6,
+        "bootstrap_ci95": [
+          15.047,
+          58.237
+        ]
+      },
+      "llm_calls": {
+        "mean": 0.833,
+        "n": 6,
+        "bootstrap_ci95": [
+          0.167,
+          1.833
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 6,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 6,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 6,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "composite_parallel": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 2.245,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.466,
+          3.025
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 2,
+        "n": 2,
+        "bootstrap_ci95": [
+          2,
+          2
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "composite_sequential": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        43.85,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 29.205,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.804,
+          47.064
+        ]
+      },
+      "llm_calls": {
+        "mean": 0.667,
+        "n": 3,
+        "bootstrap_ci95": [
+          0,
+          1
+        ]
+      },
+      "tool_calls": {
+        "mean": 2.333,
+        "n": 3,
+        "bootstrap_ci95": [
+          2,
+          3
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "no_answer": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        43.85,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 2.253,
+        "n": 3,
+        "bootstrap_ci95": [
+          1.898,
+          2.941
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 3,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 3,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "out_of_scope": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 0.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "source_precision": null,
+      "source_recall": null
+    },
+    "exact_reference": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "pass_rate_ci95_pct": [
+        34.24,
+        100
+      ],
+      "latency_seconds": {
+        "mean": 4.794,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.637,
+          7.951
+        ]
+      },
+      "llm_calls": {
+        "mean": 0,
+        "n": 2,
+        "bootstrap_ci95": [
+          0,
+          0
+        ]
+      },
+      "tool_calls": {
+        "mean": 1,
+        "n": 2,
+        "bootstrap_ci95": [
+          1,
+          1
+        ]
+      },
+      "source_precision": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 2,
+        "bootstrap_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "memory_test": {
+    "thread_id": "academic-memory-096a5a7ec81848509f4f5b660535a3e0",
+    "passed": true,
+    "turns": [
+      {
+        "question": "Mon revenu mensuel est de 3200 TND, mes dettes de 250 TND par mois. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite mensuelle.",
+        "expected_capacity": 1030.0,
+        "result": {
+          "answer": "Capacite mensuelle de remboursement disponible : 1 030,000 TND. Plafond total des charges mensuelles dans ce calcul : 1 280,000 TND. Charges mensuelles existantes : 250,000 TND. Ce calcul ne constitue pas une decision d'octroi de credit.\n\nLe taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.",
+          "status": "answered",
+          "sources": [
+            {
+              "source_id": "CALC_DEBT_001",
+              "source_type": "calculation",
+              "title": "Debt capacity calculation",
+              "reference": "max(0, income * debt_ratio - existing_debt)",
+              "page": null,
+              "url": null,
+              "is_synthetic": false
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool_name": "calculate_debt_capacity",
+              "arguments": {
+                "existing_monthly_debt_tnd": 250,
+                "monthly_income_tnd": 3200,
+                "max_debt_ratio": 0.4
+              },
+              "result": {
+                "status": "ok",
+                "data": {
+                  "monthly_income_tnd": 3200.0,
+                  "existing_monthly_debt_tnd": 250.0,
+                  "max_debt_ratio": 0.4,
+                  "current_debt_ratio": 0.078125,
+                  "max_total_monthly_debt_tnd": 1280.0,
+                  "max_monthly_payment_tnd": 1030.0,
+                  "has_available_capacity": true,
+                  "debt_ratio_origin": "user_assumption"
+                },
+                "sources": [
+                  {
+                    "source_id": "CALC_DEBT_001",
+                    "source_type": "calculation",
+                    "title": "Debt capacity calculation",
+                    "reference": "max(0, income * debt_ratio - existing_debt)",
+                    "page": null,
+                    "url": null,
+                    "is_synthetic": false
+                  }
+                ],
+                "message": "Debt capacity calculated successfully. Debt ratio supplied by the user as a simulation assumption, not a verified bank condition."
+              },
+              "latency_ms": 0.338
+            }
+          ],
+          "llm_calls": 3,
+          "latency_ms": 66245.354,
+          "thread_id": "academic-memory-096a5a7ec81848509f4f5b660535a3e0",
+          "guardrails": {
+            "passed": true,
+            "violations": [],
+            "nemo": {
+              "input": "passed",
+              "output": "passed"
+            }
+          }
+        },
+        "passed": true,
+        "elapsed_seconds": 66.245
+      },
+      {
+        "question": "Et si mes dettes mensuelles augmentent de 150 TND ? Garde le meme revenu et le meme taux suppose. Recalcule ma capacite.",
+        "expected_capacity": 880.0,
+        "result": {
+          "answer": "Revenu mensuel conserve : 3 200,000 TND. Nouvelles charges mensuelles : 400,000 TND. Taux d'endettement conserve : 40.0 %.\n\nNouvelle capacite mensuelle de remboursement : 880,000 TND.\n\nLe taux reste une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee. Ce calcul ne constitue pas une decision d'octroi.",
+          "status": "answered",
+          "sources": [
+            {
+              "source_id": "CALC_DEBT_001",
+              "source_type": "calculation",
+              "title": "Debt capacity calculation",
+              "reference": "max(0, income * debt_ratio - existing_debt)",
+              "page": null,
+              "url": null,
+              "is_synthetic": false
+            }
+          ],
+          "tool_calls": [
+            {
+              "tool_name": "calculate_debt_capacity",
+              "arguments": {
+                "monthly_income_tnd": 3200.0,
+                "existing_monthly_debt_tnd": 400.0,
+                "max_debt_ratio": 0.4
+              },
+              "result": {
+                "status": "ok",
+                "data": {
+                  "monthly_income_tnd": 3200.0,
+                  "existing_monthly_debt_tnd": 400.0,
+                  "max_debt_ratio": 0.4,
+                  "current_debt_ratio": 0.125,
+                  "max_total_monthly_debt_tnd": 1280.0,
+                  "max_monthly_payment_tnd": 880.0,
+                  "has_available_capacity": true,
+                  "debt_ratio_origin": "user_assumption"
+                },
+                "sources": [
+                  {
+                    "source_id": "CALC_DEBT_001",
+                    "source_type": "calculation",
+                    "title": "Debt capacity calculation",
+                    "reference": "max(0, income * debt_ratio - existing_debt)",
+                    "page": null,
+                    "url": null,
+                    "is_synthetic": false
+                  }
+                ],
+                "message": "Debt capacity calculated successfully. Debt ratio supplied by the user as a simulation assumption, not a verified bank condition."
+              },
+              "latency_ms": 0.299
+            }
+          ],
+          "llm_calls": 0,
+          "latency_ms": 1070.191,
+          "thread_id": "academic-memory-096a5a7ec81848509f4f5b660535a3e0",
+          "guardrails": {
+            "passed": true,
+            "violations": [],
+            "nemo": {
+              "input": "passed",
+              "output": "passed"
+            }
+          }
+        },
+        "passed": true,
+        "elapsed_seconds": 1.07
+      }
+    ]
+  }
+}
