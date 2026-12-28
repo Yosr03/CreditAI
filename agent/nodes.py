@@ -802,6 +802,14 @@ def make_tools_node(settings, executor=execute_tool):
             "",
         )
 
+        # The planner can offer a conditional illustration for an underspecified
+        # request. Authorize only its exact deterministic next call; never treat
+        # generated assumptions as actual conversation facts or user assumptions.
+        from agent.compliance_policy import conditional_execution_context
+        scenario = conditional_execution_context(state, previous, calls)
+        if scenario is not None:
+            question = scenario
+
         current_names = {call["name"] for call in calls}
 
         capacity_workflow = (

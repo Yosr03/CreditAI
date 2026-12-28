@@ -118,7 +118,7 @@ def test_official_year_conversion_and_abstention():
     assert len(r["tool_calls"]) == 1
 
 
-@pytest.mark.parametrize("question", [MISSING, INVALID, INVALID.replace("-50000", "0")])
+@pytest.mark.parametrize("question", [INVALID, INVALID.replace("-50000", "0")])
 def test_invalid_or_incomplete_parameters_do_not_call_tools(question):
     r = execute(question)
     assert r["status"] == "needs_clarification"

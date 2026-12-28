@@ -31,8 +31,11 @@ DOCUMENTED_GRID = re.compile(
     r"la grille de taux synthetiques(?: pedagogiques)?"
 )
 BARE_MAX = re.compile(
-    rf"je gagne (?P<income>{AMOUNT}) (?:dt|tnd)(?: par mois)?\s*[:,]\s*"
-    r"combien puis-je emprunter au maximum sur \d+ (?:ans?|mois)"
+    rf"(?:je gagne|mon (?:revenu|salaire)(?: mensuel)? est de) "
+    rf"(?P<income>{AMOUNT}) (?:dt|tnd)(?: par mois)?\s*[:,.]\s*"
+    r"(?:combien (?:puis-je|est-ce que je peux|je peux) emprunter au maximum"
+    r"|quel est le montant maximal (?:empruntable|que je peux emprunter)) "
+    r"sur (?P<duration>\d+) (?P<unit>ans?|mois)"
 )
 NEGATIVE_SIM = re.compile(
     rf"(?:simul(?:e|er|ez) (?:un )?|"
@@ -256,6 +259,53 @@ def _documented_grid(question, match, traces):
         "answered", "documentary_grid_verified")
 
 
+def conditional_scenario(state):
+    """A hypothetical illustration, never a statement about a user's finances.
+
+    Only a standalone, underspecified maximum request with an explicit amount
+    and horizon qualifies. Do not replace explicit inputs or prior context.
+    """
+    humans = [m for m in state.get("messages", []) if isinstance(m, HumanMessage)]
+    if len(humans) != 1 or not isinstance(humans[0].content, str):
+        return None
+    text = " ".join(normalize_question(humans[0].content).split()).rstrip(" .?!")
+    bare = BARE_MAX.fullmatch(text)
+    if not bare:
+        return None
+    income = parsed_number(bare["income"])
+    duration = _months(bare)
+    if income is None or income <= 0 or duration <= 0:
+        return None
+    # This internal description authorizes only the transparent conditional
+    # scenario. It is not inserted into the user's conversation history.
+    scenario = (
+        f"Pour le Credit Direct, mon revenu mensuel brut est de {income:f} TND "
+        "et mes dettes mensuelles sont de 0 TND. Retrouve la regle "
+        "documentaire d'endettement puis calcule le montant maximal "
+        f"empruntable sur {duration} mois avec la grille de taux synthetiques pedagogiques."
+    )
+    return scenario
+
+
+def conditional_execution_context(state, traces, calls):
+    """Use scenario-specific authorization only for a verified deterministic call."""
+    if state.get("llm_calls", 0) != 0 or len(calls) != 1:
+        return None
+    scenario = conditional_scenario(state)
+    if scenario is None:
+        return None
+    planned = try_compliance_plan(state, traces)
+    if planned is None or planned.get("status") or not planned.get("messages"):
+        return None
+    expected = planned["messages"][0].tool_calls
+    if len(expected) != 1:
+        return None
+    if (calls[0].get("name") != expected[0].get("name")
+            or calls[0].get("args") != expected[0].get("args")):
+        return None
+    return scenario
+
+
 def try_compliance_plan(state, traces):
     humans = [m for m in state.get("messages", []) if isinstance(m, HumanMessage)]
     if len(humans) != 1 or not isinstance(humans[0].content, str):
@@ -269,15 +319,30 @@ def try_compliance_plan(state, traces):
         )
         if match:
             return _documented_grid(question, match, traces)
-        if not traces and BARE_MAX.fullmatch(text):
-            return complete(
-                "Pour calculer un montant maximal, precisez le produit souhaite, "
-                "si votre revenu mensuel est brut ou net, ainsi que vos charges "
-                "mensuelles existantes (meme si elles sont nulles). "
-                "Il faudra ensuite verifier la regle documentaire et le taux applicable. "
-                "Souhaitez-vous une simulation avec la grille synthetique non officielle ? "
-                "Le montant maximal et la mensualite pourront alors etre calcules.",
-                "needs_clarification", "compliance_missing_parameters")
+        if BARE_MAX.fullmatch(text):
+            scenario = conditional_scenario(state)
+            if scenario is None:
+                return complete("Veuillez preciser un revenu et une duree strictement positifs.",
+                                "needs_clarification", "compliance_invalid_income")
+            match = DOCUMENTED_GRID.fullmatch(normalize_question(scenario).rstrip("."))
+            if match is None:
+                return _unverified()
+            result = _documented_grid(scenario, match, traces)
+            if result and result.get("status") == "answered":
+                # Scenario assumptions are explicitly attributed to the illustration,
+                # not the user. Keep the documentary/synthetic trace evidence.
+                prefix = (
+                    "Simulation conditionnelle, et non une evaluation de votre eligibilite. "
+                    f"Hypotheses illustratives a confirmer : Credit Direct, "
+                    f"revenu mensuel brut de {format_tnd(parsed_number(match['income']))}, "
+                    "aucune dette mensuelle (0 TND), taux de la grille synthetique non officielle.\n\n"
+                )
+                return complete(
+                    prefix + result["answer"] +
+                    "\n\nPour une estimation personnelle, confirmez le revenu brut mensuel, "
+                    "vos charges existantes et le produit souhaite.",
+                    "answered", "conditional_documentary_grid_verified")
+            return result
         match = NEGATIVE_SIM.fullmatch(text.replace("\u2212", "-"))
         if not traces and match and parsed_number(match["amount"]) <= 0:
             return complete("Le montant du credit doit etre strictement positif. Veuillez saisir un montant valide.",
