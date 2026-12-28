@@ -1,8 +1,6 @@
 # CreditAI
 
 
-## Validation de la version finale améliorée
-
 | Indicateur | Résultat |
 |---|---:|
 | Tests de régression | 742/742 |
