@@ -354,6 +354,12 @@ def make_llm_node(model, settings, *, fast_conversation=False):
                 if planned is not None:
                     return planned
 
+            if fast_conversation:
+                from agent.synthetic_direct_policy import try_synthetic_direct_plan
+                synthetic_plan = try_synthetic_direct_plan(state, traces)
+                if synthetic_plan is not None:
+                    return synthetic_plan
+
             reference = documentary_duration_reference(question)
 
             if reference is not None:
