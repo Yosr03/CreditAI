@@ -92,6 +92,10 @@ def documentary_route(question):
     # agent until their separate orchestration policy.
     if calculation or "grille synthetique" in text:
         return None
+    if re.search(r"\btaux\b", text) and re.search(
+        r"\bet\s+(?:quelles? sont les |les |indique les |donne les )?garanties\b", text
+    ):
+        return None
 
     if re.search(r"\b(?:compare\w*|combiner)\b", text):
         return None

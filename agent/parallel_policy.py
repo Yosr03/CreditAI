@@ -27,6 +27,14 @@ RATE_REQUEST = re.compile(
     r"le taux de la grille synthetique(?: pedagogique)?"
 )
 
+# A rate without an explicit synthetic label must never be presented as official.
+GENERAL_RATE_REQUEST = re.compile(
+    rf"quel est le taux(?: nominal)?(?P<official> officiel)? du credit direct "
+    rf"pour (?P<amount>{AMOUNT}) (?:dt|tnd) sur "
+    r"(?P<duration>\d+) (?P<unit>ans?|mois)"
+)
+
+
 SIMULATION_REQUEST = re.compile(
     rf"(?:calcule|calculez|calculer) la mensualite "
     rf"d'un (?:pret|credit) de (?P<amount>{AMOUNT}) tnd "
@@ -36,7 +44,7 @@ SIMULATION_REQUEST = re.compile(
 )
 
 GUARANTEE_REQUEST = re.compile(
-    r"(?:les )?garanties(?: exigees| prevues)?"
+    r"(?:(?:quelles sont|indique|donne|precise) )?(?:les )?garanties(?: exigees| prevues)?"
     r"(?: par le document bancaire| du credit direct)?"
 )
 
@@ -54,7 +62,7 @@ def parse_parallel(question):
     text = text.rstrip(".?").strip()
 
     parts = re.split(
-        r",?\s+et\s+(?=(?:les garanties|indique|donne|precise|retrouve))",
+        r",?\s+et\s+(?=(?:les garanties|quelles sont les garanties|indique|donne|precise|retrouve))",
         text,
     )
 
@@ -64,6 +72,11 @@ def parse_parallel(question):
     financial, documentary = parts
 
     rate_match = RATE_REQUEST.fullmatch(financial)
+    general_rate = GENERAL_RATE_REQUEST.fullmatch(financial)
+    rate_kind = "synthetic" if rate_match else (
+        "official" if general_rate and general_rate["official"] else "unspecified"
+    )
+    rate_match = rate_match or general_rate
     simulation_match = SIMULATION_REQUEST.fullmatch(financial)
 
     if rate_match and GUARANTEE_REQUEST.fullmatch(documentary):
@@ -92,6 +105,8 @@ def parse_parallel(question):
 
     amount = parsed_number(values["amount"])
     duration = int(values["duration"])
+    if (values.get("unit") or "").startswith("an"):
+        duration *= 12
 
     if amount is None or amount <= 0 or duration <= 0:
         return None
@@ -121,6 +136,7 @@ def parse_parallel(question):
 
     return {
         "kind": kind,
+        "rate_kind": rate_kind,
         "values": values,
         "amount": amount,
         "duration": duration,
@@ -300,11 +316,23 @@ def try_parallel_finalization(state, traces):
             if rate < 0:
                 return incomplete()
 
-            answer = (
-                "1. Taux de la grille synthetique pedagogique : "
-                f"{rate} %. Ce taux n'est pas un taux bancaire "
-                "officiel."
-            )
+            if plan["rate_kind"] == "official":
+                answer = (
+                    "1. Le taux bancaire officiel actuel ne peut pas etre "
+                    "confirme par les sources disponibles. La grille est "
+                    "synthetique et ne permet pas d'etablir un taux officiel."
+                )
+            else:
+                answer = (
+                    "1. Taux de la grille synthetique pedagogique : "
+                    f"{rate} %. Ce taux n'est pas un taux bancaire officiel."
+                )
+                if plan["rate_kind"] == "unspecified":
+                    answer = (
+                        "1. Le taux bancaire officiel actuel n'est pas confirme. "
+                        "A titre indicatif uniquement, taux de la grille synthetique "
+                        f"pedagogique : {rate} %. Ce taux n'est pas officiel."
+                    )
 
         else:
             if not simulation_matches(finance, plan["values"]):
@@ -337,7 +365,7 @@ def try_parallel_finalization(state, traces):
 
         return complete(
             answer,
-            "answered",
+            "abstained" if plan["kind"] == "rate" and plan["rate_kind"] == "official" else "answered",
             "grounded_parallel_response",
         )
 

@@ -31,7 +31,7 @@ DOCUMENTED_GRID = re.compile(
     r"la grille de taux synthetiques(?: pedagogiques)?"
 )
 BARE_MAX = re.compile(
-    rf"je gagne (?P<income>{AMOUNT}) (?:dt|tnd) par mois\s*[:,]\s*"
+    rf"je gagne (?P<income>{AMOUNT}) (?:dt|tnd)(?: par mois)?\s*[:,]\s*"
     r"combien puis-je emprunter au maximum sur \d+ (?:ans?|mois)"
 )
 NEGATIVE_SIM = re.compile(
@@ -274,7 +274,9 @@ def try_compliance_plan(state, traces):
                 "Pour calculer un montant maximal, precisez le produit souhaite, "
                 "si votre revenu mensuel est brut ou net, ainsi que vos charges "
                 "mensuelles existantes (meme si elles sont nulles). "
-                "Il faudra ensuite verifier la regle documentaire et le taux applicable.",
+                "Il faudra ensuite verifier la regle documentaire et le taux applicable. "
+                "Souhaitez-vous une simulation avec la grille synthetique non officielle ? "
+                "Le montant maximal et la mensualite pourront alors etre calcules.",
                 "needs_clarification", "compliance_missing_parameters")
         match = NEGATIVE_SIM.fullmatch(text.replace("\u2212", "-"))
         if not traces and match and parsed_number(match["amount"]) <= 0:
