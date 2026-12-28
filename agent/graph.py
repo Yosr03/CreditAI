@@ -13,6 +13,8 @@ from agent.nodes import (
 )
 
 from agent.finalizer import make_hybrid_finalize_node
+from agent.fast_financial import try_fast_financial
+from agent.documentary_grounding import try_documentary_finalization
 from tools.registry import execute_tool
 
 
@@ -33,12 +35,60 @@ def build_graph(
 
     builder.add_node(
         "llm",
-        make_llm_node(model, settings),
+        make_llm_node(
+            model,
+            settings,
+            fast_conversation=not legacy_finalizer,
+        ),
     )
+
+    execute_tools = make_tools_node(settings, executor)
+
+    def tools_with_fast_finalization(state):
+        updates = execute_tools(state)
+
+        if legacy_finalizer:
+            return updates
+
+        if updates.get("status") in FINAL_STATUSES:
+            return updates
+
+        traces = updates.get("tool_calls", [])
+
+        from agent.sequential_policy import try_sequential_finalization
+        completed = try_sequential_finalization(state, traces)
+        if completed is None:
+            from agent.parallel_policy import try_parallel_finalization
+            completed = try_parallel_finalization(state, traces)
+        if completed is None:
+            from agent.memory_policy import try_memory_finalization
+            completed = try_memory_finalization(state, traces)
+        if completed is None:
+            from agent.savings_policy import try_savings_finalization
+            completed = try_savings_finalization(state, traces)
+        if completed is None:
+            from agent.direct_assumption_policy import try_direct_assumption_finalization
+            completed = try_direct_assumption_finalization(state, traces)
+        if completed is None:
+            completed = try_documentary_finalization(state, traces)
+        if completed is None:
+            completed = try_fast_financial(state, traces)
+
+        if completed is None:
+            return updates
+
+        return {
+            **updates,
+            **completed,
+            "messages": (
+                updates.get("messages", [])
+                + completed.get("messages", [])
+            ),
+        }
 
     builder.add_node(
         "tools",
-        make_tools_node(settings, executor),
+        tools_with_fast_finalization,
     )
 
     final_node = (

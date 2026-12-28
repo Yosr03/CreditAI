@@ -1,4 +1,5 @@
 from agent.assumptions import normalize_question
+from agent.documentary_policy import is_pure_documentary_request
 from agent.rate_policy import number
 from agent.workflow import is_maximum_credit_request
 
@@ -19,6 +20,9 @@ def format_tnd(value):
 
 
 def identify_financial_intent(question):
+
+    if is_pure_documentary_request(question):
+        return None
 
     text = normalize_question(question)
 

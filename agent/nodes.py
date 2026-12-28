@@ -1,4 +1,3 @@
-
 import json
 import time
 
@@ -25,6 +24,7 @@ from agent.e2e_policy import (
 )
 from agent.rate_policy import explicit_annual_rates
 from agent.assumptions import normalize_question
+from agent.documentary_policy import documentary_route
 from agent.grid_optimizer import (
     optimize_credit_grid,
     user_payment_matches,
@@ -196,7 +196,56 @@ def extract_documentary_duration(reference, traces):
     return next(iter(values.values()))
 
 
-def make_llm_node(model, settings):
+
+def simple_conversation_answer(question):
+    import re
+
+    text = normalize_question(question)
+    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+    greeting = r"(?:bonjour|bonsoir|salut|hello|hi)"
+    closing = r"(?:bonne journee|bonne soiree|au revoir|a bientot)"
+
+    introduction = (
+        "Bonjour ! Je suis CreditAI, votre conseiller "
+        "pour le credit immobilier et l'epargne logement. "
+        "Je peux rechercher les conditions documentaires, calculer "
+        "votre capacite de remboursement et simuler un financement. "
+        "Les simulations restent indicatives."
+    )
+
+    if re.fullmatch(greeting, text):
+        return introduction
+
+    if re.fullmatch(
+        r"(?:merci(?: beaucoup)?"
+        r"(?: pour (?:votre|ton) aide)?"
+        r"(?: " + closing + r")?|"
+        + closing + r")",
+        text,
+    ):
+        return (
+            "Avec plaisir ! N'hesitez pas a revenir pour vos "
+            "questions sur le credit immobilier."
+        )
+
+    capability = (
+        r"(?:" + greeting + r" )?"
+        r"(?:"
+        r"que (?:pouvez vous|peux tu) faire"
+        r"|comment (?:pouvez vous|peux tu) m aider"
+        r"(?: (?:dans|pour) mon projet immobilier)?"
+        r"|quelles sont vos (?:fonctionnalites|capacites)"
+        r")"
+    )
+
+    if re.fullmatch(capability, text):
+        return introduction
+
+    return None
+
+
+def make_llm_node(model, settings, *, fast_conversation=False):
 
     def llm_node(state):
 
@@ -263,6 +312,42 @@ def make_llm_node(model, settings):
                 ),
                 "",
             )
+
+            if (
+                fast_conversation
+                and count == 0
+                and not traces
+                and state.get("messages")
+                and isinstance(state["messages"][-1], HumanMessage)
+            ):
+                reply = simple_conversation_answer(question)
+
+                if reply is not None:
+                    return {
+                        "messages": [AIMessage(content=reply)],
+                        "answer": reply,
+                        "status": "answered",
+                        "stop_reason": "simple_conversation",
+                        "llm_calls": count,
+                    }
+
+            if fast_conversation and count == 0:
+                from agent.sequential_policy import try_sequential_plan
+                planned = try_sequential_plan(state, traces)
+                if planned is None:
+                    from agent.parallel_policy import try_parallel_plan
+                    planned = try_parallel_plan(state, traces)
+                if planned is None:
+                    from agent.memory_policy import try_memory_plan
+                    planned = try_memory_plan(state, traces)
+                if planned is None:
+                    from agent.savings_policy import try_savings_plan
+                    planned = try_savings_plan(state, traces)
+                if planned is None:
+                    from agent.direct_assumption_policy import try_direct_assumption_plan
+                    planned = try_direct_assumption_plan(state, traces)
+                if planned is not None:
+                    return planned
 
             reference = documentary_duration_reference(question)
 
@@ -337,6 +422,81 @@ def make_llm_node(model, settings):
                         "status": "answered",
                         "stop_reason": "documentary_duration_grounded",
                     }
+
+
+            route = documentary_route(question)
+
+            if route is not None:
+                route_kind, route_reference = route
+
+                if (
+                    count == 0
+                    and not traces
+                    and state.get("messages")
+                    and isinstance(
+                        state["messages"][-1],
+                        HumanMessage,
+                    )
+                ):
+                    from uuid import uuid4
+
+                    return {
+                        "messages": [
+                            AIMessage(
+                                content="",
+                                tool_calls=[
+                                    {
+                                        "name": "search_credit_documents",
+                                        "args": {
+                                            "query": question,
+                                            "exact_reference": route_reference,
+                                        },
+                                        "id": uuid4().hex,
+                                        "type": "tool_call",
+                                    }
+                                ],
+                            )
+                        ],
+                        "llm_calls": count,
+                    }
+
+                documentary_traces = [
+                    trace
+                    for trace in traces
+                    if trace.get("tool_name")
+                    == "search_credit_documents"
+                ]
+
+                if documentary_traces:
+                    if route_kind == "documentary":
+                        prompt += (
+                            "\nDOCUMENTARY WORKFLOW:\n"
+                            "The user requests information from bank "
+                            "documents, not a personal calculation.\n"
+                            "Use only the retrieved documentary evidence.\n"
+                            "Do not request income, amount, interest rate "
+                            "or duration unless genuinely indispensable.\n"
+                            "Do not transform the question into a simulation.\n"
+                            "Cite actual source IDs.\n"
+                            "If the requested fact is not supported, say "
+                            "that the consulted documents do not establish "
+                            "it. Do not invent a value or a bank guarantee.\n"
+                            "Do not repeat an identical document lookup."
+                        )
+
+                    elif route_kind == "debt_prerequisite":
+                        prompt += (
+                            "\nDOCUMENTARY DEBT WORKFLOW:\n"
+                            "The user explicitly requested the documented "
+                            "debt rule before calculating capacity.\n"
+                            "Use the ratio only when supported by the "
+                            "retrieved document for the requested product.\n"
+                            "If gross income, existing debt and the rule "
+                            "are established, call calculate_debt_capacity "
+                            "using those values and the documented ratio.\n"
+                            "Do not substitute an unsupported assumption.\n"
+                            "If evidence is absent, explain the limitation."
+                        )
 
             payment = get_available_payment(traces)
 
@@ -673,6 +833,12 @@ def make_tools_node(settings, executor=execute_tool):
                     question,
                     call["args"].get("max_debt_ratio"),
                 )
+
+                if not user_assumption:
+                    from agent.memory_policy import contextual_debt_authorized
+                    user_assumption = contextual_debt_authorized(
+                        state, call['args']
+                    )
 
                 if not user_assumption:
 
