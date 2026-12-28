@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { Calculator, Wallet } from 'lucide-react';
 import Finance from './Finance';
+import Answer from './Answer';
 import { useEffect, useState } from 'react';
 
 import {
@@ -13,7 +14,8 @@ import {
   Workflow,
   Plus,
   Send,
-  Sparkles,
+  LayoutDashboard,
+  ArrowRight,
   ShieldCheck,
   Clock3,
   Database,
@@ -24,6 +26,58 @@ import {
 } from 'lucide-react';
 
 import { getHealth, sendQuestion } from './api';
+
+const PAGES = [
+  { id: 'home', label: 'Accueil', icon: LayoutDashboard, description: 'Retrouvez les services disponibles pour votre projet.' },
+  { id: 'assistant', label: 'Conseiller immobilier', icon: MessagesSquare, description: 'Posez vos questions sur le financement immobilier.' },
+  { id: 'simulation', label: 'Simulation de crédit', icon: Calculator, description: 'Estimez les mensualités et le coût de votre financement.' },
+  { id: 'capacity', label: 'Capacité de remboursement', icon: Wallet, description: 'Évaluez votre budget mensuel disponible.' },
+  { id: 'catalog', label: 'Catalogue bancaire', icon: CatalogIcon, description: 'Explorez les crédits et les plans d’épargne logement.' },
+  { id: 'documents', label: 'Recherche documentaire', icon: DocumentsIcon, description: 'Consultez les passages et les sources du corpus bancaire.' },
+  { id: 'observability', label: 'Diagnostic technique', icon: Workflow, description: 'Consultez les traces, les sources et les contrôles du pipeline.' },
+];
+
+function Home({ navigate }) {
+  return (
+    <section className="workspace dashboard">
+      <div className="dashboard-hero">
+        <div>
+          <h1>Préparez votre projet immobilier</h1>
+          <p>Estimez votre budget, simulez votre crédit et consultez les conditions documentaires du financement.</p>
+          <div className="hero-actions">
+            <button className="hero-primary" onClick={() => navigate('simulation')}>
+              Simuler un crédit <ArrowRight size={18} />
+            </button>
+            <button className="hero-secondary" onClick={() => navigate('assistant')}>
+              Poser une question
+            </button>
+          </div>
+        </div>
+
+      </div>
+      <h2 className="dashboard-section-title">Services de financement</h2>
+      <div className="service-grid">
+        {PAGES.filter(item => !['home', 'observability'].includes(item.id)).map(item => {
+          const Icon = item.icon;
+          return (
+            <button className="service-card" key={item.id} onClick={() => navigate(item.id)}>
+              <span className="service-icon"><Icon size={24} strokeWidth={1.8} /></span>
+              <span className="service-content">
+                <strong>{item.label}</strong>
+                <span>{item.description}</span>
+              </span>
+              <ChevronRight size={18} className="service-arrow" />
+            </button>
+          );
+        })}
+      </div>
+      <div className="dashboard-footer">
+        <ShieldCheck size={20} />
+        <p>CreditAI est un service indépendant de BH Bank. Les simulations sont indicatives et ne constituent pas une offre bancaire.</p>
+      </div>
+    </section>
+  );
+}
 
 const STATUS_LABELS = {
   answered: 'Réponse fournie',
@@ -64,7 +118,7 @@ function Sources({ sources = [] }) {
         </small>
 
         {source.is_synthetic && (
-          <span className="tag warning">Synthétique</span>
+          <span className="tag warning">Simulation non officielle</span>
         )}
 
         {typeof source.url === 'string' &&
@@ -83,7 +137,7 @@ function Sources({ sources = [] }) {
 }
 
 function App() {
-  const [page, setPage] = useState('assistant');
+  const [page, setPage] = useState('home');
   const [threadId, setThreadId] = useState(
     () => crypto.randomUUID()
   );
@@ -91,6 +145,8 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState('');
   const [busy, setBusy] = useState(false);
+  const [startedAt, setStartedAt] = useState(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [health, setHealth] = useState(null);
   const [error, setError] = useState('');
 
@@ -99,12 +155,21 @@ function App() {
   );
 
   const lastResult = results.at(-1)?.result;
+  const currentPage = PAGES.find(item => item.id === page) || PAGES[0];
 
   useEffect(() => {
     getHealth()
       .then(setHealth)
       .catch(() => setHealth(null));
   }, []);
+
+  useEffect(() => {
+    if (startedAt === null) return;
+    const tick = () => setElapsedSeconds(Math.floor((Date.now() - startedAt) / 1000));
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [startedAt]);
 
   function resetConversation() {
     if (busy) return;
@@ -123,6 +188,8 @@ function App() {
 
     setQuestion('');
     setError('');
+    setElapsedSeconds(0);
+    setStartedAt(Date.now());
     setBusy(true);
     setPage('assistant');
 
@@ -154,6 +221,7 @@ function App() {
       );
     } finally {
       setBusy(false);
+      setStartedAt(null);
     }
   }
 
@@ -167,7 +235,6 @@ function App() {
 
           <div>
             <strong>CreditAI</strong>
-            <small>Assistant immobilier</small>
           </div>
         </div>
 
@@ -179,104 +246,58 @@ function App() {
           <Plus size={18} /> Nouvelle conversation
         </button>
 
-        <nav>
-          <button
-            className={page === 'assistant' ? 'nav active' : 'nav'}
-            onClick={() => setPage('assistant')}
-          >
-            <MessagesSquare size={19} />
-            Assistant IA
-          </button>
-
-          <button
+        <nav className="main-nav" aria-label="Navigation principale">
+          {PAGES.filter(item => item.id !== 'observability').map(item => {
+            const Icon = item.icon;
+            return (
+              <button key={item.id} type="button"
+                className={page === item.id ? 'nav active' : 'nav'}
+                aria-current={page === item.id ? 'page' : undefined}
+                onClick={() => setPage(item.id)}>
+                <Icon size={19} strokeWidth={1.8} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+          <div className="nav-divider" />
+          <button type="button"
             className={page === 'observability' ? 'nav active' : 'nav'}
-            onClick={() => setPage('observability')}
-          >
-            <Workflow size={19} />
-            Observabilité NLP
+            aria-current={page === 'observability' ? 'page' : undefined}
+            onClick={() => setPage('observability')}>
+            <Workflow size={19} strokeWidth={1.8} />
+            <span>Diagnostic technique</span>
           </button>
-          <button
-            className={page === 'simulation' ? 'nav active' : 'nav'}
-            onClick={() => setPage('simulation')}
-          >
-            <Calculator size={19} />
-            Simulateur de crédit
-          </button>
-
-          <button
-            className={page === 'capacity' ? 'nav active' : 'nav'}
-            onClick={() => setPage('capacity')}
-          >
-            <Wallet size={19} />
-            Capacité de remboursement
-          </button>
-        <button
-            type="button"
-            className={`bank-nav-button ${page === 'catalog' ? 'active' : ''}`}
-            onClick={() => setPage('catalog')}
-          >
-            <CatalogIcon size={20} />
-            Catalogue bancaire
-          </button>
-
-          <button
-            type="button"
-            className={`bank-nav-button ${page === 'documents' ? 'active' : ''}`}
-            onClick={() => setPage('documents')}
-          >
-            <DocumentsIcon size={20} />
-            Recherche documentaire
-          </button>
-
         </nav>
 
-        <div className="sidebar-bottom">
-          <span className={health ? 'connection online' : 'connection'}>
-            <span className="dot" />
-            {health ? 'Backend connecté' : 'Backend indisponible'}
-          </span>
-
-          <small>Prototype académique · BH Bank</small>
-        </div>
       </aside>
 
       <main>
-        <header>
+        <header className="topbar">
           <div>
-            <h2>
-              {page === 'assistant'
-                ? 'Assistant immobilier'
-                : page === 'simulation'
-                  ? 'Simulateur de crédit'
-                  : page === 'capacity'
-                    ? 'Capacité de remboursement'
-                    : page === 'catalog' ? 'Catalogue bancaire' : page === 'documents' ? 'Recherche documentaire' : 'Observabilité NLP'}
-            </h2>
-
-            <p>Recherche documentaire et simulations financières</p>
+            <p className="breadcrumb">CreditAI <ChevronRight size={13} /> {currentPage.label}</p>
+            <h2>{currentPage.label}</h2>
           </div>
 
-          <span className="tag">
-            <ShieldCheck size={15} />
-            Prototype académique
-          </span>
+
         </header>
 
-        <div className="development-notice">
+        {page === 'assistant' && <div className="development-notice" role="note">
           <AlertTriangle size={19} />
           <div>
-            Le chat utilise un pipeline avec Guardrails et NeMo.
-            Ces contrôles ne garantissent pas l’exactitude de toutes
-            les réponses. Les simulations restent indicatives.
+            Les informations dépendent des documents disponibles.
+            Les réponses peuvent être incomplètes et les simulations
+            restent indicatives.
           </div>
-        </div>
+        </div>}
+
+        {page === 'home' && <Home navigate={setPage} />}
 
         {page === 'assistant' && (
-          <section className="workspace">
+          <section className="workspace chat-workspace">
             {!messages.length && (
               <div className="welcome">
                 <div className="welcome-icon">
-                  <Sparkles size={30} />
+                  <MessagesSquare size={28} strokeWidth={1.7} />
                 </div>
 
                 <h1>Parlons de votre projet immobilier.</h1>
@@ -301,7 +322,7 @@ function App() {
               </div>
             )}
 
-            <div className="messages">
+            <div className="messages" aria-live="polite">
               {messages.map(message => (
                 <article
                   key={message.id}
@@ -312,22 +333,16 @@ function App() {
                   ) : (
                     <>
                       <div className="message-title">
-                        <Sparkles size={18} />
+                        <Landmark size={19} strokeWidth={1.8} />
                         CreditAI
 
 
                       </div>
 
-                      <details>
-                        <summary>Afficher la réponse de l’agent</summary>
-
-                        <p className="answer">
-                          {message.result.answer}
-                        </p>
-                      </details>
+                      <Answer text={message.result.answer} />
 
                       <div className="metrics">
-                        <span>
+                        <span className={'result-status status-' + message.result.status}>
                           {STATUS_LABELS[message.result.status]
                             || message.result.status}
                         </span>
@@ -343,7 +358,9 @@ function App() {
                           Sources ({message.result.sources?.length || 0})
                         </summary>
 
-                        <Sources sources={message.result.sources} />
+                        <div className="answer-source-list">
+                          <Sources sources={message.result.sources} />
+                        </div>
                       </details>
                     </>
                   )}
@@ -351,13 +368,14 @@ function App() {
               ))}
 
               {busy && (
-                <div className="loading">
+                <div className="loading" role="status" aria-live="polite">
                   <LoaderCircle className="spinner" size={20} />
-                  Agent en cours de traitement…
+                  <span>Traitement de votre demande en cours…</span>
+                  <span className="elapsed" aria-live="off">{elapsedSeconds} s</span>
                 </div>
               )}
 
-              {error && <div className="error">{error}</div>}
+              {error && <div className="error" role="alert">{error}</div>}
             </div>
 
             <form
@@ -368,7 +386,8 @@ function App() {
               }}
             >
               <textarea
-                placeholder="Posez votre question..."
+                placeholder="Posez votre question sur le financement immobilier…"
+                aria-label="Votre question"
                 value={question}
                 maxLength={4000}
                 disabled={busy}
@@ -396,7 +415,18 @@ function App() {
 
         {page === 'observability' && (
           <section className="workspace">
-            <h1>Dernière exécution agentique</h1>
+            <div className="diagnostic-heading">
+              <h1>Dernier traitement</h1>
+              <p className="muted">Indicateurs et traces réels de la dernière réponse du conseiller.</p>
+            </div>
+
+            <div className="panel">
+              <h3>Connexion au serveur</h3>
+              <span className={health ? 'connection online' : 'connection'}>
+                <span className="dot" />
+                {health ? 'Connecté' : 'Indisponible'}
+              </span>
+            </div>
 
             {!lastResult ? (
               <div className="panel">
@@ -438,6 +468,10 @@ function App() {
                 </div>
 
                 <div className="panel">
+                  <details>
+                    <summary>Réponse brute du pipeline</summary>
+                    <pre className="raw-answer">{lastResult.answer}</pre>
+                  </details>
                   <h3>Statut retourné</h3>
                   <code>{lastResult.status}</code>
 

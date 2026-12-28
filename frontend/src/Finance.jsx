@@ -62,7 +62,7 @@ function FinanceSources({ sources = [] }) {
 
             {source.is_synthetic && (
               <span className="tag warning">
-                Donnée synthétique
+                Simulation non officielle
               </span>
             )}
           </div>
