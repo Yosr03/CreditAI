@@ -92,7 +92,7 @@ function Provenance({ value }) {
             }`
         }>
             {isSynthetic
-                ? 'Donnée synthétique'
+                ? 'Simulation non officielle'
                 : 'Donnée documentaire'}
         </span>
     );
@@ -264,9 +264,9 @@ export function CatalogPage() {
                         <h2>Crédit Direct</h2>
 
                         <Notice warning>
-                            Grille de simulation pédagogique.
-                            Ces taux synthétiques ne sont pas
-                            des taux bancaires officiels.
+                            Grille de taux indicatifs.
+                            Ces taux sont utilisés uniquement pour les
+                            simulations et ne sont pas des taux bancaires officiels.
                         </Notice>
 
                         <div className="bank-table-wrap">

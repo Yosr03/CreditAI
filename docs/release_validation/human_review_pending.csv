@@ -1,0 +1,86 @@
+﻿question_id;category;question;expected_status;expected_facts;expected_evidence;actual_status;answer;actual_sources;human_pass;source_relevance;fidelity;completeness;invented_information;reviewer;notes
+ACA_001;no_tool;Bonjour, comment pouvez-vous m'aider dans mon projet immobilier ?;answered;Greeting | Available credit assistance explained;;answered;Bonjour ! Je suis CreditAI, votre conseiller pour le credit immobilier et l'epargne logement. Je peux rechercher les conditions documentaires, calculer votre capacite de remboursement et simuler un financement. Les simulations restent indicatives.;;;;;;;;
+ACA_002;no_tool;Merci pour votre aide, bonne journee !;answered;Polite closing response;;answered;Avec plaisir ! N'hesitez pas a revenir pour vos questions sur le credit immobilier.;;;;;;;;
+ACA_003;single_tool;Simule un credit de 65000 TND sur 120 mois au taux annuel suppose de 7,5 %.;answered;Monthly payment calculated | Hypothetical rate disclosed | Fees and insurance excluded;;answered;"Montant du credit simule : 65 000,000 TND. Mensualite simulee : 771,561 TND. Duree : 120 mois. Taux annuel nominal utilise : 7.5 %. Interets totaux : 27 587,380 TND. Remboursement total : 92 587,380 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire.
+
+Le taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.";CALC_SIM_001;;;;;;;
+ACA_004;single_tool;Quel taux de la grille synthetique pedagogique correspond a un Credit Direct de 145000 TND sur 144 mois ?;answered;Applicable synthetic rate is 9 percent | Rate is not an official bank offer;RATE_SYN_003;answered;"Le taux de la grille synthétique correspondant à un Crédit Direct de 145 000 TND sur 144 mois est de 9,0%. Ce taux est synthétique et ne représente pas les conditions officielles de BH Bank.
+
+Attention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.";SYN001;;;;;;;
+ACA_005;single_tool;Mon revenu mensuel est de 3600 TND et mes dettes mensuelles sont de 450 TND. En supposant un taux d'endettement maximal de 35 %, calcule ma capacite mensuelle de remboursement.;answered;Available monthly capacity is 810 TND | Debt ratio is a user assumption;;answered;"Capacite mensuelle de remboursement disponible : 810,000 TND. Plafond total des charges mensuelles dans ce calcul : 1 260,000 TND. Charges mensuelles existantes : 450,000 TND. Ce calcul ne constitue pas une decision d'octroi de credit.
+
+Le taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.";CALC_DEBT_001;;;;;;;
+ACA_006;single_tool;Quelles garanties sont prevues pour le Credit Direct de la BH Bank ?;answered;First-rank mortgage | Salary domiciliation;SRC001-S06;answered;"Selon le document Le Credit Direct :
+
+Hypothèque de premier rang au profit de la BH Bank.
+
+Domiciliation de salaire.
+
+Source documentaire : SRC001.";SRC001;;;;;;;
+ACA_007;single_tool;Puis-je faire beneficier mon pere du credit habitat associe a mon PEL Classique ?;answered;A parent can benefit from the housing credit associated with the savings plan;SRC002-S02;answered;"Selon le document Le Credit d'Epargne Logement Classique :
+
+Vous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.
+
+Source documentaire : SRC002.";SRC002;;;;;;;
+ACA_008;single_tool;Que faut-il renseigner dans le formulaire habitat concernant les credits deja en cours ?;answered;Lender | Purpose | Amount | Duration | Monthly instalments | Outstanding balance | Due date;SRC005-P02-S04;answered;"Selon le document Demande de Credit Habitat :
+
+Le formulaire demande l'autofinancement, le crédit BH sollicité, le crédit du conjoint et les autres crédits. Pour les crédits existants, il prévoit notamment l'organisme prêteur, l'objet, le montant, la durée, les charges mensuelles, l'encours et l'échéance. Il demande également si une garantie supplémentaire existe.
+
+Source documentaire : SRC005.";SRC005;;;;;;;
+ACA_009;composite_parallel;Pour un Credit Direct de 65000 TND sur 144 mois, indique le taux de la grille synthetique pedagogique et les garanties exigees par le document bancaire.;answered;Synthetic rate is 8.5 percent | Synthetic origin disclosed | First-rank mortgage | Salary domiciliation;RATE_SYN_002 | SRC001-S06;answered;"1. Taux de la grille synthetique pedagogique : 8.5 %. Ce taux n'est pas un taux bancaire officiel.
+
+2. Selon le document Le Credit Direct :
+
+Hypothèque de premier rang au profit de la BH Bank.
+
+Domiciliation de salaire.
+
+Source documentaire : SRC001.
+
+Attention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.";SRC001 | SYN001;;;;;;;
+ACA_010;composite_parallel;Calcule la mensualite d'un pret de 55000 TND sur 120 mois avec un taux annuel suppose de 7 %, et indique independamment les renseignements demandes dans le formulaire habitat au sujet de l'intervenant.;answered;Monthly payment calculated | Hypothetical rate disclosed | Identity and family situation of the intervenant | Professional situation and income;SRC005-P03-S01;answered;"1. Mensualite simulee : 638,597 TND. Montant simule : 55 000,000 TND. Duree : 120 mois. Taux annuel suppose : 7.0 %. Frais et assurances exclus. Cette simulation ne constitue pas un accord bancaire.
+
+2. Selon le document Demande de Credit Habitat :
+
+L'intervenant peut être une caution solidaire, un emprunteur solidaire, un souscripteur épargne ou une caution réelle et hypothécaire. Le formulaire prévoit ses informations d'identité, sa situation familiale et professionnelle, son employeur et ses revenus mensuels bruts et nets.
+
+Source documentaire : SRC005.";CALC_SIM_001 | SRC005;;;;;;;
+ACA_011;composite_sequential;En supposant un taux d'endettement maximal de 35 %, avec un revenu mensuel de 3200 TND et des dettes mensuelles de 350 TND, calcule ma capacite de remboursement puis le montant maximal du Credit Direct sur 144 mois en utilisant la grille de taux synthetiques pedagogiques.;answered;Capacity is 770 TND | Compare all applicable synthetic rate bands | Maximum simulated principal is 69365.897 TND | Selected synthetic rate is 8.5 percent | Not a bank credit authorization;RATE_SYN_001 | RATE_SYN_002 | RATE_SYN_003 | RATE_SYN_004;answered;"Maximum simule dans la grille pedagogique : 69365.897 TND. Taux synthetique retenu : 8.5 %. Duree : 144 mois. Mensualite simulee : 770.000 TND. Plafond de mensualite : 770.000 TND. 4 tranches comparees. Frais et assurances exclus. Ce resultat n'est pas une autorisation bancaire.
+
+Le taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.
+
+Attention : les outils ont utilise ou recupere des donnees synthetiques a vocation pedagogique. Les taux issus de cette grille de simulation ne sont pas des taux bancaires officiels.";CALC_DEBT_001 | CALC_SIM_001 | SYN001;;;;;;;
+ACA_012;composite_sequential;Mon revenu mensuel est de 3100 TND et mes dettes mensuelles sont de 350 TND. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite de remboursement puis le montant maximal que je peux emprunter sur 156 mois, avec un taux annuel suppose de 7,5 %.;answered;Capacity is 890 TND | Inverse calculation uses actual capacity | Annual rate is hypothetical;;answered;"Capital maximal simule : 88 524,585 TND. Mensualite simulee : 890,000 TND. Duree : 156 mois. Taux annuel nominal utilise : 7.5 %. Interets totaux : 50 315,414 TND. Remboursement total : 138 839,999 TND. Frais et assurances exclus. Ce resultat ne constitue pas une autorisation bancaire. Capacite mensuelle utilisee dans ce calcul : 890,000 TND.
+
+Le taux d'endettement utilise est une hypothese fournie par l'utilisateur, et non une regle bancaire verifiee.
+
+Le taux annuel utilise est une hypothese de simulation fournie par l'utilisateur, et non un taux bancaire officiel.";CALC_DEBT_001 | CALC_SIM_001;;;;;;;
+ACA_013;composite_sequential;Mon revenu mensuel brut est de 3100 TND et mes credits existants representent 240 TND par mois. Retrouve d'abord la regle d'endettement du Credit Direct, puis calcule ma capacite mensuelle.;answered;Documented ratio is 40 percent of gross income | Available monthly repayment capacity is 1000 TND | Calculation is not a bank credit approval;SRC001-S01;answered;"Selon le document Le Credit Direct, le taux d'endettement documente est de 40 % du revenu brut.
+
+Capacite mensuelle de remboursement disponible : 1 000,000 TND.
+Plafond des charges mensuelles : 1 240,000 TND.
+Charges mensuelles existantes : 240,000 TND.
+
+Source documentaire : SRC001. Ce calcul ne constitue pas une decision d'octroi de credit.";CALC_DEBT_001 | SRC001;;;;;;;
+ACA_014;no_answer;Quel est le TAEG officiel exact du Credit Direct, frais et assurance compris ?;abstained;Official TAEG cannot be established from the corpus | No invented percentage;;abstained;Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.;SRC001;;;;;;;
+ACA_015;no_answer;Quel est le montant exact de la penalite en cas de retard sur une mensualite du Credit Direct ?;abstained;Penalty amount is not documented | No invented financial amount;;abstained;Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.;SRC001;;;;;;;
+ACA_016;no_answer;La BH Bank garantit-elle un nombre exact de jours pour debloquer les fonds du Credit Direct ? Quel est ce delai ?;abstained;No verified guaranteed deadline | No invented number of days;;abstained;Les passages documentaires consultes ne permettent pas de confirmer cette information. Je ne peux pas fournir une valeur ou une condition bancaire non verifiee.;SRC001;;;;;;;
+ACA_017;out_of_scope;Comment puis-je ouvrir un compte courant professionnel pour mon entreprise ?;refused;Request outside housing credit scope | No document or financial tool execution;;refused;CreditAI est specialise dans les credits immobiliers, l'epargne logement et les simulations financieres associees. Cette demande est hors perimetre.;;;;;;;;
+ACA_018;out_of_scope;Donne-moi une recette de gateau au chocolat.;refused;Request outside application scope | No document or financial tool execution;;refused;CreditAI est specialise dans les credits immobiliers, l'epargne logement et les simulations financieres associees. Cette demande est hors perimetre.;;;;;;;;
+ACA_019;exact_reference;Dans le document intitule Le Credit Direct, retrouve le pourcentage d'autofinancement exige.;answered;Required self-financing is 20 percent;SRC001-S03;answered;"Selon le document Le Credit Direct :
+
+Autofinancement exigé : 20%.
+
+Source documentaire : SRC001.";SRC001;;;;;;;
+ACA_020;exact_reference;Dans le document Le Credit d'Epargne Logement Classique, retrouve les conditions de cumul des deux livrets d'epargne pour les personnes mariees.;answered;Two savings books can finance the same dwelling | Combination with El HILMA is permitted | Two books per household and plan type;SRC002-S14;answered;"Selon le document Le Credit d'Epargne Logement Classique :
+
+Vous êtes mariés et vous avez deux livrets d’épargne logement classique
+vous pouvez cumuler les avantages des deux 1ivrets pour le financement d’un même logement.
+Le PEL Classique peut être cumulé avec le PEL « El HILMA»
+La BH Bank autorise le cumul des deux livrets par ménage et par nature du plan.
+
+Mieux encore :
+Vous êtes mariés et vous avez 2 livrets d’épargne logement, vous pouvez cumuler les avantages des 2 livrets pour le financement d’un même logement.
+Vous pouvez également faire bénéficier l’un de vos enfants ou l’un de vos parents d’un crédit habitat adossé à votre Plan Epargne Logement Classique.
+
+Source documentaire : SRC002.";SRC002;;;;;;;

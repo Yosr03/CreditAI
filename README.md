@@ -1,5 +1,26 @@
 # CreditAI
 
+
+## Validation de la version finale améliorée
+
+| Indicateur | Résultat |
+|---|---:|
+| Tests de régression | 742/742 |
+| Scénarios académiques automatisés | 20/20 |
+| Mémoire conversationnelle | PASS |
+| Latence moyenne académique | 13,572 s |
+| Appels LLM sur 20 scénarios | 7 |
+| Scénarios PEL supplémentaires | 4/4 |
+| Interfaces React | 7 |
+| Validation humaine | En attente |
+
+Les résultats des sections expérimentales antérieures
+constituent des résultats historiques.
+
+Consulter [la validation finale et les preuves](docs/release_validation/README.md).
+
+
+
 ### Assistant intelligent de crédit immobilier fondé sur une architecture Agentic RAG
 
 ![Python](https://img.shields.io/badge/Python-3.11.9-blue)

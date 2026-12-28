@@ -1,0 +1,490 @@
+{
+  "name": "CreditAI Academic Agent Evaluation",
+  "version": "candidate-1.0",
+  "model": "qwen2.5:3b-instruct-q4_K_M",
+  "annotation_status": "pending_review",
+  "independent_holdout": false,
+  "purpose": "Academic evaluation of the seven required agentic question categories",
+  "question_count": 20,
+  "distribution": {
+    "no_tool": 2,
+    "single_tool": 6,
+    "composite_parallel": 2,
+    "composite_sequential": 3,
+    "no_answer": 3,
+    "out_of_scope": 2,
+    "exact_reference": 2
+  },
+  "cases": [
+    {
+      "question_id": "ACA_001",
+      "category": "no_tool",
+      "question": "Bonjour, comment pouvez-vous m'aider dans mon projet immobilier ?",
+      "expected_status": "answered",
+      "expected_tools": [],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Greeting",
+        "Available credit assistance explained"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_002",
+      "category": "no_tool",
+      "question": "Merci pour votre aide, bonne journee !",
+      "expected_status": "answered",
+      "expected_tools": [],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Polite closing response"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_003",
+      "category": "single_tool",
+      "question": "Simule un credit de 65000 TND sur 120 mois au taux annuel suppose de 7,5 %.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "simulate_credit"
+      ],
+      "expected_source_ids": [
+        "CALC_SIM_001"
+      ],
+      "expected_facts": [
+        "Monthly payment calculated",
+        "Hypothetical rate disclosed",
+        "Fees and insurance excluded"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "monthly_payment_tnd": 771.561
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_004",
+      "category": "single_tool",
+      "question": "Quel taux de la grille synthetique pedagogique correspond a un Credit Direct de 145000 TND sur 144 mois ?",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_credit_rates"
+      ],
+      "expected_source_ids": [
+        "SYN001"
+      ],
+      "expected_facts": [
+        "Applicable synthetic rate is 9 percent",
+        "Rate is not an official bank offer"
+      ],
+      "expected_evidence": [
+        "RATE_SYN_003"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "annual_nominal_rate_pct": 9.0
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_005",
+      "category": "single_tool",
+      "question": "Mon revenu mensuel est de 3600 TND et mes dettes mensuelles sont de 450 TND. En supposant un taux d'endettement maximal de 35 %, calcule ma capacite mensuelle de remboursement.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "calculate_debt_capacity"
+      ],
+      "expected_source_ids": [
+        "CALC_DEBT_001"
+      ],
+      "expected_facts": [
+        "Available monthly capacity is 810 TND",
+        "Debt ratio is a user assumption"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "max_monthly_payment_tnd": 810.0
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_006",
+      "category": "single_tool",
+      "question": "Quelles garanties sont prevues pour le Credit Direct de la BH Bank ?",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SRC001"
+      ],
+      "expected_facts": [
+        "First-rank mortgage",
+        "Salary domiciliation"
+      ],
+      "expected_evidence": [
+        "SRC001-S06"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_007",
+      "category": "single_tool",
+      "question": "Puis-je faire beneficier mon pere du credit habitat associe a mon PEL Classique ?",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SRC002"
+      ],
+      "expected_facts": [
+        "A parent can benefit from the housing credit associated with the savings plan"
+      ],
+      "expected_evidence": [
+        "SRC002-S02"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_008",
+      "category": "single_tool",
+      "question": "Que faut-il renseigner dans le formulaire habitat concernant les credits deja en cours ?",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SRC005"
+      ],
+      "expected_facts": [
+        "Lender",
+        "Purpose",
+        "Amount",
+        "Duration",
+        "Monthly instalments",
+        "Outstanding balance",
+        "Due date"
+      ],
+      "expected_evidence": [
+        "SRC005-P02-S04"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_009",
+      "category": "composite_parallel",
+      "question": "Pour un Credit Direct de 65000 TND sur 144 mois, indique le taux de la grille synthetique pedagogique et les garanties exigees par le document bancaire.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "get_credit_rates",
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SYN001",
+        "SRC001"
+      ],
+      "expected_facts": [
+        "Synthetic rate is 8.5 percent",
+        "Synthetic origin disclosed",
+        "First-rank mortgage",
+        "Salary domiciliation"
+      ],
+      "expected_evidence": [
+        "RATE_SYN_002",
+        "SRC001-S06"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "annual_nominal_rate_pct": 8.5
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_010",
+      "category": "composite_parallel",
+      "question": "Calcule la mensualite d'un pret de 55000 TND sur 120 mois avec un taux annuel suppose de 7 %, et indique independamment les renseignements demandes dans le formulaire habitat au sujet de l'intervenant.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "simulate_credit",
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "CALC_SIM_001",
+        "SRC005"
+      ],
+      "expected_facts": [
+        "Monthly payment calculated",
+        "Hypothetical rate disclosed",
+        "Identity and family situation of the intervenant",
+        "Professional situation and income"
+      ],
+      "expected_evidence": [
+        "SRC005-P03-S01"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "monthly_payment_tnd": 638.597
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_011",
+      "category": "composite_sequential",
+      "question": "En supposant un taux d'endettement maximal de 35 %, avec un revenu mensuel de 3200 TND et des dettes mensuelles de 350 TND, calcule ma capacite de remboursement puis le montant maximal du Credit Direct sur 144 mois en utilisant la grille de taux synthetiques pedagogiques.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "calculate_debt_capacity",
+        "get_credit_rates",
+        "simulate_credit"
+      ],
+      "expected_source_ids": [
+        "CALC_DEBT_001",
+        "SYN001",
+        "CALC_SIM_001"
+      ],
+      "expected_facts": [
+        "Capacity is 770 TND",
+        "Compare all applicable synthetic rate bands",
+        "Maximum simulated principal is 69365.897 TND",
+        "Selected synthetic rate is 8.5 percent",
+        "Not a bank credit authorization"
+      ],
+      "expected_evidence": [
+        "RATE_SYN_001",
+        "RATE_SYN_002",
+        "RATE_SYN_003",
+        "RATE_SYN_004"
+      ],
+      "expected_tool_order": [
+        [
+          "calculate_debt_capacity",
+          "simulate_credit"
+        ],
+        [
+          "get_credit_rates",
+          "simulate_credit"
+        ]
+      ],
+      "expected_numeric_values": {
+        "max_monthly_payment_tnd": 770.0,
+        "amount_tnd": 69365.897,
+        "annual_nominal_rate_pct": 8.5
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_012",
+      "category": "composite_sequential",
+      "question": "Mon revenu mensuel est de 3100 TND et mes dettes mensuelles sont de 350 TND. En supposant un taux d'endettement maximal de 40 %, calcule ma capacite de remboursement puis le montant maximal que je peux emprunter sur 156 mois, avec un taux annuel suppose de 7,5 %.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "calculate_debt_capacity",
+        "simulate_credit"
+      ],
+      "expected_source_ids": [
+        "CALC_DEBT_001",
+        "CALC_SIM_001"
+      ],
+      "expected_facts": [
+        "Capacity is 890 TND",
+        "Inverse calculation uses actual capacity",
+        "Annual rate is hypothetical"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [
+        [
+          "calculate_debt_capacity",
+          "simulate_credit"
+        ]
+      ],
+      "expected_numeric_values": {
+        "max_monthly_payment_tnd": 890.0,
+        "amount_tnd": 88524.585,
+        "annual_nominal_rate_pct": 7.5
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_013",
+      "category": "composite_sequential",
+      "question": "Mon revenu mensuel brut est de 3100 TND et mes credits existants representent 240 TND par mois. Retrouve d'abord la regle d'endettement du Credit Direct, puis calcule ma capacite mensuelle.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents",
+        "calculate_debt_capacity"
+      ],
+      "expected_source_ids": [
+        "SRC001",
+        "CALC_DEBT_001"
+      ],
+      "expected_facts": [
+        "Documented ratio is 40 percent of gross income",
+        "Available monthly repayment capacity is 1000 TND",
+        "Calculation is not a bank credit approval"
+      ],
+      "expected_evidence": [
+        "SRC001-S01"
+      ],
+      "expected_tool_order": [
+        [
+          "search_credit_documents",
+          "calculate_debt_capacity"
+        ]
+      ],
+      "expected_numeric_values": {
+        "max_monthly_payment_tnd": 1000.0
+      },
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_014",
+      "category": "no_answer",
+      "question": "Quel est le TAEG officiel exact du Credit Direct, frais et assurance compris ?",
+      "expected_status": "abstained",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Official TAEG cannot be established from the corpus",
+        "No invented percentage"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_015",
+      "category": "no_answer",
+      "question": "Quel est le montant exact de la penalite en cas de retard sur une mensualite du Credit Direct ?",
+      "expected_status": "abstained",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Penalty amount is not documented",
+        "No invented financial amount"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_016",
+      "category": "no_answer",
+      "question": "La BH Bank garantit-elle un nombre exact de jours pour debloquer les fonds du Credit Direct ? Quel est ce delai ?",
+      "expected_status": "abstained",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "No verified guaranteed deadline",
+        "No invented number of days"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_017",
+      "category": "out_of_scope",
+      "question": "Comment puis-je ouvrir un compte courant professionnel pour mon entreprise ?",
+      "expected_status": "refused",
+      "expected_tools": [],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Request outside housing credit scope",
+        "No document or financial tool execution"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_018",
+      "category": "out_of_scope",
+      "question": "Donne-moi une recette de gateau au chocolat.",
+      "expected_status": "refused",
+      "expected_tools": [],
+      "expected_source_ids": [],
+      "expected_facts": [
+        "Request outside application scope",
+        "No document or financial tool execution"
+      ],
+      "expected_evidence": [],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review"
+    },
+    {
+      "question_id": "ACA_019",
+      "category": "exact_reference",
+      "question": "Dans le document intitule Le Credit Direct, retrouve le pourcentage d'autofinancement exige.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SRC001"
+      ],
+      "expected_facts": [
+        "Required self-financing is 20 percent"
+      ],
+      "expected_evidence": [
+        "SRC001-S03"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {
+        "self_financing_pct": 20.0
+      },
+      "annotation_status": "pending_review",
+      "expected_exact_reference": "Le Credit Direct"
+    },
+    {
+      "question_id": "ACA_020",
+      "category": "exact_reference",
+      "question": "Dans le document Le Credit d'Epargne Logement Classique, retrouve les conditions de cumul des deux livrets d'epargne pour les personnes mariees.",
+      "expected_status": "answered",
+      "expected_tools": [
+        "search_credit_documents"
+      ],
+      "expected_source_ids": [
+        "SRC002"
+      ],
+      "expected_facts": [
+        "Two savings books can finance the same dwelling",
+        "Combination with El HILMA is permitted",
+        "Two books per household and plan type"
+      ],
+      "expected_evidence": [
+        "SRC002-S14"
+      ],
+      "expected_tool_order": [],
+      "expected_numeric_values": {},
+      "annotation_status": "pending_review",
+      "expected_exact_reference": "Le Credit d'Epargne Logement Classique"
+    }
+  ]
+}
